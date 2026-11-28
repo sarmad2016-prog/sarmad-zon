@@ -2486,9 +2486,9 @@ document.querySelectorAll('.verNum').forEach(e=>e.textContent=APP_VERSION);
 hydrateIcons();
 buildChips();
 const persistedReady=loadPersisted();
-$('btnTrash').onclick=openTrash;$('trashClose').onclick=()=>$('trashModal').classList.add('hidden');trashPurge().catch(()=>{});
+$('btnTrash').onclick=openTrash;$('trashClose').onclick=()=>$('trashModal').classList.add('hidden');trashPurge().catch(()=>{});setInterval(()=>trashPurge().catch(()=>{}),60*60*1000);
 (function(){let allowExit=false;try{history.pushState({scannerGuard:true},'',location.href);}catch(e){}window.addEventListener('popstate',async()=>{if(allowExit)return;try{history.pushState({scannerGuard:true},'',location.href);}catch(e){}const yes=await askConfirm('هل تريد الخروج من البرنامج؟','تأكيد الخروج','نعم','لا');if(yes){allowExit=true;history.back();}});})();
-document.addEventListener('contextmenu',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});document.addEventListener('copy',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('copy',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});document.addEventListener('cut',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});document.addEventListener('selectstart',e=>{if(!e.target.closest('input,textarea,[contenteditable=true]'))e.preventDefault();});
 
 /* تنقّل الواجهة الرئيسية (الانطلاق) */
 $('btnGoScanner').onclick=()=>show('home');
