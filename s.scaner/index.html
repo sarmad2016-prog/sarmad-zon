@@ -345,7 +345,6 @@ h3.sec .selToggle.on{background:var(--grad);color:#fff;border-color:transparent}
 <button class="btn primary" id="btnGoScanner" type="button" data-ic="camera" style="padding:15px;font-size:14px"
  onclick="document.getElementById('launcher').classList.remove('active');document.getElementById('home').classList.add('active');document.body.classList.remove('launcher-mode');window.scrollTo(0,0)">ماسح المستندات</button>
 
-<div style="display:flex;justify-content:flex-end;margin:0 0 10px"><button class="btn secondary" id="btnTrash" type="button">🗑 سلة المحذوفات</button></div>
 <div class="recentBox">
  <div class="recentHead"><h3 data-ic="clock">الملفات الأخيرة</h3><div class="recentTools"><select class="recentFolderFilter" id="recentFolderFilter" aria-label="تصفية حسب المجلد"><option value="">كل الملفات</option></select><button class="recentFolderNew" id="recentFolderNew" type="button">+ مجلد</button><button class="recentSelectMode" id="recentSelectMode" type="button">تحديد</button><button class="recentRefresh" id="recentRefresh" type="button">تحديث</button></div></div>
  <div class="recentBulk" id="recentBulk" hidden><span class="recentBulkCount" id="recentBulkCount">0 محدد</span><button class="recentBulkDelete" id="recentDeleteSelected" type="button">مسح المحدد</button><button id="recentShareSelected" type="button">إرسال كل ملف منفصلاً</button><button id="recentCancelSelect" type="button">إلغاء التحديد</button></div>
@@ -388,8 +387,9 @@ h3.sec .selToggle.on{background:var(--grad);color:#fff;border-color:transparent}
 <button class="btn danger" id="btnDelGroups" data-ic="trash">حذف</button>
 </div>
 <div class="row">
-<button class="btn secondary" id="btnMergeGroups" data-ic="merge">دمج المحدد</button>
+<button class="btn secondary" id="btnMergeGroups" data-ic="merge">دمج المستندات</button>
 </div>
+<div class="row" style="margin-top:8px"><button class="btn secondary" id="btnTrash" type="button">🗑 سلة المحذوفات</button></div>
 </div>
 <footer class="foot">© sarmad 2026 — جميع الحقوق محفوظة · الإصدار <span class="verNum"></span></footer>
 </section>
@@ -490,7 +490,7 @@ h3.sec .selToggle.on{background:var(--grad);color:#fff;border-color:transparent}
   <p id="ync3Msg" style="font-size:12.5px;color:var(--sub);line-height:1.7;margin-bottom:10px;white-space:pre-line"></p>
   <div class="row">
    <button class="btn primary" id="ync3Yes" data-ic="plus">نعم</button>
-   <button class="btn secondary" id="ync3No" data-ic="check">لا</button>
+   <button class="btn secondary" id="ync3No" data-ic="check">حفظ</button>
   </div>
   <button class="btn ghost" id="ync3Cancel" data-ic="x" style="margin-top:7px">إلغاء</button>
  </div>
@@ -1082,7 +1082,7 @@ $('pickCam').onchange=async e=>{
    await persistCameraBatch();
    const n=state.cameraBatchImages.length;
    const ans=await askYesNoCancel(
-    'تم التقاط '+n+' صفحة وحفظها مؤقتاً. الصور السابقة باقية ولن تُحذف إذا رجعت.\n«نعم» لتصوير صفحة أخرى، «لا» لإنهاء التصوير ومراجعة الصور، «إلغاء» لحذف الصور المعلقة وإلغاء العملية.',
+    'تم التقاط '+n+' صفحة وحفظها مؤقتاً. الصور السابقة باقية ولن تُحذف إذا رجعت.\n«نعم» لتصوير صفحة أخرى، «حفظ» لإنهاء التصوير ومراجعة الصور، «إلغاء» لحذف الصور المعلقة وإلغاء العملية.',
     'تصوير صفحة أخرى؟','camera'
    );
    if(ans==='yes')nextCameraBatchPage();
