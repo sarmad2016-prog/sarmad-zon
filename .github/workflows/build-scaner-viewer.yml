@@ -1,0 +1,47 @@
+name: Build S.Scaner offline file viewer
+
+on:
+  push:
+    paths:
+      - "s.scaner/index.html"
+      - "s.scaner/viewer-build/**"
+      - ".github/workflows/build-scaner-viewer.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-viewer:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: s.scaner/viewer-build/package.json
+
+      - name: Install viewer dependencies
+        working-directory: s.scaner/viewer-build
+        run: npm install --no-audit --no-fund
+
+      - name: Build local viewer bundle
+        working-directory: s.scaner/viewer-build
+        run: npm run build
+
+      - name: Commit offline viewer assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add s.scaner/viewer-assets
+          if ! git diff --cached --quiet; then
+            git commit -m "Build offline S.Scaner file viewer"
+            git push
+          fi
