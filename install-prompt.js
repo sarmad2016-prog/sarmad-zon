@@ -11,8 +11,7 @@
   if (document.getElementById('szInstallBanner')) return;
 
   const installedKey = 'sarmad-zone-installed-' + config.key;
-  const dismissedKey = 'sarmad-zone-install-dismissed-' + config.key;
-  const standalone = () =>
+    const standalone = () =>
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     navigator.standalone === true;
   const fromLibrary = config.key !== 'library' && (
@@ -25,7 +24,6 @@
     try { localStorage.setItem(installedKey, '1'); } catch (_) {}
     return;
   }
-  try { if (sessionStorage.getItem(dismissedKey) === '1') return; } catch (_) {}
 
   let installEvent = null;
   let touchStartY = null;
@@ -34,12 +32,12 @@
   const style = document.createElement('style');
   style.textContent = `
     #szInstallBanner {
-      position: sticky;
-      top: 0;
-      margin: 8px auto 10px;
+      position: relative;
+      top: auto;
+      left: auto;
+      transform: none;
+      margin: 10px auto;
       padding-top: max(10px, env(safe-area-inset-top, 0px));
-      left: 50%;
-      transform: translateX(-50%);
       z-index: 2147483000;
       width: min(560px, calc(100% - 20px));
       display: flex;
@@ -57,7 +55,7 @@
       touch-action: pan-y;
     }
     #szInstallBanner.sz-dismissed {
-      transform: translate(-50%, -150%);
+      transform: translateY(-150%);
       opacity: 0;
       pointer-events: none;
     }
@@ -152,7 +150,6 @@
     if (dismissed) return;
     dismissed = true;
     banner.classList.add('sz-dismissed');
-    try { sessionStorage.setItem(dismissedKey,'1'); } catch (_) {}
     setTimeout(() => banner.remove(), 320);
   };
   banner.querySelector('.sz-install-close').addEventListener('click',hideForNow);
@@ -205,16 +202,6 @@
     try { localStorage.setItem(installedKey,'1'); } catch (_) {}
     banner.remove();
   });
-
-  if ('getInstalledRelatedApps' in navigator) {
-    navigator.getInstalledRelatedApps().then(apps => {
-      if (apps && apps.length) {
-        installed = true;
-        try { localStorage.setItem(installedKey,'1'); } catch (_) {}
-        banner.remove();
-      }
-    }).catch(()=>{});
-  }
 
   // اخفاء أزرار/نوافذ التثبيت القديمة الخاصة ببعض البرامج.
   const legacy = document.createElement('style');
