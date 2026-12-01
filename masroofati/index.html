@@ -88,4 +88,4 @@ installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem(installedKey,'1')}catch(e){}installButton.classList.add('hidden');showToast('تم تثبيت مصروفاتي بنجاح على جهازك.')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
-</script><script src="../install-prompt.js?v=3"></script></body></html>
+</script><script src="../install-prompt.js?v=4"></script></body></html>
