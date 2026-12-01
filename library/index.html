@@ -308,7 +308,7 @@ const apps = [
         title: "مصروفاتي",
         desc: "إدارة الدخل والمصروفات الشهرية ومتابعة الرصيد.",
         href: "../masroofati/"
-    , featured: true}
+    , featured: true},
     {
         icon: "🗂️",
         title: "سين",
@@ -323,6 +323,14 @@ apps.forEach(app => {
     const a = document.createElement("a");
     a.className = "app" + (app.featured ? " featured" : "");
     a.href = app.href;
+    a.addEventListener("click", () => {
+        const inStandalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || navigator.standalone === true;
+        if (inStandalone) {
+            const target = new URL(a.href, location.href);
+            target.searchParams.set("szfrom", "library");
+            a.href = target.href;
+        }
+    });
 
     const icon = document.createElement("div");
     icon.className = "app-icon";
