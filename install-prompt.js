@@ -2,17 +2,30 @@
   'use strict';
   const path = location.pathname;
   const config = path.includes('/cv/')
-    ? { label: 'تثبيت منشئ السيرة', title: 'منشئ السيرة الذاتية' }
+    ? { key: 'cv', label: 'تثبيت منشئ السيرة', title: 'منشئ السيرة الذاتية' }
     : path.includes('/games/')
-      ? { label: 'تثبيت الألعاب', title: 'ساحة الألعاب' }
+      ? { key: 'games', label: 'تثبيت الألعاب', title: 'ساحة الألعاب' }
       : path.includes('/s.scaner/')
-        ? { label: 'تثبيت السكنر', title: 'السكنر' }
-        : { label: 'تثبيت المكتبة', title: 'مكتبتي الرقمية' };
+        ? { key: 'scanner', label: 'تثبيت السكنر', title: 'السكنر' }
+        : path.includes('/sin/')
+          ? { key: 'sin', label: 'تثبيت سين', title: 'برنامج سين' }
+          : path.includes('/masroofati/')
+            ? { key: 'masroofati', label: 'تثبيت مصروفاتي', title: 'مصروفاتي' }
+            : { key: 'library', label: 'تثبيت المكتبة', title: 'مكتبتي الرقمية' };
 
   const isStandalone = () =>
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     navigator.standalone === true;
-  if (isStandalone()) return;
+  const fromLibrary = new URLSearchParams(location.search).get('szfrom') === 'library' ||
+    (document.referrer && new URL(document.referrer).pathname.includes('/library/'));
+  const installedKey = 'sarmad-zone-installed-' + config.key;
+  let installed = false;
+  try { installed = localStorage.getItem(installedKey) === '1'; } catch (_) {}
+  if (isStandalone() && !fromLibrary) {
+    installed = true;
+    try { localStorage.setItem(installedKey, '1'); } catch (_) {}
+  }
+  if (installed) return;
 
   let installEvent = null;
   const style = document.createElement('style');
@@ -50,7 +63,7 @@
 
   const hide=()=>{button.hidden=true;};
   window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installEvent=event;});
-  window.addEventListener('appinstalled',hide);
+  window.addEventListener('appinstalled',()=>{try{localStorage.setItem(installedKey,'1');}catch(_){}hide();});
 
   function showGuide(){
     if(document.getElementById('szInstallOverlay'))return;
@@ -93,4 +106,5 @@
     }
     showGuide();
   });
+  if (fromLibrary && isStandalone()) setTimeout(showGuide, 450);
 })();
