@@ -73,12 +73,19 @@ function deleteCategory(type,name){if(!confirm('حذف تصنيف «'+name+'»؟
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));activeTab=b.dataset.tab;render()}));
 
 const installButton=document.getElementById('installApp');let installPrompt=null,toastTimer=null;
-function isInstalled(){return window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true}
+const fromLibrary=new URLSearchParams(location.search).get('szfrom')==='library'||(document.referrer&&new URL(document.referrer).pathname.includes('/library/'));
+const installedKey='sarmad-zone-installed-masroofati';
+const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+function isInstalled(){
+ try{if(localStorage.getItem(installedKey)==='1')return true;}catch(e){}
+ if(standalone&&!fromLibrary){try{localStorage.setItem(installedKey,'1')}catch(e){}return true;}
+ return false;
+}
 function showToast(message){const el=document.getElementById('installToast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),4500)}
-if(isInstalled())installButton.classList.add('hidden');
+if(isInstalled())installButton.classList.add('hidden');else if(fromLibrary&&standalone)showToast('مصروفاتي غير مثبت بشكل مستقل. يمكنك تثبيته من زر التثبيت داخل البرنامج.');
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
 installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')showToast('تم إرسال طلب تثبيت مصروفاتي.');installPrompt=null;}else{showToast('للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».')}});
-window.addEventListener('appinstalled',()=>{installButton.classList.add('hidden');showToast('تم تثبيت مصروفاتي بنجاح على جهازك.')});
+window.addEventListener('appinstalled',()=>{try{localStorage.setItem(installedKey,'1')}catch(e){}installButton.classList.add('hidden');showToast('تم تثبيت مصروفاتي بنجاح على جهازك.')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 </script></body></html>
