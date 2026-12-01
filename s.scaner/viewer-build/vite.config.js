@@ -1,11 +1,14 @@
 import { defineConfig } from "vite";
-import { resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+import { dirname, resolve } from "node:path";
+
+const here = dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
   base: "./",
   publicDir: false,
   build: {
-    outDir: resolve(__dirname, "../viewer-assets"),
+    outDir: resolve(here, "../viewer-assets"),
     emptyOutDir: true,
     target: "es2022",
     manifest: true,
