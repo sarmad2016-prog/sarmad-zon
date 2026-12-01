@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarmad-zone-v21";
+const CACHE_NAME = "sarmad-zone-v22";
 const APP_SCOPE = new URL(self.registration.scope);
 const APP_FILES = [
   "./library/",
