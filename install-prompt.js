@@ -35,7 +35,7 @@
     if (standalone() && !fromLibrary) return;
 
     const style = document.createElement('style');
-    style.textContent = \`
+    style.textContent = `
       #szInstallBanner {
         position: sticky; top: 0; z-index: 2147483000;
         width: min(560px,calc(100% - 20px)); margin: 10px auto; padding: 10px 12px;
@@ -71,23 +71,23 @@
         #szInstallBanner .sz-install-sub {font-size:10px}
         #szInstallBanner .sz-install-action {padding:8px 10px;font-size:11px}
       }
-    \`;
+    `;
     document.head.appendChild(style);
 
     const banner = document.createElement('aside');
     banner.id = 'szInstallBanner';
     banner.setAttribute('role','region');
     banner.setAttribute('aria-label','تثبيت التطبيق');
-    banner.innerHTML = \`
+    banner.innerHTML = `
       <span class="sz-install-mark" aria-hidden="true">⬇</span>
       <span class="sz-install-copy">
-        <span class="sz-install-title">ثبّت \${config.name} على جهازك</span>
+        <span class="sz-install-title">ثبّت ${config.name} على جهازك</span>
         <span class="sz-install-sub">وصول أسرع وفتح مستقل من شاشة جهازك</span>
         <span class="sz-install-hint" id="szInstallHint"></span>
       </span>
       <button class="sz-install-action" type="button">تثبيت</button>
       <button class="sz-install-close" type="button" aria-label="إخفاء التنبيه">×</button>
-    \`;
+    `;
     document.body.insertBefore(banner, document.body.firstChild);
 
     let touchStartY = null, dismissed = false;
