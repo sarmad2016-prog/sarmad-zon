@@ -1,6 +1,6 @@
-const CACHE = 's-scaner-v18';
+const CACHE = 's-scaner-v19';
 const ROOT = new URL('./', self.location).pathname;
-const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'app-icon.svg'];
+const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'app-icon.svg', ROOT + 'splash-screen-logo.svg'];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
