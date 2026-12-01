@@ -926,7 +926,7 @@ addEventListener('resize',paper);
 async function cap(sc){const c=$('#paper').cloneNode(true);c.style.zoom=1;const w=document.createElement('div');w.style.cssText='position:fixed;left:-99999px;top:0';w.append(c);document.body.append(w);await document.fonts.ready;try{return await html2canvas(c,{scale:sc,backgroundColor:'#fff',useCORS:true})}finally{w.remove()}}
 function dl(b,n){const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=n;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
 async function exp(t){const x=$('#xs');x.textContent='جارٍ التصدير…';try{
-if(t=='docx'){let css='';[...document.styleSheets].forEach(z=>{try{[...z.cssRules].forEach(r=>{if(r.type!==5)css+=r.cssText})}catch(e){}});const f=getComputedStyle($('#paper')).fontFamily;dl(new Blob(['\ufeff<html dir="rtl"><head><meta charset="utf-8"><style>'+css+'body{font-family:'+f+'}</style></head><body>'+$('#paper').innerHTML+'<script src="../install-prompt.js?v=3"></script></body></html>'],{type:'application/msword'}),FN()+'.doc')}
+if(t=='docx'){let css='';[...document.styleSheets].forEach(z=>{try{[...z.cssRules].forEach(r=>{if(r.type!==5)css+=r.cssText})}catch(e){}});const f=getComputedStyle($('#paper')).fontFamily;dl(new Blob(['\ufeff<html dir="rtl"><head><meta charset="utf-8"><style>'+css+'body{font-family:'+f+'}</style></head><body>'+$('#paper').innerHTML+'</body></html>'],{type:'application/msword'}),FN()+'.doc')}
 else{const cv=await cap(window.XS||3);
 if(t=='png'||t=='jpg')cv.toBlob(b=>dl(b,FN()+'.'+t),t=='png'?'image/png':'image/jpeg',.95);
 else{const[w,h]=SZ[S.size],pdf=new jspdf.jsPDF({unit:'mm',format:[w,h]}),ph=Math.floor(cv.width*h/w);let y=0,fi=1;
@@ -1502,4 +1502,4 @@ kbx=function(){
   }
 })();
 </script>
-</body></html>
+<script src="../install-prompt.js?v=3"></script></body></html>
