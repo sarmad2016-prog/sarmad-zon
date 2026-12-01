@@ -1085,7 +1085,7 @@ async function openTrashPreview(item){
  try{
   const files=await makeTrashPreviewFiles(item);
   if(!files.length){toast('هذا العنصر لا يحتوي ملفاً صالحاً للمعاينة');return}
-  await trashViewerReady;
+  if(!window.SarmadTrashViewer){toast('عارض المستندات لم يكتمل تجهيزه بعد');return}
   activeTrashPreviewId=item.id;
   $('trashPreviewTitle').textContent=item.name||'معاينة الملف';
   $('trashPreviewModal').classList.remove('hidden');
