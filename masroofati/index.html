@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="../install-prompt.js?v=7"></script>
+<script src="../install-prompt.js?v=8"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17623f"><meta name="description" content="إدارة الدخل والمصروفات الشهرية">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -31,7 +31,7 @@ button,input,select,textarea{font-family:"Cairo","Segoe UI",Arial,sans-serif!imp
 @media(max-width:650px){.header-actions{width:100%;justify-content:space-between}.month-wrap{flex:1;min-width:0}.install-btn{padding:9px 10px;font-size:13px}.brand h1{font-size:27px!important}}
 </style></head>
 <body><div class="shell">
-<header><div class="brand"><div class="logo"><img src="../icon.svg" alt="شعار سرمد"></div><div><h1>مصروفاتي</h1><p>إدارة دخلك ومصروفاتك بسهولة</p></div></div><div class="header-actions"><div class="month-wrap"><label for="month">الشهر المحدد</label><input id="month" type="month"></div><button class="btn install-btn" id="installApp" type="button">＋ تثبيت التطبيق</button></div></header>
+<header><div class="brand"><div class="logo"><img src="../icon.svg" alt="شعار سرمد"></div><div><h1>مصروفاتي</h1><p>إدارة دخلك ومصروفاتك بسهولة</p></div></div><div class="header-actions"><div class="month-wrap"><label for="month">الشهر المحدد</label><input id="month" type="month"></div></div></header>
 <section class="stats">
 <div class="stat"><div class="k"><i class="dot"></i> مجموع الدخل</div><strong id="totalIncome">0</strong><div class="currency">دينار عراقي</div></div>
 <div class="stat exp"><div class="k"><i class="dot"></i> مجموع المصروفات</div><strong id="totalExpense">0</strong><div class="currency">دينار عراقي</div></div>
@@ -44,7 +44,7 @@ button,input,select,textarea{font-family:"Cairo","Segoe UI",Arial,sans-serif!imp
 <section id="expense" class="view hidden"><div class="toolbar"><h2>بنود المصروفات</h2><div class="actions"><button class="btn primary" onclick="openTransaction('expense')">＋ تسجيل مصروف</button><button class="btn light" onclick="openCategory('expense')">إضافة بند</button></div></div><div id="expenseCats" class="cards"></div></section>
 
 <footer>مصروفاتي · sarmad</footer></div>
-<div id="installToast" class="toast hidden" role="status" aria-live="polite"></div><dialog id="transactionDialog"><form class="modal" id="transactionForm"><h3 id="transactionTitle">إضافة عملية</h3><input type="hidden" id="txId"><div class="field"><label>نوع العملية</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div><div class="field"><label>التصنيف</label><select id="txCategory" required></select></div><div class="field"><label>المبلغ بالدينار العراقي</label><input id="txAmount" type="number" min="1" step="1" required placeholder="مثلاً 500000"></div><div class="field"><label>التاريخ</label><input id="txDate" type="date" required></div><div class="field"><label>ملاحظة (اختياري)</label><textarea id="txNote" rows="2" placeholder="تفاصيل إضافية"></textarea></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ العملية</button><button class="btn light" type="button" onclick="transactionDialog.close()">إلغاء</button></div></form></dialog>
+<dialog id="transactionDialog"><form class="modal" id="transactionForm"><h3 id="transactionTitle">إضافة عملية</h3><input type="hidden" id="txId"><div class="field"><label>نوع العملية</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div><div class="field"><label>التصنيف</label><select id="txCategory" required></select></div><div class="field"><label>المبلغ بالدينار العراقي</label><input id="txAmount" type="number" min="1" step="1" required placeholder="مثلاً 500000"></div><div class="field"><label>التاريخ</label><input id="txDate" type="date" required></div><div class="field"><label>ملاحظة (اختياري)</label><textarea id="txNote" rows="2" placeholder="تفاصيل إضافية"></textarea></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ العملية</button><button class="btn light" type="button" onclick="transactionDialog.close()">إلغاء</button></div></form></dialog>
 <dialog id="categoryDialog"><form class="modal" id="categoryForm"><h3 id="categoryTitle">إضافة تصنيف</h3><input type="hidden" id="catType"><input type="hidden" id="catOld"><div class="field"><label>اسم التصنيف</label><input id="catName" maxlength="40" required placeholder="اكتب اسم التصنيف"></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn light" type="button" onclick="categoryDialog.close()">إلغاء</button></div></form></dialog>
 <script>
 const DEFAULTS={income:['الراتب','الطلب'],expense:['الإيجار','أقساط المدرسة','أقساط أجهزة','سلفة','دين','أجور خطوط','مولدة كهرباء','إنترنت']};
@@ -73,20 +73,6 @@ categoryForm.addEventListener('submit',e=>{e.preventDefault();const type=catType
 function deleteCategory(type,name){if(!confirm('حذف تصنيف «'+name+'»؟ العمليات السابقة تبقى محفوظة باسم التصنيف القديم.'))return;state.categories[type]=state.categories[type].filter(x=>x!==name);save()}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));activeTab=b.dataset.tab;render()}));
 
-const installButton=document.getElementById('installApp');let installPrompt=null,toastTimer=null;
-const fromLibrary=new URLSearchParams(location.search).get('szfrom')==='library'||(document.referrer&&new URL(document.referrer).pathname.includes('/library/'));
-const installedKey='sarmad-zone-installed-masroofati';
-const standalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
-function isInstalled(){
- try{if(localStorage.getItem(installedKey)==='1')return true;}catch(e){}
- if(standalone&&!fromLibrary){try{localStorage.setItem(installedKey,'1')}catch(e){}return true;}
- return false;
-}
-function showToast(message){const el=document.getElementById('installToast');el.textContent=message;el.classList.remove('hidden');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.add('hidden'),4500)}
-if(isInstalled())installButton.classList.add('hidden');else if(fromLibrary&&standalone)showToast('مصروفاتي غير مثبت بشكل مستقل. يمكنك تثبيته من زر التثبيت داخل البرنامج.');
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e});
-installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();const choice=await installPrompt.userChoice;if(choice.outcome==='accepted')showToast('تم إرسال طلب تثبيت مصروفاتي.');installPrompt=null;}else{showToast('للتثبيت: افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».')}});
-window.addEventListener('appinstalled',()=>{try{localStorage.setItem(installedKey,'1')}catch(e){}installButton.classList.add('hidden');showToast('تم تثبيت مصروفاتي بنجاح على جهازك.')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
 </script></body></html>
