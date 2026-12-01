@@ -12,15 +12,17 @@ export default defineConfig({
     emptyOutDir: true,
     target: "es2022",
     manifest: true,
-    chunkSizeWarningLimit: 4000,
+    chunkSizeWarningLimit: 5000,
     rollupOptions: {
       external: ["@napi-rs/canvas"],
       output: {
+        inlineDynamicImports: true,
         entryFileNames: "open-file-viewer.js",
-        chunkFileNames: "chunks/[name]-[hash].js",
-        assetFileNames: (asset) => asset.name?.endsWith(".css")
-          ? "open-file-viewer.css"
-          : "assets/[name]-[hash][extname]"
+        assetFileNames: (asset) => {
+          if (asset.name?.endsWith(".css")) return "open-file-viewer.css";
+          if (asset.name?.endsWith(".mjs")) return "pdf.worker.mjs";
+          return "assets/[name][extname]";
+        }
       }
     }
   }
