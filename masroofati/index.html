@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
+<script src="../install-prompt.js?v=7"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#17623f"><meta name="description" content="إدارة الدخل والمصروفات الشهرية">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -88,4 +89,4 @@ installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt
 window.addEventListener('appinstalled',()=>{try{localStorage.setItem(installedKey,'1')}catch(e){}installButton.classList.add('hidden');showToast('تم تثبيت مصروفاتي بنجاح على جهازك.')});
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();
-</script><script src="../install-prompt.js?v=6"></script></body></html>
+</script></body></html>
