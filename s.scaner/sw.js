@@ -6,8 +6,8 @@ const FILES = [
   ROOT + 'manifest.webmanifest',
   ROOT + 'app-icon.svg',
   ROOT + 'splash-screen-logo.svg',
-  ROOT + 'viewer-assets/open-file-viewer.js',
-  ROOT + 'viewer-assets/open-file-viewer.css',
+  ROOT + 'viewer-assets/open-file-viewer.js?v=1',
+  ROOT + 'viewer-assets/open-file-viewer.css?v=1',
   ROOT + 'viewer-assets/pdf.worker.mjs',
   ROOT + 'viewer-assets/pdf2.worker.mjs'
 ];
