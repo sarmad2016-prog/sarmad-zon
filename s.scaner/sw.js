@@ -1,4 +1,4 @@
-const CACHE = 's-scaner-v27';
+const CACHE = 's-scaner-v28';;
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [
   ROOT,
