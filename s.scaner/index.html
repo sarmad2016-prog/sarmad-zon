@@ -656,19 +656,28 @@ $('btnTheme').onclick=toggleTheme;
    ملاحظة: يعمل هذا عادة بشكل طبيعي عند فتح الملف مباشرة في المتصفح (كروم/فايرفوكس/سفاري)، إلا إذا كان
    المتصفح في وضع التصفح الخفي أو يمنع التخزين لملفات file:// صراحة؛ في هذه الحالة يستمر البرنامج
    بالعمل لكن بدون حفظ دائم (بنفس سلوك النسخة السابقة). */
-const DB_NAME='sarmadScannerDB',DB_VER=1;
+const DB_NAME='sarmadScannerDB',DB_VER=2;
 let _dbPromise=null;
 function dbOpen(){
  if(_dbPromise)return _dbPromise;
  _dbPromise=new Promise((res,rej)=>{
   try{
    const rq=indexedDB.open(DB_NAME,DB_VER);
-   rq.onupgradeneeded=()=>{
-    const db=rq.result;
+   rq.onupgradeneeded=event=>{
+    const db=rq.result,tx=rq.transaction;
     if(!db.objectStoreNames.contains('groups'))db.createObjectStore('groups',{keyPath:'id'});
     if(!db.objectStoreNames.contains('misc'))db.createObjectStore('misc',{keyPath:'key'});
+    if(!db.objectStoreNames.contains('trash'))db.createObjectStore('trash',{keyPath:'id'});
+    if(event.oldVersion<2 && db.objectStoreNames.contains('misc')){
+     const old=tx.objectStore('misc').get('scannerTrash');
+     old.onsuccess=()=>{
+      const rows=old.result&&Array.isArray(old.result.value)?old.result.value:[];
+      const store=tx.objectStore('trash');
+      rows.forEach(item=>{if(item&&item.id)store.put(item);});
+     };
+    }
    };
-   rq.onsuccess=()=>res(rq.result);
+   rq.onsuccess=()=>{const db=rq.result;db.onversionchange=()=>db.close();res(db);};
    rq.onerror=()=>rej(rq.error);
   }catch(e){rej(e);}
  });
@@ -686,14 +695,83 @@ function dbLibraryChange(key,id,item){
 async function dbSetMisc(key,value){try{const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('misc','readwrite');tx.objectStore('misc').put({key,value});tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){}}
 async function dbGetMisc(key){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('misc','readonly');const rq=tx.objectStore('misc').get(key);rq.onsuccess=()=>res(rq.result?rq.result.value:undefined);rq.onerror=()=>rej(rq.error);});}
 const TRASH_TTL=7*24*60*60*1000;
-async function trashRead(){const rows=await dbGetMisc('scannerTrash');return Array.isArray(rows)?rows:[];}
-async function trashWrite(rows){return dbSetMisc('scannerTrash',rows);}
-async function trashAdd(kind,payload,name){if(!payload)return;const rows=await trashRead();rows.unshift({id:'tr-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),kind,payload,name:name||payload.name||'عنصر',deletedAt:Date.now()});await trashWrite(rows);}
-async function trashPurge(){const rows=await trashRead(),keep=rows.filter(x=>Date.now()-(x.deletedAt||0)<TRASH_TTL);if(keep.length!==rows.length)await trashWrite(keep);return keep;}
-async function trashRestore(id){const rows=await trashRead(),item=rows.find(x=>x.id===id);if(!item)return false;if(item.kind==='group'){await dbPutGroup(item.payload);if(!state.groups.some(g=>g.id===item.payload.id))state.groups.push({...item.payload,sel:false});renderGroups();}else if(item.kind==='recent'){const list=await dbGetMisc('recentFiles');const arr=Array.isArray(list)?list:[];if(!arr.some(x=>recentEntryKey(x)===recentEntryKey(item.payload)))arr.unshift(item.payload);await dbSetMisc('recentFiles',arr);recentFiles=arr;renderRecentFiles();}await trashWrite(rows.filter(x=>x.id!==id));return true;}
+async function trashRead(){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('trash','readonly'),rq=tx.objectStore('trash').getAll();
+  rq.onsuccess=()=>resolve(rq.result||[]);rq.onerror=()=>reject(rq.error);
+ });
+}
+async function trashWrite(rows){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('trash','readwrite'),store=tx.objectStore('trash');
+  store.clear();(rows||[]).forEach(item=>store.put(item));
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('تعذر تحديث سلة المحذوفات'));
+ });
+}
+async function trashAdd(kind,payload,name){
+ if(!payload)return;
+ const db=await dbOpen(),item={id:'tr-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),kind,payload,name:name||payload.name||'عنصر',deletedAt:Date.now()};
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction('trash','readwrite');tx.objectStore('trash').put(item);
+  tx.oncomplete=()=>resolve(item);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);
+ });
+}
+async function trashPurge(){
+ const rows=await trashRead(),keep=rows.filter(x=>Date.now()-(x.deletedAt||0)<TRASH_TTL);
+ if(keep.length!==rows.length)await trashWrite(keep);
+ return keep;
+}
+async function trashRestore(id){
+ const rows=await trashRead(),item=rows.find(x=>x.id===id);if(!item)return false;
+ if(item.kind==='group'){
+  await dbPutGroup(item.payload);
+  if(!state.groups.some(g=>g.id===item.payload.id))state.groups.push({...item.payload,sel:false});
+  renderGroups();
+ }else if(item.kind==='recent'){
+  const list=await dbGetMisc('recentFiles'),arr=Array.isArray(list)?list:[];
+  if(!arr.some(x=>recentEntryKey(x)===recentEntryKey(item.payload)))arr.unshift(item.payload);
+  await dbSetMisc('recentFiles',arr);recentFiles=arr;renderRecentFiles();
+ }
+ await trashWrite(rows.filter(x=>x.id!==id));return true;
+}
 async function trashDeleteForever(id){const rows=await trashRead();await trashWrite(rows.filter(x=>x.id!==id));}
-async function openTrash(){const rows=await trashPurge(),box=document.getElementById('trashItems');box.innerHTML='';if(!rows.length)box.innerHTML='<div style="padding:18px;text-align:center;color:var(--sub)">سلة المحذوفات فارغة</div>';rows.forEach(item=>{const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)';const info=document.createElement('div');info.style.cssText='flex:1;min-width:0';const name=document.createElement('strong');name.textContent=item.name;const meta=document.createElement('small');meta.style.cssText='display:block;color:var(--sub);margin-top:3px';meta.textContent='يحذف نهائياً بعد '+Math.max(0,7-Math.floor((Date.now()-item.deletedAt)/86400000))+' أيام';info.append(name,meta);const restore=document.createElement('button');restore.className='btn secondary';restore.textContent='استعادة';restore.onclick=async()=>{await trashRestore(item.id);openTrash();toast('تمت الاستعادة');};const del=document.createElement('button');del.className='btn danger';del.textContent='حذف نهائي';del.onclick=async()=>{if(await askConfirm('سيُحذف هذا العنصر نهائياً ولا يمكن استعادته.','حذف نهائي')){await trashDeleteForever(item.id);openTrash();}};row.append(info,restore,del);box.append(row);});document.getElementById('trashModal').classList.remove('hidden');}
-async function dbDelGroup(id){try{const db=await dbOpen();const group=await new Promise((res,rej)=>{const tx=db.transaction('groups','readonly');const rq=tx.objectStore('groups').get(id);rq.onsuccess=()=>res(rq.result);rq.onerror=()=>rej(rq.error);});if(group)await trashAdd('group',group,group.name);return await new Promise((res,rej)=>{const tx=db.transaction('groups','readwrite');tx.objectStore('groups').delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){}}
+async function openTrash(){
+ try{
+  const rows=await trashPurge(),box=document.getElementById('trashItems');box.innerHTML='';
+  if(!rows.length)box.innerHTML='<div style="padding:18px;text-align:center;color:var(--sub)">سلة المحذوفات فارغة</div>';
+  rows.forEach(item=>{
+   const row=document.createElement('div');row.style.cssText='display:flex;align-items:center;gap:8px;padding:10px;border-bottom:1px solid var(--line)';
+   const info=document.createElement('div');info.style.cssText='flex:1;min-width:0';
+   const name=document.createElement('strong');name.textContent=item.name;
+   const meta=document.createElement('small');meta.style.cssText='display:block;color:var(--sub);margin-top:3px';
+   meta.textContent='يحذف نهائياً بعد '+Math.max(0,7-Math.floor((Date.now()-item.deletedAt)/86400000))+' أيام';
+   info.append(name,meta);
+   const restore=document.createElement('button');restore.className='btn secondary';restore.textContent='استعادة';
+   restore.onclick=async()=>{try{await trashRestore(item.id);await openTrash();toast('تمت الاستعادة');}catch(e){toast('تعذرت استعادة العنصر');}};
+   const del=document.createElement('button');del.className='btn danger';del.textContent='حذف نهائي';
+   del.onclick=async()=>{if(await askConfirm('سيُحذف هذا العنصر نهائياً ولا يمكن استعادته.','حذف نهائي')){try{await trashDeleteForever(item.id);await openTrash();}catch(e){toast('تعذر الحذف النهائي');}}};
+   row.append(info,restore,del);box.append(row);
+  });
+  document.getElementById('trashModal').classList.remove('hidden');
+ }catch(e){toast('تعذر فتح سلة المحذوفات — تحقق من مساحة التخزين');}
+}
+async function dbDelGroup(id){
+ const db=await dbOpen();
+ return new Promise((resolve,reject)=>{
+  const tx=db.transaction(['groups','trash'],'readwrite'),groups=tx.objectStore('groups'),trash=tx.objectStore('trash');
+  const rq=groups.get(id);
+  rq.onsuccess=()=>{
+   const group=rq.result;
+   if(group){
+    trash.put({id:'tr-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),kind:'group',payload:group,name:group.name||'ملف محفوظ',deletedAt:Date.now()});
+    groups.delete(id);
+   }
+  };
+  tx.oncomplete=()=>resolve();tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('تعذر نقل الملف إلى سلة المحذوفات'));
+ });
+}
 function persistPages(){dbSetMisc('currentPages',state.pages);}
 function updatePendingBatchNotice(){
  const box=$('pendingBatchNotice');if(!box)return;
@@ -2329,7 +2407,11 @@ function renderGroups(){
   div.querySelector('.gname').textContent=g.name;
   div.querySelector('input').onchange=e=>{g.sel=e.target.checked;div.classList.toggle('sel',g.sel);};
    div.querySelector('.gedit').onclick=()=>{askName('إعادة تسمية الملف',n=>{g.name=n;renderGroups();persistGroupSave(g).then(loadRecentFiles);},'pencil');};
-   div.querySelector('.gdel').onclick=async()=>{if(await askConfirm('سيتم حذف الملف «'+g.name+'» نهائياً مع صوره.','حذف المجموعة')){state.groups=state.groups.filter(x=>x.id!==g.id);renderGroups();persistGroupDelete(g.id).then(loadRecentFiles);}};
+   div.querySelector('.gdel').onclick=async()=>{
+    if(!await askConfirm('سيتم نقل الملف «'+g.name+'» إلى سلة المحذوفات لمدة 7 أيام.','حذف المجموعة'))return;
+    try{await persistGroupDelete(g.id);state.groups=state.groups.filter(x=>x.id!==g.id);renderGroups();await loadRecentFiles();toast('تم نقل الملف إلى سلة المحذوفات');}
+    catch(e){toast('تعذر نقل الملف إلى سلة المحذوفات');}
+   };
    div.querySelector('.gthumb').onclick=()=>openScannerGroup(g);
    div.querySelector('.ginfo').onclick=()=>openScannerGroup(g);
   wrap.appendChild(div);
@@ -2337,8 +2419,12 @@ function renderGroups(){
 }
 $('btnDelGroups').onclick=async()=>{
  const sel=state.groups.filter(g=>g.sel);if(!sel.length){toast('حدد ملفاً واحداً على الأقل للحذف');return;}
- if(!await askConfirm('سيتم حذف '+sel.length+' ملفات محددة نهائياً مع صورها.','حذف المجموعات'))return;
- state.groups=state.groups.filter(g=>!g.sel);renderGroups();toast('تم الحذف ✓');Promise.all(sel.map(g=>persistGroupDelete(g.id))).then(loadRecentFiles);
+ if(!await askConfirm('سيتم نقل '+sel.length+' ملفات محددة إلى سلة المحذوفات لمدة 7 أيام.','حذف المجموعات'))return;
+ try{
+  await Promise.all(sel.map(g=>persistGroupDelete(g.id)));
+  const ids=new Set(sel.map(g=>g.id));state.groups=state.groups.filter(g=>!ids.has(g.id));
+  renderGroups();await loadRecentFiles();toast('تم نقل الملفات إلى سلة المحذوفات');
+ }catch(e){toast('تعذر نقل بعض الملفات إلى سلة المحذوفات');await loadPersisted();}
 };
 $('btnMergeGroups').onclick=()=>{
  const sel=state.groups.filter(g=>g.sel);
