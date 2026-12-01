@@ -687,7 +687,7 @@ function dbOpen(){
  });
  return _dbPromise;
 }
-async function dbPutGroup(g){try{const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('groups','readwrite');tx.objectStore('groups').put(g);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){}}
+async function dbPutGroup(g){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('groups','readwrite');tx.objectStore('groups').put(g);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);tx.onabort=()=>rej(tx.error||new Error('تعذر حفظ الملف'));});}
 async function dbDelGroup(id){try{const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('groups','readwrite');tx.objectStore('groups').delete(id);tx.oncomplete=()=>res();tx.onerror=()=>rej(tx.error);});}catch(e){}}
 async function dbAllGroups(){const db=await dbOpen();return new Promise((res,rej)=>{const tx=db.transaction('groups','readonly');const rq=tx.objectStore('groups').getAll();rq.onsuccess=()=>res(rq.result||[]);rq.onerror=()=>rej(rq.error);});}
 let _libraryWriteQueue=Promise.resolve();
