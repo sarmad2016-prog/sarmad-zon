@@ -5,12 +5,12 @@
     : path.includes('/s.scaner/') ? {key:'scanner',name:'سكنر'}
     : path.includes('/sin/') ? {key:'sin',name:'سين'}
     : path.includes('/masroofati/') ? {key:'masroofati',name:'مصروفاتي'}
+    : path.includes('/games/') ? {key:'games',name:'ساحة الألعاب'}
     : path.includes('/library/') ? {key:'library',name:'مكتبتي الرقمية'}
     : null;
   if (!config || path.includes('/games/')) return;
   if (document.getElementById('szInstallBanner')) return;
 
-  const installedKey = 'sarmad-zone-installed-' + config.key;
     const standalone = () =>
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     navigator.standalone === true;
@@ -19,11 +19,7 @@
     (document.referrer && new URL(document.referrer).pathname.includes('/library/'))
   );
   let installed = standalone() && !fromLibrary;
-  try { installed = installed || localStorage.getItem(installedKey) === '1'; } catch (_) {}
-  if (installed) {
-    try { localStorage.setItem(installedKey, '1'); } catch (_) {}
-    return;
-  }
+  if (installed) return;
 
   let installEvent = null;
   let touchStartY = null;
@@ -32,11 +28,11 @@
   const style = document.createElement('style');
   style.textContent = `
     #szInstallBanner {
-      position: relative;
-      top: auto;
+      position: sticky;
+      top: 0;
       left: auto;
       transform: none;
-      margin: 10px auto;
+      margin: 8px auto 10px;
       padding-top: max(10px, env(safe-area-inset-top, 0px));
       z-index: 2147483000;
       width: min(560px, calc(100% - 20px));
@@ -167,9 +163,8 @@
   const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
     (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
   banner.querySelector('.sz-install-action').addEventListener('click',async () => {
-    if (installed || standalone()) {
+    if (installed || (standalone() && !fromLibrary)) {
       installed = true;
-      try { localStorage.setItem(installedKey,'1'); } catch (_) {}
       banner.remove();
       return;
     }
@@ -181,7 +176,6 @@
         const choice = await promptEvent.userChoice;
         if (choice && choice.outcome === 'accepted') {
           installed = true;
-          try { localStorage.setItem(installedKey,'1'); } catch (_) {}
           banner.remove();
         }
       } catch (_) {}
@@ -199,7 +193,6 @@
   });
   window.addEventListener('appinstalled',() => {
     installed = true;
-    try { localStorage.setItem(installedKey,'1'); } catch (_) {}
     banner.remove();
   });
 
