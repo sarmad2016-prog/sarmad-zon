@@ -883,7 +883,7 @@ button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
-const APP_VERSION='6.10.6';
+const APP_VERSION='6.10.7';
 
 /* ===== أيقونات SVG بدل الإيموجي =====
    بعض متصفحات الويب فيو المستخدمة في تطبيقات تغليف المواقع (مثل appsgeyser) لا تملك خط إيموجي كامل،
@@ -1049,7 +1049,6 @@ async function trashRestore(id){
 }
 async function trashDeleteForever(id){const rows=await trashRead();await trashWrite(rows.filter(x=>x.id!==id));}
 let previewedTrashId=null,activeTrashPreviewId=null;
-const trashViewerReady=window.SarmadTrashViewer?Promise.resolve():new Promise(resolve=>window.addEventListener('sarmad-viewer-ready',resolve,{once:true}));
 async function trashPageToFile(page,name,index){
  const src=page?.url||page?.src;
  if(!src) return null;
