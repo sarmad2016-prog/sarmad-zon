@@ -15,7 +15,11 @@
   const standalone = () =>
     (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
     navigator.standalone === true;
-  let installed = standalone();
+  const fromLibrary = config.key !== 'library' && (
+    new URLSearchParams(location.search).get('szfrom') === 'library' ||
+    (document.referrer && new URL(document.referrer).pathname.includes('/library/'))
+  );
+  let installed = standalone() && !fromLibrary;
   try { installed = installed || localStorage.getItem(installedKey) === '1'; } catch (_) {}
   if (installed) {
     try { localStorage.setItem(installedKey, '1'); } catch (_) {}
@@ -30,8 +34,10 @@
   const style = document.createElement('style');
   style.textContent = `
     #szInstallBanner {
-      position: fixed;
-      top: max(8px, env(safe-area-inset-top, 0px));
+      position: sticky;
+      top: 0;
+      margin: 8px auto 10px;
+      padding-top: max(10px, env(safe-area-inset-top, 0px));
       left: 50%;
       transform: translateX(-50%);
       z-index: 2147483000;
@@ -139,7 +145,8 @@
     <button class="sz-install-action" type="button">تثبيت</button>
     <button class="sz-install-close" type="button" aria-label="إخفاء التنبيه">×</button>
   `;
-  (document.body || document.documentElement).appendChild(banner);
+  const host = document.body || document.documentElement;
+  host.insertBefore(banner, host.firstChild);
 
   const hideForNow = () => {
     if (dismissed) return;
