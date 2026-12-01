@@ -1,4 +1,4 @@
-const CACHE_NAME = "sarmad-zone-v15";
+const CACHE_NAME = "sarmad-zone-v16";
 const APP_SCOPE = new URL(self.registration.scope);
 const APP_FILES = [
   "./library/",
@@ -41,7 +41,7 @@ self.addEventListener("install", event => {
 self.addEventListener("activate", event => {
   event.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key))))
+      .then(keys => Promise.all(keys.filter(key => key.startsWith("sarmad-zone-") && key !== CACHE_NAME).map(key => caches.delete(key))))
       .then(() => self.clients.claim())
   );
 });
