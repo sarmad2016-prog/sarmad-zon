@@ -1,6 +1,16 @@
-const CACHE = 's-scaner-v24';
+const CACHE = 's-scaner-v25';
 const ROOT = new URL('./', self.location).pathname;
-const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'app-icon.svg', ROOT + 'splash-screen-logo.svg'];
+const FILES = [
+  ROOT,
+  ROOT + 'index.html',
+  ROOT + 'manifest.webmanifest',
+  ROOT + 'app-icon.svg',
+  ROOT + 'splash-screen-logo.svg',
+  ROOT + 'viewer-assets/open-file-viewer.js',
+  ROOT + 'viewer-assets/open-file-viewer.css',
+  ROOT + 'viewer-assets/pdf.worker.mjs',
+  ROOT + 'viewer-assets/pdf2.worker.mjs'
+];
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES)).then(() => self.skipWaiting()));
 });
