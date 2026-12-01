@@ -21,7 +21,9 @@
       : path.includes('/library/') ? {key:'library',name:'مكتبتي الرقمية'}
       : null;
     const alreadyInstalledHere = () => {
-      if (config.key !== 'masroofati' || !standalone()) return false;
+      const isStandaloneNow = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        navigator.standalone === true;
+      if (config.key !== 'masroofati' || !isStandaloneNow) return false;
       try { return localStorage.getItem('sarmad-zone-installed-masroofati') === '1'; }
       catch (_) { return false; }
     };
