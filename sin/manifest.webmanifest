@@ -1,0 +1,15 @@
+{
+  "id": "./",
+  "name": "سين — برنامج المستندات",
+  "short_name": "سين",
+  "description": "تطبيق سين بعد تخصيصه، لفتحه كتطبيق مستقل على الهاتف",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#e3ecea",
+  "theme_color": "#0d3f29",
+  "icons": [{"src":"./icon.svg?v=1","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}
