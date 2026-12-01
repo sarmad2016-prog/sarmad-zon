@@ -1438,8 +1438,13 @@ kbx=function(){
   var isAndroid=/Android/i.test(ua);
   var isMac=/Macintosh|Mac OS X/i.test(ua)&&!isIOS;
   var standalone=(window.matchMedia&&window.matchMedia('(display-mode: standalone)').matches)||navigator.standalone===true;
+  var fromLibrary=new URLSearchParams(location.search).get('szfrom')==='library' ||
+    (document.referrer && new URL(document.referrer).pathname.indexOf('/library/')!==-1);
+  var installedKey='sarmad-zone-installed-sin',installed=false;
+  try{installed=localStorage.getItem(installedKey)==='1';}catch(e){}
+  if(standalone&&!fromLibrary){installed=true;try{localStorage.setItem(installedKey,'1');}catch(e){}}
   function hide(){btn.style.display='none';}
-  function show(){if(!standalone)btn.style.display='flex';}
+  function show(){if(!installed)btn.style.display='flex';}
   function openHelp(){
     var rows=[];
     if(isIOS){
@@ -1490,8 +1495,8 @@ kbx=function(){
   help.addEventListener('click',function(e){if(e.target===help)closeHelp();});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')closeHelp();});
   window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();deferredPrompt=e;show();});
-  window.addEventListener('appinstalled',function(){standalone=true;hide();});
-  if(standalone){hide();}else{show();}
+  window.addEventListener('appinstalled',function(){installed=true;try{localStorage.setItem(installedKey,'1');}catch(e){}hide();});
+  if(installed){hide();}else{show();if(fromLibrary&&standalone)setTimeout(openHelp,450);}
   if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost'||location.hostname==='127.0.0.1')){
     window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js',{scope:'./'}).catch(function(err){console.warn('تعذر تسجيل Service Worker:',err);});});
   }
