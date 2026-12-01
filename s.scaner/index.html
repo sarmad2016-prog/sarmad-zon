@@ -1205,7 +1205,7 @@ function askYesNoCancel(msg,title,icon){
 function askConfirm(message,title,okLabel,cancelLabel){
  return new Promise(resolve=>{
   $('confirmTitle').textContent=title||'تأكيد الحذف';$('confirmMessage').textContent=message||'هل تريد بالتأكيد حذف هذا العنصر؟';$('confirmIcon').innerHTML=ic('trash');
-  $('confirmOk').textContent=okLabel||'حذف';$('confirmCancel').textContent=cancelLabel||'إلغاء';$('confirmOk').className='btn '+((okLabel&&okLabel!=='حذف')?'primary':'danger');$('confirmModal').classList.remove('hidden');
+  $('confirmOk').textContent=okLabel||'حذف';$('confirmCancel').textContent=cancelLabel||'إلغاء';$('confirmCancel').className='btn ghost';$('confirmOk').className='btn '+((okLabel&&okLabel!=='حذف')?'primary':'danger');$('confirmModal').classList.remove('hidden');
   const done=v=>{$('confirmModal').classList.add('hidden');$('confirmOk').onclick=null;$('confirmCancel').onclick=null;resolve(v);};
   $('confirmOk').onclick=()=>done(true);$('confirmCancel').onclick=()=>done(false);
  });
@@ -2733,7 +2733,7 @@ $('cardPrintMake').onclick=async()=>{
  finally{btn.disabled=false;btn.textContent='إنشاء PDF للطباعة';}
 };
 
-$('btnClear').onclick=async()=>{if(state.pages.length&&await askConfirm('سيتم حذف جميع الصفحات الحالية نهائياً.','مسح كل الصفحات')){state.pages=[];fileQueue=[];pageSel.clear();renderPages();persistPages();}};
+$('btnClear').onclick=async()=>{if(!state.pages.length)return;const confirmation=askConfirm('سيتم حذف جميع الصفحات الحالية نهائياً.','مسح كل الصفحات');$('confirmCancel').className='btn primary';if(await confirmation){state.pages=[];fileQueue=[];pageSel.clear();renderPages();persistPages();}};
 $('btnPageSelMode').onclick=()=>{
  pageSelMode=!pageSelMode;pageSel.clear();
  $('btnPageSelMode').classList.toggle('on',pageSelMode);
