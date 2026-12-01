@@ -390,6 +390,12 @@ header h1{color:var(--acc2)}
 
 
 /* هوية موحدة: أخضر وذهبي منفصلان مع لمعان مستمر لكل عناصر التحكم */
+
+#btnTheme,#btnCam,#btnUpload,#btnCamBatch,#btnImportFiles,#btnSaveGroup,#btnSendGroups,#btnDone,#btnOCR,#btnBack,#btnAdd,#cardPrintMake,#viewerUsePage,#viewerAddImages,#nameOk,#sendAsPdf,#recentShareSend,#recentDeleteSelected,#recentShareSelected{background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
+#btnSettings,#btnReviewPending,#btnMergeGroups,#btnCardPrint,#viewerPrev,#viewerNext,#viewerDownload,#viewerReplaceImage,#ync3No,#nameCancel,#btnBackup,#sendAsImg,#recentShareDownload,#ocrCopy,#ocrSave,#recentCancelSelect,#trashClose,#settingsClose,#previewClose,#cardPrintClose,#viewerClose,#ocrClose,#sendCancel,#recentShareClose{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
+.recentBulk .recentBulkDelete{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
+#btnDelGroups,#viewerDeleteImage,#confirmOk{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
+
 .btn.ghost,.btn.back{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important;box-shadow:0 3px 10px rgba(189,142,52,.18)!important}
 .btn.danger{background:#d6ad53!important;color:#3b2d13!important;border:1px solid #bd8e34!important;box-shadow:0 3px 10px rgba(189,142,52,.2)!important}
 .btn.primary{background:#176b46!important;color:#fff!important}
@@ -906,7 +912,7 @@ async function openTrash(){
   if(!rows.length)box.innerHTML='<div style="padding:18px;text-align:center;color:var(--sub)">سلة المحذوفات فارغة</div>';
   rows.forEach(item=>{
    const row=document.createElement('div');row.className='trash-row';
-   const glyph=document.createElement('span');glyph.className='trash-file-icon';glyph.innerHTML=ic(item.kind==='group'?'folder':'doc');
+   const glyph=document.createElement('span');glyph.className='trash-file-icon';glyph.innerHTML=ic(item.kind==='group'?'scanner':'doc');
    const info=document.createElement('div');info.className='trash-info';
    const name=document.createElement('strong');name.className='trash-name';name.textContent=item.name||'ملف محفوظ';
    const meta=document.createElement('small');meta.className='trash-meta';
