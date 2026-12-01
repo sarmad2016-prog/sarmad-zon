@@ -289,6 +289,36 @@ h3.sec .selToggle.on{background:var(--grad);color:#fff;border-color:transparent}
  #result>.row{margin-top:5px;gap:6px}
  #result>.row .btn{padding:8px 6px;font-size:12px}
 }
+
+/* Sarmad Zone visual identity: shared green, gold and soft neutral palette */
+:root{
+ --bg0:#e3ecea;--bg1:#eaf6fc;--card:#ffffff;--card2:#dcebe4;
+ --line:#cfdcd8;--txt:#12352a;--sub:#59656d;--glow:#e5f0e9;
+ --acc:#2f7a5c;--acc2:#1d5a40;--grad:linear-gradient(135deg,#0d3f29,#2f7a5c);
+ --accText:#fff;
+}
+:root[data-theme="dark"]{
+ --bg0:#101a16;--bg1:#14231d;--card:#1b2c24;--card2:#24382e;
+ --line:#355244;--txt:#edf7f0;--sub:#a9bdb1;--glow:#234b38;
+ --acc:#3a9b70;--acc2:#246747;--grad:linear-gradient(135deg,#174b35,#3a9b70);
+ --accText:#fff;
+}
+#splash{
+ background:
+  radial-gradient(850px 420px at 50% 28%,rgba(47,122,92,.16),transparent 66%),
+  radial-gradient(420px 240px at 50% 65%,rgba(214,173,83,.13),transparent 72%),
+  linear-gradient(160deg,#fbfdfb 15%,#e3ecea 100%);
+}
+.slogo{filter:drop-shadow(0 10px 28px rgba(29,90,64,.34)) drop-shadow(0 0 13px rgba(214,173,83,.2))}
+.sname{color:#0d3f29}
+.ssub{color:#59656d}
+.loader{border-color:#dcebe4;border-top-color:#d6ad53}
+header{box-shadow:0 2px 14px rgba(13,63,41,.045)}
+header h1{color:var(--acc2)}
+.btn.primary{background:var(--grad);box-shadow:0 4px 14px rgba(13,63,41,.2)}
+.chip.on{background:var(--grad)}
+#cropLens{border-color:#d6ad53}
+
 </style>
 </head>
 <body class="launcher-mode">
@@ -1373,13 +1403,13 @@ function spreadsheetPages(sheetName,rows,worksheet,orientationOverride){
   const headerCells=rowInfo[0]?.cells||[];
   function flush(){
    const c=document.createElement('canvas');c.width=W;c.height=H;const ctx=c.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,W,H);ctx.direction='rtl';ctx.textAlign='right';
-   ctx.fillStyle='#14233f';ctx.font='700 38px Tahoma,Arial,sans-serif';ctx.fillText('S.SCANER — '+sheetName,margin,66);
-   ctx.fillStyle='#52627b';ctx.font='18px Tahoma,Arial,sans-serif';ctx.fillText('ورقة '+sheetName+'  ·  صفحة '+(pages.length+1),margin,108);
+   ctx.fillStyle='#0d3f29';ctx.font='700 38px Tahoma,Arial,sans-serif';ctx.fillText('S.SCANER — '+sheetName,margin,66);
+   ctx.fillStyle='#59656d';ctx.font='18px Tahoma,Arial,sans-serif';ctx.fillText('ورقة '+sheetName+'  ·  صفحة '+(pages.length+1),margin,108);
    let y=top;const header=headerCells;
-   colIdx.forEach((col,j)=>{const x=margin+j*colW;ctx.fillStyle='#2563eb';ctx.fillRect(x,y,colW,headerH);ctx.strokeStyle='#d5deed';ctx.strokeRect(x,y,colW,headerH);ctx.fillStyle='#fff';ctx.font='700 18px Tahoma,Arial,sans-serif';const lines=wrapCellText(ctx,header[j]||('عمود '+(col+1)),colW-pad*2,2);lines.forEach((t,n)=>ctx.fillText(t,x+colW-pad,y+25+n*23));});
+   colIdx.forEach((col,j)=>{const x=margin+j*colW;ctx.fillStyle='#1d5a40';ctx.fillRect(x,y,colW,headerH);ctx.strokeStyle='#cfdcd8';ctx.strokeRect(x,y,colW,headerH);ctx.fillStyle='#fff';ctx.font='700 18px Tahoma,Arial,sans-serif';const lines=wrapCellText(ctx,header[j]||('عمود '+(col+1)),colW-pad*2,2);lines.forEach((t,n)=>ctx.fillText(t,x+colW-pad,y+25+n*23));});
    y+=headerH;
-   pageRows.forEach((row,ri)=>{colIdx.forEach((col,j)=>{const x=margin+j*colW;ctx.fillStyle=ri%2?'#f3f6fb':'#fff';ctx.fillRect(x,y,colW,row.height);ctx.strokeStyle='#d5deed';ctx.strokeRect(x,y,colW,row.height);ctx.fillStyle='#1c2940';ctx.font='18px Tahoma,Arial,sans-serif';const lines=wrapCellText(ctx,row.cells[j]||'',colW-pad*2,5);lines.forEach((t,n)=>ctx.fillText(t,x+colW-pad,y+pad+19+n*lineH));});y+=row.height;});
-   ctx.fillStyle='#65748b';ctx.font='15px Tahoma,Arial,sans-serif';ctx.textAlign='center';ctx.fillText('تم الاستيراد إلى الماسح — '+(pages.length+1),W/2,H-24);
+   pageRows.forEach((row,ri)=>{colIdx.forEach((col,j)=>{const x=margin+j*colW;ctx.fillStyle=ri%2?'#eaf6fc':'#fff';ctx.fillRect(x,y,colW,row.height);ctx.strokeStyle='#cfdcd8';ctx.strokeRect(x,y,colW,row.height);ctx.fillStyle='#12352a';ctx.font='18px Tahoma,Arial,sans-serif';const lines=wrapCellText(ctx,row.cells[j]||'',colW-pad*2,5);lines.forEach((t,n)=>ctx.fillText(t,x+colW-pad,y+pad+19+n*lineH));});y+=row.height;});
+   ctx.fillStyle='#59656d';ctx.font='15px Tahoma,Arial,sans-serif';ctx.textAlign='center';ctx.fillText('تم الاستيراد إلى الماسح — '+(pages.length+1),W/2,H-24);
    pages.push({id:Date.now()+Math.random(),url:c.toDataURL('image/jpeg',.94),w:W,h:H});c.width=c.height=0;pageRows=[];used=0;
   }
   for(const row of rowInfo.slice(1)){if(pageRows.length&&used+row.height>H-top-bottom-headerH)flush();pageRows.push(row);used+=row.height;}
@@ -1502,8 +1532,8 @@ function drawOverlay(){
  const e=state.edit;const svg=$('overlay');
  const W=e.img.width,H=e.img.height;
   const r=Math.max(18,Math.min(W,H)*0.052);
- let s='<polygon points="'+e.quad.map(p=>p[0]+','+p[1]).join(' ')+'" fill="rgba(79,140,255,.18)" stroke="#6ea3ff" stroke-width="'+(r*0.22)+'"/>';
- e.quad.forEach((p,i)=>{s+='<circle data-i="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="#fff" stroke="#4f8cff" stroke-width="'+(r*0.16)+'"/>';});
+ let s='<polygon points="'+e.quad.map(p=>p[0]+','+p[1]).join(' ')+'" fill="rgba(47,122,92,.18)" stroke="#2f7a5c" stroke-width="'+(r*0.22)+'"/>';
+ e.quad.forEach((p,i)=>{s+='<circle data-i="'+i+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+r+'" fill="#fff" stroke="#1d5a40" stroke-width="'+(r*0.16)+'"/>';});
  svg.innerHTML=s;
 }
 (function(){
