@@ -291,6 +291,22 @@ footer {
     .apps { grid-template-columns: 1fr; }
 }
 
+
+/* لمعة خفيفة موحدة لكل أزرار وشعارات المكتبة */
+.logo{filter:drop-shadow(0 5px 12px rgba(13,63,41,.18)) drop-shadow(0 0 10px rgba(214,173,83,.18));animation:libraryLogoGlow 4s ease-in-out infinite}
+@keyframes libraryLogoGlow{0%,100%{filter:drop-shadow(0 5px 10px rgba(13,63,41,.16)) drop-shadow(0 0 7px rgba(214,173,83,.16))}50%{filter:drop-shadow(0 7px 14px rgba(13,63,41,.22)) drop-shadow(0 0 16px rgba(255,218,125,.48))}}
+.app,.app-icon,.open,.soon-cta,button,.about-icon{position:relative;isolation:isolate;overflow:hidden}
+.app::after,.app-icon::after,.open::after,.soon-cta::after,button:not(.about-icon)::after{
+ content:"";position:absolute;z-index:4;top:-55%;left:-85%;width:42%;height:210%;
+ transform:skewX(-24deg);pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.5),rgba(255,226,157,.78),transparent);
+ opacity:0;animation:libraryShine 6s ease-in-out infinite;
+}
+.app-icon::after{z-index:2}
+.app:hover::after,.open:hover::after,button:hover::after,.soon-cta:hover::after{animation-duration:1.5s}
+@keyframes libraryShine{0%,62%{left:-85%;opacity:0}68%{opacity:.95}84%,100%{left:145%;opacity:0}}
+@media(prefers-reduced-motion:reduce){.logo,.app::after,.app-icon::after,.open::after,.soon-cta::after,button::after{animation:none!important}}
+
 </style>
 </head>
 
