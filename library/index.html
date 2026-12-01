@@ -196,17 +196,52 @@ h1 {
     box-shadow: 0 6px 20px rgba(13, 63, 41, .06);
 }
 
-.about-icon {\n    text-decoration: none;\n    cursor: pointer;\n    width: 52px;
+.about-icon {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    text-decoration: none;
+    cursor: pointer;
+    width: 52px;
     height: 52px;
     margin: 0 auto 12px;
     border-radius: 50%;
     display: grid;
     place-items: center;
     font-size: 26px;
-    font-weight: 700;
-    color: #fff;
-    background: #7b8794;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+    font-weight: 800;
+    font-family: Arial, sans-serif;
+    color: #fff3cf;
+    background: linear-gradient(145deg, #176447, #092f23);
+    border: 2px solid #dfb85e;
+    box-shadow: 0 0 0 4px rgba(216, 173, 83, .13), 0 0 18px rgba(216, 173, 83, .35), 0 5px 16px rgba(8, 45, 31, .22);
+    animation: aboutGlow 3.2s ease-in-out infinite;
+}
+.about-icon::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: -40%;
+    left: -85%;
+    width: 55%;
+    height: 180%;
+    transform: rotate(28deg);
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,.82), rgba(255,226,157,.72), transparent);
+    filter: blur(2px);
+    animation: aboutShine 3.8s ease-in-out infinite;
+}
+.about-icon:hover {
+    transform: translateY(-2px) scale(1.05);
+    box-shadow: 0 0 0 5px rgba(216, 173, 83, .18), 0 0 25px rgba(216, 173, 83, .55);
+}
+@keyframes aboutShine {
+    0%, 20% { left: -85%; opacity: 0; }
+    42% { opacity: 1; }
+    72%, 100% { left: 145%; opacity: 0; }
+}
+@keyframes aboutGlow {
+    0%, 100% { box-shadow: 0 0 0 4px rgba(216, 173, 83, .12), 0 0 14px rgba(216, 173, 83, .28), 0 5px 16px rgba(8, 45, 31, .2); }
+    50% { box-shadow: 0 0 0 5px rgba(216, 173, 83, .2), 0 0 23px rgba(216, 173, 83, .48), 0 5px 18px rgba(8, 45, 31, .23); }
 }
 
 .about h2 { margin: 0 0 6px; font-size: 20px; color: var(--green-900); }
@@ -310,6 +345,7 @@ const apps = [
     , featured: true},
     {
         icon: "🗂️",
+        image: "../sin/icon.svg",
         title: "سين",
         desc: "برنامج لتنظيم المستندات والملفات، بنسخة مخصصة باسمك.",
         href: "../sin/"
@@ -333,7 +369,20 @@ apps.forEach(app => {
 
     const icon = document.createElement("div");
     icon.className = "app-icon";
-    icon.textContent = app.icon;
+    if (app.image) {
+        const image = document.createElement("img");
+        image.src = app.image;
+        image.alt = app.title + " - أيقونة البرنامج";
+        image.loading = "lazy";
+        image.decoding = "async";
+        image.style.width = "100%";
+        image.style.height = "100%";
+        image.style.objectFit = "cover";
+        image.style.borderRadius = "inherit";
+        icon.appendChild(image);
+    } else {
+        icon.textContent = app.icon;
+    }
 
     const title = document.createElement("h3");
     title.textContent = app.title;
