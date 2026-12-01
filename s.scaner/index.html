@@ -389,36 +389,79 @@ header h1{color:var(--acc2)}
 }
 
 
-/* هوية موحدة: أخضر وذهبي منفصلان مع لمعان مستمر لكل عناصر التحكم */
 
-#btnTheme{background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-#btnSettings,#recentCancelSelect,#trashClose,#settingsClose,#previewClose,#cardPrintClose,#viewerClose,#ocrClose,#sendCancel,#recentShareClose{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-#recentShareSelected{background:#176b46!important;color:#fff!important;border:1px solid #0d5035!important}
-#recentDeleteSelected{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important}
-#camNative{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-#camShot,#camClose{background:#176b46!important;color:#fff!important;border-color:#d6ad53!important}
-.row>.btn:nth-child(odd),.confirm-actions>.btn:nth-child(odd),.result-toolbar>.btn:nth-child(odd),.file-viewer-actions>.btn:nth-child(odd),.viewerGroupActions>.btn:nth-child(odd){background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.row>.btn:nth-child(even),.confirm-actions>.btn:nth-child(even),.result-toolbar>.btn:nth-child(even),.file-viewer-actions>.btn:nth-child(even),.viewerGroupActions>.btn:nth-child(even){background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-.recentBulk .recentBulkDelete{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-
-.btn.ghost,.btn.back{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important;box-shadow:0 3px 10px rgba(189,142,52,.18)!important}
-.btn.danger{background:#d6ad53!important;color:#3b2d13!important;border:1px solid #bd8e34!important;box-shadow:0 3px 10px rgba(189,142,52,.2)!important}
-.btn.primary{background:#176b46!important;color:#fff!important}
-.btn.secondary{background:#d6ad53!important;color:#26351f!important}
-.row>.btn:nth-child(odd),.confirm-actions>.btn:nth-child(odd){background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.row>.btn:nth-child(even),.confirm-actions>.btn:nth-child(even){background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-.recentRefresh,.recentSelectMode,.recentBulk button{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
-.recentFolderNew,.recentOpen{background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.recentBulk button:nth-of-type(even){background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.selToggle{background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
+/* SARMAD SCANNER — visual identity system */
+:root{
+ --green-main:#176b46;--green-deep:#0d4a32;
+ --gold-main:#d6ad53;--gold-deep:#bd8e34;
+ --grad:linear-gradient(135deg,#0d5035,#176b46);
+}
+.btn.primary,.recentOpen,.recentFolderNew,.gbtn.gdel,.page .del,.mv.up,
+#btnTheme,#btnCam,#btnUpload,#btnCamBatch,#btnImportFiles,#btnSaveGroup,
+#btnSendGroups,#btnDone,#btnOCR,#btnBack,#btnAdd,#cardPrintMake,
+#viewerUsePage,#viewerAddImages,#nameOk,#sendAsPdf,#recentShareSend,
+#recentShareSelected,#camClose{
+ background:#176b46!important;color:#fff!important;
+ border:1px solid #0d5035!important;
+ box-shadow:0 3px 10px rgba(13,74,50,.17)!important;
+}
+.btn.secondary,.btn.ghost,.btn.back,.btn.danger,.chip.on,
+.recentSelectMode,.recentRefresh,.recentBulkDelete,.recentDeleteSelected,
+.recentDel,.gbtn.gedit,.page .sav,.mv.dn,.trash-action.trash-delete,
+#btnSettings,#btnReviewPending,#btnCardPrint,#btnMergeGroups,#btnTrash,
+#btnPageSelDel,#btnClear,#btnDelGroups,#btnAuto,#btnManual,#btnRotate,
+#btnEditorBack,#btnHomeBack,#btnResultBack,#previewClose,#cardPrintClose,
+#cardPrintCancel,#viewerClose,#viewerPrev,#viewerNext,#viewerDownload,
+#viewerReplaceImage,#viewerDeleteImage,#ync3No,#ync3Cancel,#nameCancel,
+#settingsClose,#btnBackup,#btnRestore,#sendAsImg,#sendCancel,
+#recentShareDownload,#recentShareClose,#ocrCopy,#ocrSave,#ocrClose,
+#confirmCancel,#confirmOk,#trashClose,#camNative{
+ background:#d6ad53!important;color:#26351f!important;
+ border:1px solid #bd8e34!important;
+ box-shadow:0 3px 10px rgba(189,142,52,.17)!important;
+}
+.btn.ghost,.btn.back{border-style:solid!important}
+.btn:disabled,button:disabled{opacity:.48!important;filter:saturate(.7)}
+.iconbtn{border:1px solid rgba(23,107,70,.35)!important}
+#btnTheme{background:#176b46!important;color:#fff!important}
+#btnSettings{background:#d6ad53!important;color:#26351f!important}
+.chip{background:var(--card)!important;border-color:var(--line)!important;color:var(--txt)!important}
+.chip.on{background:#d6ad53!important;color:#26351f!important}
+.selToggle{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important}
 .selToggle.on{background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.gbtn,.page button,.mv{border:1px solid rgba(214,173,83,.6)!important;background:#d6ad53!important;color:#26351f!important;border-radius:8px!important}
-.gbtn.gdel,.page .del{background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
-.page .sav,.page .mv{background:#d6ad53!important;color:#26351f!important}
-#camClose,#camShot,#camNative{overflow:hidden;position:relative}
+.row>.btn:nth-child(odd),.confirm-actions>button:nth-child(odd),
+.result-toolbar>.btn:nth-child(odd),.file-viewer-actions>.btn:nth-child(odd),
+.viewerGroupActions>.btn:nth-child(odd){
+ background:#176b46!important;color:#fff!important;border-color:#0d5035!important
+}
+.row>.btn:nth-child(even),.confirm-actions>button:nth-child(even),
+.result-toolbar>.btn:nth-child(even),.file-viewer-actions>.btn:nth-child(even),
+.viewerGroupActions>.btn:nth-child(even){
+ background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important
+}
+.row>.btn:only-child{background:#176b46!important;color:#fff!important}
+.recentTools{gap:5px}
+.recentFolderNew{background:#176b46!important;color:#fff!important}
+.recentSelectMode{background:#d6ad53!important;color:#26351f!important}
+.recentRefresh{background:#176b46!important;color:#fff!important}
+.recentBulk button:nth-of-type(odd){background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important}
+.recentBulk button:nth-of-type(even){background:#176b46!important;color:#fff!important;border-color:#0d5035!important}
+.recentOpen{background:#176b46!important;color:#fff!important}
+.recentDel{background:#d6ad53!important;color:#26351f!important}
+.group .gbtn.gedit{background:#d6ad53!important;color:#26351f!important}
+.group .gbtn.gdel{background:#176b46!important;color:#fff!important}
+.page .del{background:#176b46!important;color:#fff!important}
+.page .sav{background:#d6ad53!important;color:#26351f!important}
+.mv.up{background:#176b46!important;color:#fff!important}
+.mv.dn{background:#d6ad53!important;color:#26351f!important}
+#cam{color:#fff}
+#camClose{background:#d6ad53!important;color:#26351f!important;border:0!important}
+#camShot{background:#176b46!important;color:#fff!important;border:4px solid #d6ad53!important}
 #camNative{background:#d6ad53!important;color:#26351f!important}
-#camShot{background:#176b46!important;color:#fff!important;border-color:#d6ad53!important}
-#camClose{background:#176b46!important;color:#fff!important;border-color:#d6ad53!important}
+.cam-control input[type=range]{accent-color:#d6ad53}
+.cam-control select{border-color:#d6ad53}
+#trashModal.hidden{display:none!important}
+#trashModal:not(.hidden){display:flex!important}
 .trash-modal{z-index:9999;padding:12px!important}
 .trash-panel{width:min(520px,100%);max-height:78vh;overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:17px;padding:12px;box-shadow:0 18px 48px rgba(0,0,0,.24)}
 .trash-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:1px 1px 9px;border-bottom:1px solid var(--line);margin-bottom:8px}
@@ -433,30 +476,53 @@ header h1{color:var(--acc2)}
 .trash-name{display:block;font-size:11.5px;line-height:1.45;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .trash-meta{display:block;margin-top:2px;color:var(--sub);font-size:9.5px;line-height:1.4}
 .trash-actions{display:flex;align-items:center;gap:5px;flex:0 0 auto}
-.trash-action{position:relative;isolation:isolate;overflow:hidden;min-height:29px;padding:5px 8px;border-radius:8px;font:700 10px system-ui,sans-serif;cursor:pointer}
+.trash-action{min-height:29px;padding:5px 8px;border-radius:8px;font:700 10px system-ui,sans-serif;cursor:pointer}
 .trash-restore{background:#176b46!important;color:#fff!important;border:1px solid #0d5035!important}
 .trash-delete{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important}
 .trash-action:active{transform:scale(.97)}
-/* اللمعة مثل حرف i في المكتبة، تمر على كل زر وتبويب دون تغطية النص */
-button,.btn,.iconbtn,.chip,.gbtn,.page button,.mv,[role="tab"],.tab,.tab-btn,.m-chip,.m-sb,.recentOpen,.recentRefresh,.recentFolderNew,.trash-action{
+/* Compact touch targets: avoid oversized mobile buttons */
+.btn{min-height:36px;padding:8px 11px;font-size:12px}
+.iconbtn{width:34px;height:34px}
+.chip{padding:6px 10px;font-size:11px}
+.recentTools button,.recentBulk button{min-height:29px;padding:5px 8px;font-size:10px}
+.group .gbtn,.page button,.mv{min-width:27px;min-height:27px;padding:4px}
+.result-toolbar .btn{height:38px;padding:6px 3px;font-size:10.5px}
+#camShot{width:58px;height:58px;flex:0 0 58px}
+#camNative{font-size:10px;padding:7px 8px}
+button,.btn,.iconbtn,.chip,.gbtn,.page button,.mv,[role="tab"],.tab,.tab-btn,.m-chip,.m-sb,
+.recentOpen,.recentRefresh,.recentFolderNew,.recentDel,.trash-action{
  position:relative;isolation:isolate;overflow:hidden
 }
-button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,[role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,.recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.trash-action::after{
- content:"";position:absolute;z-index:0;top:-65%;left:-85%;width:38%;height:230%;pointer-events:none;
- transform:skewX(-24deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.52),rgba(255,231,170,.72),transparent);
+button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,
+[role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,
+.recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.recentDel::after,.trash-action::after{
+ content:"";position:absolute;z-index:1;top:-65%;left:-85%;width:38%;height:230%;
+ pointer-events:none;transform:skewX(-24deg);
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.46),rgba(255,231,170,.7),transparent);
  opacity:0;animation:scannerIdentityShine 5.2s ease-in-out infinite
 }
-button>* ,.btn>* ,.iconbtn>* ,.chip>* ,.trash-action>*{position:relative;z-index:1}
-@keyframes scannerIdentityShine{0%,58%{left:-85%;opacity:0}65%{opacity:.95}83%,100%{left:150%;opacity:0}}
+button>* ,.btn>* ,.iconbtn>* ,.chip>* ,.gbtn>* ,.trash-action>*{position:relative;z-index:2}
+@keyframes scannerIdentityShine{
+ 0%,58%{left:-85%;opacity:0}65%{opacity:.95}83%,100%{left:150%;opacity:0}
+}
 @media(max-width:520px){
+ .btn{min-height:34px;padding:7px 9px;font-size:11.5px}
+ .iconbtn{width:32px;height:32px}
+ .chip{padding:5px 9px;font-size:10.5px}
  .trash-panel{padding:10px;border-radius:15px}
  .trash-row{gap:6px;padding:6px}
  .trash-file-icon{width:29px;height:33px;flex-basis:29px}
- .trash-name{font-size:10.8px}
- .trash-meta{font-size:9px}
+ .trash-name{font-size:10.8px}.trash-meta{font-size:9px}
  .trash-action{min-height:27px;padding:4px 7px;font-size:9.5px}
+ .result-toolbar .btn{height:36px;font-size:10px}
 }
-@media(prefers-reduced-motion:reduce){button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,[role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,.recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.trash-action::after{animation:none!important}}
+@media(prefers-reduced-motion:reduce){
+ button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,
+ [role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,
+ .recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.recentDel::after,.trash-action::after{
+  animation:none!important
+ }
+}
 
 </style>
 </head>
