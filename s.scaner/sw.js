@@ -1,4 +1,4 @@
-const CACHE = 's-scaner-v15';
+const CACHE = 's-scaner-v16';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'app-icon.svg'];
 self.addEventListener('install', event => {
