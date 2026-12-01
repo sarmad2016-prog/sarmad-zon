@@ -529,6 +529,46 @@ button>* ,.btn>* ,.iconbtn>* ,.chip>* ,.gbtn>* ,.trash-action>*{position:relativ
  }
 }
 
+
+/* الهوية الموحدة: تدرّج ألوان متناوب ولمعة شفافة متحركة بوضوح */
+.trash-preview{background:#176b46!important;color:#fff!important;border:1px solid #0d5035!important}
+.trash-restore{background:#d6ad53!important;color:#26351f!important;border:1px solid #bd8e34!important}
+.trash-delete{background:#176b46!important;color:#fff!important;border:1px solid #0d5035!important}
+.trash-actions{gap:4px}
+.trash-action{min-height:27px;padding:4px 7px;font-size:9.5px}
+.row>.btn:nth-child(odd),.result-toolbar>.btn:nth-child(odd),.confirm-actions>button:nth-child(odd),
+.trash-actions>button:nth-child(odd),.recentTools>button:nth-child(odd),.recentBulk>button:nth-child(odd){
+ background:#176b46!important;color:#fff!important;border-color:#0d5035!important
+}
+.row>.btn:nth-child(even),.result-toolbar>.btn:nth-child(even),.confirm-actions>button:nth-child(even),
+.trash-actions>button:nth-child(even),.recentTools>button:nth-child(even),.recentBulk>button:nth-child(even){
+ background:#d6ad53!important;color:#26351f!important;border-color:#bd8e34!important
+}
+/* اللمعة الشفافة تمر باستمرار فوق جميع الأزرار والتبويبات */
+button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,
+[role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,
+.recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.recentDel::after,.trash-action::after{
+ content:"";position:absolute;z-index:1;top:-65%;left:-75%;width:34%;height:230%;
+ pointer-events:none;transform:skewX(-24deg);
+ background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,.18) 25%,rgba(255,255,255,.78) 50%,rgba(255,255,255,.22) 75%,transparent 100%);
+ opacity:0;animation:scannerIdentityShine 3.8s ease-in-out infinite
+}
+@keyframes scannerIdentityShine{
+ 0%{left:-75%;opacity:0}
+ 12%{opacity:.88}
+ 58%{left:145%;opacity:.82}
+ 72%,100%{left:145%;opacity:0}
+}
+@media(max-width:520px){
+ .trash-actions{gap:3px}
+ .trash-action{min-height:26px;padding:4px 6px;font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){
+ button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button::after,.mv::after,
+ [role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after,
+ .recentOpen::after,.recentRefresh::after,.recentFolderNew::after,.recentDel::after,.trash-action::after{animation:none!important}
+}
+
 </style>
 </head>
 <body class="launcher-mode">
@@ -982,6 +1022,19 @@ async function trashRestore(id){
  await trashWrite(rows.filter(x=>x.id!==id));return true;
 }
 async function trashDeleteForever(id){const rows=await trashRead();await trashWrite(rows.filter(x=>x.id!==id));}
+async function openTrashPreview(item){
+ try{
+  if(item.kind==='group'){
+   const g=item.payload;
+   if(!g||!Array.isArray(g.pages)||!g.pages.length){toast('المستند لا يحتوي صفحات للمعاينة');return}
+   show('home');
+   openViewer({kind:'images',title:g.name||item.name,pages:g.pages,groupId:null,index:0,downloadBlob:makePDFFromPages(g.pages),downloadName:(g.name||item.name||'مستند').replace(/\\.pdf$/i,'')+'.pdf'});
+   return;
+  }
+  if(item.kind==='recent'&&item.payload){openRecentFile(item.payload);return}
+  toast('نوع هذا الملف لا يدعم المعاينة');
+ }catch(e){console.error(e);toast('تعذرت معاينة المستند');}
+}
 async function openTrash(){
  try{
   const rows=await trashPurge(),box=document.getElementById('trashItems');box.innerHTML='';
@@ -995,11 +1048,13 @@ async function openTrash(){
    meta.textContent='متبقي '+Math.max(0,7-Math.floor((Date.now()-item.deletedAt)/86400000))+' أيام للحذف النهائي';
    info.append(name,meta);
    const actions=document.createElement('div');actions.className='trash-actions';
+   const preview=document.createElement('button');preview.className='trash-action trash-preview';preview.type='button';preview.textContent='معاينة';
+   preview.onclick=()=>openTrashPreview(item);
    const restore=document.createElement('button');restore.className='trash-action trash-restore';restore.type='button';restore.textContent='استعادة';
    restore.onclick=async()=>{try{await trashRestore(item.id);await openTrash();toast('تمت الاستعادة');}catch(e){toast('تعذرت استعادة العنصر');}};
    const del=document.createElement('button');del.className='trash-action trash-delete';del.type='button';del.textContent='حذف';
    del.onclick=async()=>{if(await askConfirm('سيُحذف هذا العنصر نهائياً ولا يمكن استعادته.','حذف نهائي')){try{await trashDeleteForever(item.id);await openTrash();}catch(e){toast('تعذر الحذف النهائي');}}};
-   actions.append(restore,del);row.append(glyph,info,actions);box.append(row);
+   actions.append(preview,restore,del);row.append(glyph,info,actions);box.append(row);
   });
   document.getElementById('trashModal').classList.remove('hidden');
  }catch(e){toast('تعذر فتح سلة المحذوفات — تحقق من مساحة التخزين');}
