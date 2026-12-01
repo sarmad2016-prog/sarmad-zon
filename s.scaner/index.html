@@ -14,7 +14,7 @@
 <title>S.SCANER — ماسح المستندات</title>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=1">
+<link rel="icon" type="image/svg+xml" href="./app-icon.svg?v=2">
 <style>
 :root{
  --bg0:#e3ecea;--bg1:#eaf6fc;--card:#ffffff;--card2:#dcebe4;
@@ -320,35 +320,73 @@ header h1{color:var(--acc2)}
 #cropLens{border-color:#d6ad53}
 
 
-/* هوية سرمد الخضراء والذهبية الموحدة + لمعة خفيفة */
+
+/* هوية Sarmad: ألوان مستقلة ومتوازنة ولمعة دائمة مثل برنامج سين */
 :root{
- --gold:#d6ad53;--gold-light:#ffe7a0;
- --acc:#23734e;--acc2:#0d3f29;
- --grad:linear-gradient(135deg,#0d3f29 0%,#23734e 58%,#d6ad53 145%);
+ --green-main:#176b46;
+ --green-deep:#0d4a32;
+ --gold-main:#d6ad53;
+ --gold-deep:#bd8e34;
+ --grad:linear-gradient(135deg,#0d5035,#176b46);
 }
-#splash{background:radial-gradient(ellipse at 50% 30%,rgba(214,173,83,.19),transparent 55%),linear-gradient(160deg,#fbfdfb 10%,#e3ecea 100%)}
-.slogo{filter:drop-shadow(0 10px 24px rgba(13,63,41,.34)) drop-shadow(0 0 16px rgba(214,173,83,.48));animation:pop .8s cubic-bezier(.2,1.4,.4,1),scannerLogoGlow 3.8s ease-in-out 1s infinite}
-@keyframes scannerLogoGlow{0%,100%{filter:drop-shadow(0 8px 20px rgba(13,63,41,.3)) drop-shadow(0 0 10px rgba(214,173,83,.3))}50%{filter:drop-shadow(0 10px 26px rgba(13,63,41,.4)) drop-shadow(0 0 22px rgba(255,218,125,.72))}}
-.sname{color:#0d3f29!important;text-shadow:0 1px 0 #fff,0 0 14px rgba(214,173,83,.24)}
+.btn.primary{
+ background:#176b46!important;color:#fff!important;
+ border:1px solid #0d5035!important;
+ box-shadow:0 4px 12px rgba(13,74,50,.18)!important;
+}
+.btn.secondary{
+ background:#d6ad53!important;color:#26351f!important;
+ border:1px solid #bd8e34!important;
+ box-shadow:0 3px 10px rgba(189,142,52,.16)!important;
+}
+.btn.ghost,.btn.back{
+ background:var(--card)!important;color:var(--green-deep)!important;
+ border:1px solid rgba(23,107,70,.28)!important;
+}
+.chip{background:var(--card)!important;border-color:var(--line)!important}
+.chip.on{
+ background:#d6ad53!important;color:#26351f!important;
+ border-color:#bd8e34!important;box-shadow:0 3px 10px rgba(189,142,52,.16)!important;
+}
+.iconbtn{background:var(--card)!important;color:var(--green-deep)!important}
+#splash{
+ background:radial-gradient(ellipse at 50% 30%,rgba(214,173,83,.14),transparent 55%),linear-gradient(160deg,#fbfdfb 10%,#e8f0eb 100%)
+}
+.slogo{
+ filter:drop-shadow(0 9px 20px rgba(13,74,50,.3)) drop-shadow(0 0 12px rgba(214,173,83,.32));
+ animation:pop .8s cubic-bezier(.2,1.4,.4,1),scannerLogoGlow 4s ease-in-out 1s infinite
+}
+@keyframes scannerLogoGlow{
+ 0%,100%{filter:drop-shadow(0 8px 18px rgba(13,74,50,.25)) drop-shadow(0 0 8px rgba(214,173,83,.22))}
+ 50%{filter:drop-shadow(0 10px 24px rgba(13,74,50,.36)) drop-shadow(0 0 18px rgba(255,224,145,.58))}
+}
+.sname{color:#0d4a32!important;text-shadow:0 1px 0 #fff}
 .ssub{color:#59656d!important}
 .loader{border-color:#dcebe4;border-top-color:#d6ad53}
-.btn.primary,.chip.on{background:var(--grad)!important}
-.btn.primary{box-shadow:0 5px 16px rgba(13,63,41,.2),0 0 0 1px rgba(214,173,83,.22)}
-.btn.secondary{border-color:rgba(214,173,83,.42)}
-.iconbtn:hover,.btn:hover,.chip:hover{border-color:#d6ad53}
 #cropLens{border-color:#d6ad53}
 #trashModal.hidden{display:none!important}
 #trashModal:not(.hidden){display:flex!important}
-.btn,.iconbtn,.chip,#camNative,button{position:relative;isolation:isolate;overflow:hidden}
-.btn::after,.iconbtn::after,.chip::after,#camNative::after,button::after{
- content:"";position:absolute;z-index:3;top:-55%;left:-85%;width:42%;height:210%;
- transform:skewX(-24deg);pointer-events:none;
- background:linear-gradient(90deg,transparent,rgba(255,255,255,.42),rgba(255,226,157,.72),transparent);
- opacity:0;animation:scannerButtonShine 5.8s ease-in-out infinite;
+
+/* لمعة تمر باستمرار على كل الأزرار والتبويبات */
+.btn,.iconbtn,.chip,button,[role="tab"],.tab,.tab-btn,.m-chip,.m-sb{
+ position:relative;isolation:isolate;overflow:hidden
 }
-@keyframes scannerButtonShine{0%,62%{left:-85%;opacity:0}68%{opacity:.95}84%,100%{left:145%;opacity:0}}
-.btn:active::after,.iconbtn:active::after{animation:none;opacity:.5;left:70%}
-@media(prefers-reduced-motion:reduce){.slogo,.btn::after,.iconbtn::after,.chip::after,button::after{animation:none!important}}
+.btn::after,.iconbtn::after,.chip::after,button::after,
+[role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after{
+ content:"";position:absolute;z-index:3;top:-60%;left:-90%;width:43%;height:220%;
+ transform:skewX(-24deg);pointer-events:none;
+ background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),rgba(255,231,170,.68),transparent);
+ opacity:0;animation:scannerButtonShine 5.2s ease-in-out infinite
+}
+@keyframes scannerButtonShine{
+ 0%,58%{left:-90%;opacity:0}
+ 65%{opacity:.95}
+ 83%,100%{left:150%;opacity:0}
+}
+@media(prefers-reduced-motion:reduce){
+ .slogo,.btn::after,.iconbtn::after,.chip::after,button::after,
+ [role="tab"]::after,.tab::after,.tab-btn::after,.m-chip::after,.m-sb::after{animation:none!important}
+}
 
 </style>
 </head>
@@ -413,7 +451,6 @@ header h1{color:var(--acc2)}
  <div class="recentList" id="recentList"><div class="recentEmpty">لا توجد ملفات حديثة بعد</div></div>
 </div>
 <footer class="foot">© sarmad 2026 — جميع الحقوق محفوظة · الإصدار <span class="verNum"></span></footer>
-<div id="trashModal" class="modal hidden" style="position:fixed;inset:0;z-index:9999;background:#0009;align-items:center;justify-content:center;padding:16px"><div style="width:min(560px,100%);max-height:82vh;overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>سلة المحذوفات · 7 أيام</h3><button class="btn ghost" id="trashClose" type="button">إغلاق</button></div><div id="trashItems"></div></div></div>
 </section>
 
 <section id="home" class="view">
@@ -635,6 +672,7 @@ header h1{color:var(--acc2)}
 </div>
 <div class="toast" id="toast"></div>
 
+<div id="trashModal" class="modal hidden" style="position:fixed;inset:0;z-index:9999;background:#0009;align-items:center;justify-content:center;padding:16px"><div style="width:min(560px,100%);max-height:82vh;overflow:auto;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:18px;padding:14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><h3>سلة المحذوفات · 7 أيام</h3><button class="btn ghost" id="trashClose" type="button">إغلاق</button></div><div id="trashItems"></div></div></div>
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
