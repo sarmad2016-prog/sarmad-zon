@@ -308,7 +308,7 @@ const apps = [
         title: "مصروفاتي",
         desc: "إدارة الدخل والمصروفات الشهرية ومتابعة الرصيد.",
         href: "../masroofati/"
-    }
+    , featured: true}
     // { icon: "🧮", title: "اسم البرنامج", desc: "وصف قصير.", href: "../app2/" },
 ];
 const list = document.getElementById("apps");
@@ -336,17 +336,6 @@ apps.forEach(app => {
     list.appendChild(a);
 });
 
-const soon = document.createElement("a");
-soon.className = "soon";
-soon.href = "../games/";
-soon.setAttribute("aria-label", "تمت إضافة ألعاب جديدة، انتقل إلى ساحة الألعاب");
-soon.innerHTML = `
-    <span class="soon-kicker">✦ جديد في مكتبتك الرقمية</span>
-    <h2 class="soon-title">🎮 تمت إضافة ألعاب جديدة!</h2>
-    <p class="soon-desc">وقت التسلية صار أحلى! أضفنا ألعاباً جديدة إلى ساحة الألعاب، افتح القسم واكتشفها وجرّبها الآن.</p>
-    <span class="soon-cta">جرّب الألعاب الآن <span>←</span></span>
-`;
-list.appendChild(soon);
 </script>
 
 
