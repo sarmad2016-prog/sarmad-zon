@@ -1,10 +1,15 @@
-const CACHE_NAME = "sarmad-zone-v13";
+const CACHE_NAME = "sarmad-zone-v14";
 const APP_SCOPE = new URL(self.registration.scope);
 const APP_FILES = [
   "./library/",
   "./cv/",
   "./games/",
   "./s.scaner/",
+  "./masroofati/",
+  "./masroofati/index.html",
+  "./masroofati/manifest.webmanifest",
+  "./masroofati/icon.svg",
+  "./masroofati/sw.js",
   "./sin/",
   "./sin/index.html",
   "./sin/manifest.webmanifest",
