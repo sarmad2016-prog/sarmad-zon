@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123f2d">
+<meta name="description" content="الموقع الشخصي لـ Sarmad Al-Baeed — مطور برامج وحلول رقمية وقواعد بيانات وتصميم هويات بصرية.">
+<title>Sarmad Al-Baeed | الموقع الشخصي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--g900:#103b2b;--g800:#155238;--g700:#1e704d;--g500:#36a276;--gold:#d9ad50;--gold2:#f4d88e;--ink:#17372b;--muted:#66776f;--paper:#f3f7f3;--white:#fff;--line:#dce7df;--shadow:0 18px 55px rgba(16,59,43,.10}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:"Tajawal",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 8% 4%,#e5f1e9 0,transparent 26%),linear-gradient(150deg,#f5f8f4,#edf3ee 55%,#f8f5ec);line-height:1.75}
+a{color:inherit;text-decoration:none}.wrap{width:min(1060px,calc(100% - 32px));margin:auto}
+.topbar{padding:18px 0;display:flex;align-items:center;justify-content:space-between;gap:16px}.brand{font-weight:900;font-size:19px;direction:ltr;color:var(--g900);letter-spacing:.2px}.brand span{color:var(--gold)}.nav{display:flex;gap:20px;flex-wrap:wrap;font-size:14px;color:#53685d}.nav a:hover{color:var(--g700)}
+.hero{position:relative;overflow:hidden;margin:22px auto 28px;padding:clamp(28px,6vw,64px);border-radius:30px;color:#fff;background:radial-gradient(circle at 82% 16%,rgba(244,216,142,.22),transparent 23%),linear-gradient(125deg,#103b2b 0%,#1b6848 62%,#a77d31 155%);box-shadow:0 24px 60px rgba(16,59,43,.2);display:grid;grid-template-columns:1fr 220px;align-items:center;gap:32px;isolation:isolate}
+.hero:before,.hero:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.13);border-radius:50%;z-index:-1}.hero:before{width:330px;height:330px;left:-110px;top:-190px;box-shadow:0 0 0 25px rgba(255,255,255,.025),0 0 0 55px rgba(255,255,255,.02)}.hero:after{width:190px;height:190px;right:30%;bottom:-150px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--gold2);font-weight:800;font-size:13px;letter-spacing:.3px}.eyebrow:before{content:"";width:22px;height:2px;background:var(--gold)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.15;margin:12px 0 8px;font-weight:900;direction:ltr;text-align:right;letter-spacing:-1px}.hero h2{font-size:clamp(18px,2.5vw,23px);margin:0 0 12px;color:#f4d88e}.hero p{margin:0;max-width:620px;color:rgba(255,255,255,.87);font-size:16px}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}.btn{padding:10px 19px;border-radius:13px;font-weight:800;font-size:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.2s}.btn:hover{transform:translateY(-2px)}.btn.gold{background:linear-gradient(135deg,#f5dda0,#d7a943);color:#26351f;box-shadow:0 7px 18px rgba(0,0,0,.13)}.btn.glass{border:1px solid rgba(255,255,255,.36);color:#fff;background:rgba(255,255,255,.09)}
+.avatar{width:190px;height:190px;border-radius:50%;margin:auto;display:grid;place-items:center;text-align:center;color:#f4d88e;background:linear-gradient(145deg,rgba(255,255,255,.18),rgba(255,255,255,.06));border:2px solid rgba(244,216,142,.75);box-shadow:0 0 0 10px rgba(255,255,255,.055),0 15px 35px rgba(0,0,0,.16);overflow:hidden}.avatar span{font-size:58px;font-weight:900;direction:ltr}.avatar small{display:block;font-size:11px;color:rgba(255,255,255,.75);font-weight:600;margin-top:-14px}
+.section{margin:48px auto}.section-head{display:flex;align-items:center;gap:12px;margin-bottom:20px}.section-head:before{content:"";width:5px;height:28px;border-radius:8px;background:linear-gradient(var(--gold),var(--g500))}.section-head h2{font-size:25px;margin:0;color:var(--g900);font-weight:900}.section-head p{margin:0 0 0 auto;color:var(--muted);font-size:13px}
+.panel{background:rgba(255,255,255,.82);border:1px solid var(--line);border-radius:22px;padding:25px;box-shadow:var(--shadow)}.about-text{font-size:16px;color:#53665c;margin:0}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}.stat{padding:15px;border-radius:16px;background:#f1f7f2;border:1px solid #e1ece3;text-align:center}.stat strong{display:block;color:var(--g800);font-size:18px}.stat span{font-size:12px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.tile{padding:20px;border-radius:19px;background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:0 8px 24px rgba(16,59,43,.055);transition:.2s}.tile:hover{transform:translateY(-4px);box-shadow:var(--shadow)}.tile .ico{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;background:#e7f2e9;color:var(--g800);font-size:22px;margin-bottom:10px}.tile h3{margin:0 0 5px;font-size:17px;color:var(--g900)}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.project{display:flex;flex-direction:column;min-height:190px}.project .more{margin-top:auto;padding-top:14px;color:var(--g700);font-weight:800;font-size:13px}
+.contact{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:linear-gradient(125deg,#123f2d,#1c6849);color:#fff;border-radius:24px;padding:26px}.contact h2{margin:0;color:#f4d88e;font-size:23px}.contact p{margin:4px 0 0;color:rgba(255,255,255,.82);font-size:14px}.contact-links{display:flex;gap:9px;flex-wrap:wrap}.contact-links a{padding:9px 14px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.24);font-size:13px;font-weight:700}
+footer{text-align:center;padding:30px 10px 22px;color:#718078;font-size:12px}footer b{direction:ltr;display:inline-block;color:var(--g800)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center}.hero p{margin:auto}.eyebrow{justify-content:center}h1{text-align:center}.avatar{grid-row:1;width:145px;height:145px}.avatar span{font-size:46px}.actions{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:11px;font-size:12px}}
+@media(max-width:480px){.topbar{align-items:flex-start;flex-direction:column}.nav{width:100%;justify-content:space-between}.wrap{width:min(100% - 22px,1060px)}.hero{padding:26px 18px;border-radius:23px;margin-top:12px}.hero p{font-size:14px}.section{margin:36px auto}.section-head h2{font-size:21px}.section-head p{display:none}.panel{padding:18px}.stats{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:14px}.tile h3{font-size:15px}.tile p{font-size:12px}.contact{padding:21px}.contact-links{width:100%}.contact-links a{flex:1;text-align:center}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="topbar">
+  <a class="brand" href="#home">SARMAD<span>.</span></a>
+  <nav class="nav" aria-label="التنقل">
+    <a href="#about">نبذة عني</a><a href="#skills">مهاراتي</a><a href="#projects">مشاريعي</a><a href="#services">خدماتي</a><a href="#contact">تواصل</a>
+  </nav>
+</header>
+<main>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">الموقع الشخصي والمهني</div>
+    <h1>Sarmad Al-Baeed</h1>
+    <h2>حلول رقمية • قواعد بيانات • تصميم</h2>
+    <p>أعمل على تطوير برامج ويب وأدوات عملية تساعد على تنظيم الأعمال وتبسيط المهام، إلى جانب تصميم الهويات البصرية وتقديم حلول إدارية وتقنية.</p>
+    <div class="actions">
+      <a class="btn gold" href="#projects">استكشف مشاريعي <span>←</span></a>
+      <a class="btn glass" href="#contact">تواصل معي</a>
+    </div>
+  </div>
+  <div class="avatar" aria-label="مكان الصورة الشخصية">
+    <div><span>SA</span><small>صورتك الشخصية لاحقاً</small></div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="section-head"><h2>نبذة عني</h2><p>خبرة عملية وتطوير مستمر</p></div>
+  <div class="panel">
+    <p class="about-text">لدي خبرة مهنية في إدخال البيانات وإدارة قواعد البيانات والعمل الإداري، وعملت في هذا المجال ضمن مؤسسات وشركات مختلفة. أهتم ببناء حلول رقمية عملية، وتحويل الاحتياجات اليومية إلى برامج سهلة الاستخدام، مع التركيز على التنظيم والدقة وسهولة الوصول إلى المعلومات.</p>
+    <div class="stats">
+      <div class="stat"><strong>قواعد البيانات</strong><span>إدارة وتنظيم البيانات</span></div>
+      <div class="stat"><strong>تطوير البرامج</strong><span>أدوات ويب وحلول إدارية</span></div>
+      <div class="stat"><strong>التصميم</strong><span>هويات بصرية ومواد تعريفية</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>الخبرة المهنية</h2></div>
+  <div class="grid">
+    <article class="tile"><div class="ico">🗃️</div><h3>إدارة قواعد البيانات</h3><p>وزارة العمل والشؤون الاجتماعية — مسؤول قسم قواعد البيانات / مدير قواعد بيانات، 2006–2013.</p></article>
+    <article class="tile"><div class="ico">📊</div><h3>إدخال البيانات</h3><p>شركة راس السلام — النجف، 2013–2017.</p></article>
+    <article class="tile"><div class="ico">⌨️</div><h3>إدخال البيانات</h3><p>KHAIRAT AL QARYAEH — بغداد، منذ 2017 وفق المعلومات المتاحة في ملفي المهني.</p></article>
+  </div>
+</section>
+
+<section class="section" id="skills">
+  <div class="section-head"><h2>المهارات والأدوات</h2></div>
+  <div class="grid">
+    <article class="tile"><div class="ico">🧮</div><h3>Microsoft Excel</h3><p>تنظيم البيانات والجداول والتقارير.</p></article>
+    <article class="tile"><div class="ico">🗄️</div><h3>Microsoft Access</h3><p>تصميم قواعد البيانات والنماذج والتطبيقات الإدارية.</p></article>
+    <article class="tile"><div class="ico">💾</div><h3>SQL Server</h3><p>إدارة قواعد البيانات والاستعلامات باستخدام SQL وSSMS.</p></article>
+    <article class="tile"><div class="ico">📈</div><h3>تحليل البيانات</h3><p>ترتيب المعلومات واستخراج النتائج وإعداد التقارير.</p></article>
+    <article class="tile"><div class="ico">🗂️</div><h3>الأرشفة والإدارة</h3><p>تنظيم الملفات وحفظ السجلات والعمل المكتبي.</p></article>
+    <article class="tile"><div class="ico">🎨</div><h3>التصميم البصري</h3><p>تصميم الشعارات والهويات والمواد التعريفية.</p></article>
+  </div>
+</section>
+
+<section class="section" id="projects">
+  <div class="section-head"><h2>مشاريعي الرقمية</h2><p>نماذج من الأعمال التي أعمل على تطويرها</p></div>
+  <div class="grid">
+    <a class="tile project" href="../library/"><div class="ico">📚</div><h3>مكتبتي الرقمية</h3><p>منصة تجمع البرامج والأدوات الرقمية في مكان واحد، وتسهّل الوصول إليها من المتصفح.</p><span class="more">زيارة المكتبة ←</span></a>
+    <a class="tile project" href="../s.scaner/"><div class="ico">📷</div><h3>سكنر</h3><p>أداة لتصوير المستندات وتنظيم الصفحات وحفظها بصيغة PDF.</p><span class="more">استكشف البرنامج ←</span></a>
+    <a class="tile project" href="../masroofati/"><div class="ico">💰</div><h3>مصروفاتي</h3><p>برنامج لمتابعة الدخل والمصروفات ومعرفة الرصيد المتبقي.</p><span class="more">استكشف البرنامج ←</span></a>
+    <a class="tile project" href="../cv/"><div class="ico">📄</div><h3>منشئ السيرة الذاتية</h3><p>إنشاء سيرة ذاتية مرتبة وجاهزة للطباعة.</p><span class="more">استكشف البرنامج ←</span></a>
+    <a class="tile project" href="../sin/"><div class="ico">🗂️</div><h3>برنامج سين</h3><p>أداة لتنظيم المستندات والملفات وإدارتها.</p><span class="more">استكشف البرنامج ←</span></a>
+    <a class="tile project" href="https://github.com/sarmad2016-prog" target="_blank" rel="noopener"><div class="ico">💻</div><h3>مشاريع GitHub</h3><p>مستودعات وأعمال برمجية وتحديثات مستمرة.</p><span class="more">زيارة GitHub ←</span></a>
+  </div>
+</section>
+
+<section class="section" id="services">
+  <div class="section-head"><h2>الخدمات</h2></div>
+  <div class="grid">
+    <article class="tile"><div class="ico">✨</div><h3>الهوية البصرية</h3><p>تصميم الشعارات والهويات البصرية والملفات التعريفية للشركات.</p></article>
+    <article class="tile"><div class="ico">🧩</div><h3>البرامج الإدارية</h3><p>تطوير برامج لإدارة المدارس والمبيعات والأرشفة والمهام حسب الحاجة.</p></article>
+    <article class="tile"><div class="ico">📘</div><h3>الدعم التقني</h3><p>محتوى وإرشادات عملية حول Excel وAccess وWord واستخداماتها.</p></article>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="contact">
+    <div><h2>لنتواصل ونتعاون</h2><p>للاستفسارات والأفكار والمشاريع التقنية والتصميمية.</p></div>
+    <div class="contact-links">
+      <a href="https://www.linkedin.com/in/sarmad-hasaan-a5792060/" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/sarmad2016-prog" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer>جميع الحقوق محفوظة © 2026 — <b>Sarmad Al-Baeed</b></footer>
+</div>
+</body>
+</html>
