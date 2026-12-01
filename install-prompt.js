@@ -20,7 +20,12 @@
       : path.includes('/games/') ? {key:'games',name:'ساحة الألعاب'}
       : path.includes('/library/') ? {key:'library',name:'مكتبتي الرقمية'}
       : null;
-    if (!config || appInstalled || document.getElementById('szInstallBanner')) return;
+    const alreadyInstalledHere = () => {
+      if (config.key !== 'masroofati' || !standalone()) return false;
+      try { return localStorage.getItem('sarmad-zone-installed-masroofati') === '1'; }
+      catch (_) { return false; }
+    };
+    if (!config || appInstalled || alreadyInstalledHere() || document.getElementById('szInstallBanner')) return;
 
     const standalone = () =>
       (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
