@@ -3,9 +3,9 @@
 <head>
 <script src="../install-prompt.js?v=8"></script>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17623f"><meta name="description" content="إدارة الدخل والمصروفات الشهرية">
+<meta name="theme-color" content="#17623f"><meta name="description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
 <link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<title>مصروفاتي</title>
+<title>مصروفاتي | تنظيم الدخل والمصروفات</title>
 <style>
 :root{--green:#17623f;--green2:#258456;--gold:#d5a344;--ink:#20382c;--muted:#718276;--bg:#f3f7f3;--card:#fff;--line:#e2ebe4;--red:#c34d4d;--shadow:0 10px 30px #173e2810}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#e5f2e9 0,transparent 28%),var(--bg);font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh}
@@ -33,7 +33,26 @@ button,input,select,textarea{font-family:"Cairo","Segoe UI",Arial,sans-serif!imp
 
 /* Professional in-app messages */
 #messageDialog{border:0;border-radius:22px;padding:0;width:min(420px,calc(100% - 30px));box-shadow:0 24px 80px #102b1b35;background:#fff;color:#24372b}#messageDialog::backdrop{background:#102b1b88;backdrop-filter:blur(4px)}.message-card{padding:25px 23px 20px;text-align:center}.message-symbol{width:58px;height:58px;border-radius:19px;margin:0 auto 13px;display:grid;place-items:center;font-size:27px;font-weight:900;background:linear-gradient(145deg,#e7f5eb,#cce8d4);color:#17623f;box-shadow:inset 0 1px #fff,0 7px 18px #17623f18}.message-symbol.warning{background:linear-gradient(145deg,#fff4d9,#f4dfaa);color:#9b6c13}.message-symbol.danger{background:linear-gradient(145deg,#ffeded,#f6d0d0);color:#b52d2d}.message-card h3{font-size:20px;font-weight:900;margin:0 0 7px;color:#234532}.message-card p{font-size:14px;line-height:1.9;color:#65756a;margin:0 0 17px;white-space:pre-line}.message-input{display:none;width:100%;height:48px;border:1px solid #dce8df;border-radius:12px;padding:0 13px;font-size:17px;font-weight:800;text-align:center;outline:none;margin:0 0 17px;background:#fbfdfb;color:#234532}.message-input:focus{border-color:#32935a;box-shadow:0 0 0 3px #32935a18}.message-actions{display:flex;gap:9px}.message-actions button{flex:1;min-height:45px;border:0;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}.message-cancel{background:#eef2ef;color:#53645a}.message-ok{background:linear-gradient(135deg,#21834b,#146238);color:white;box-shadow:0 5px 13px #17623f26}.message-ok.danger{background:linear-gradient(135deg,#d94b4b,#ae2929);box-shadow:0 5px 13px #ae292926}#appToast{position:fixed;z-index:200;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:calc(100% - 28px);padding:12px 19px;border-radius:14px;background:#17623f;color:#fff;box-shadow:0 9px 28px #102b1b35;font-size:14px;font-weight:800;text-align:center;transition:.22s ease}#appToast.show{opacity:1;transform:translate(-50%,0)}#appToast.error{background:#a92d2d}#appToast.warning{background:#986915}
-</style></head>
+</style>
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_IQ">
+<meta property="og:site_name" content="سرمد زون">
+<meta property="og:title" content="مصروفاتي | تنظيم الدخل والمصروفات">
+<meta property="og:description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
+<meta property="og:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
+<meta property="og:image:secure_url" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
+<meta property="og:image:type" content="image/svg+xml">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://sarmad2016-prog.github.io/sarmad-zon/masroofati/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="مصروفاتي | تنظيم الدخل والمصروفات">
+<meta name="twitter:description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
+<meta name="twitter:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
+<link rel="canonical" href="https://sarmad2016-prog.github.io/sarmad-zon/masroofati/">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./icon.svg">
+</head>
 <body><div class="shell">
 <header><div class="brand"><div class="logo"><img src="../icon.svg" alt="شعار سرمد"></div><div><h1>مصروفاتي</h1><p>إدارة دخلك ومصروفاتك بسهولة</p></div></div><div class="header-actions"><div class="month-wrap"><label for="month">الشهر المحدد</label><input id="month" type="month"></div><button class="btn danger" type="button" onclick="resetProgram()">تصفير البرنامج</button></div></header>
 <section class="stats">
