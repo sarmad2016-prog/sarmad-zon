@@ -79,5 +79,5 @@ function deleteCategory(type,name){if(!confirm('حذف تصنيف «'+name+'»؟
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));activeTab=b.dataset.tab;render()}));
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
-render();
+render();checkMonthlyRollover();
 </script></body></html>
