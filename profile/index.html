@@ -70,6 +70,13 @@ h1{font-size:clamp(36px,6vw,64px);line-height:1.15;margin:14px 0 8px;font-weight
 .contact-links{display:flex;gap:10px;flex-wrap:wrap;position:relative;z-index:1}
 .contact-links a{padding:10px 16px;border-radius:13px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);font-size:13px;font-weight:800;transition:.2s}
 .contact-links a:hover{background:rgba(247,223,160,.18);border-color:var(--gold2);transform:translateY(-2px)}
+.contact-links a{display:inline-flex;align-items:center;gap:8px}
+.contact-links a svg{width:17px;height:17px;flex:0 0 17px}
+.contact-links a.social-linkedin{background:#0A66C2;border-color:#0A66C2;color:#fff}
+.contact-links a.social-linkedin:hover{background:#004182;border-color:#004182}
+.contact-links a.social-instagram{background:linear-gradient(110deg,#833AB4,#E1306C,#F77737);border-color:#d94a79;color:#fff}
+.contact-links a.social-instagram:hover{filter:brightness(.92);border-color:#fff}
+
 footer{text-align:center;padding:34px 10px 24px;color:#718078;font-size:12px}
 footer b{direction:ltr;display:inline-block;color:var(--green)}
 @keyframes lightSweep{0%,15%{transform:translateX(0) rotate(24deg);opacity:0}35%{opacity:1}70%,100%{transform:translateX(650%) rotate(24deg);opacity:0}}
@@ -184,8 +191,9 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
   <div class="contact">
     <div><h2>لنتواصل ونتعاون</h2><p>للاستفسارات والأفكار والمشاريع التقنية والتصميمية.</p></div>
     <div class="contact-links">
-      <a href="https://www.linkedin.com/in/sarmad-hasaan-a5792060/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="social-linkedin" href="https://www.linkedin.com/in/sarmad-hasaan-a5792060/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.13 1.44-2.13 2.94v5.67H9.35V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.26 2.37 4.26 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/></svg>LinkedIn</a>
       <a href="https://github.com/sarmad2016-prog" target="_blank" rel="noopener">GitHub</a>
+      <a class="social-instagram" href="https://www.instagram.com/digtal.point?bqrl=YzFtcXJkbmkyazM3" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="6" r="1.2" fill="currentColor"/></svg>Instagram</a>
       <a href="../library/">مكتبتي الرقمية</a>
     </div>
   </div>

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sin-app-v3';
+const CACHE_NAME = 'sin-app-v4';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [ROOT, ROOT + 'index.html', ROOT + 'manifest.webmanifest', ROOT + 'icon.webp'];
 self.addEventListener('install', event => {
