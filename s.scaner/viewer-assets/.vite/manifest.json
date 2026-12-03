@@ -1,4 +1,8 @@
 {
+  "../app-icon.svg": {
+    "file": "assets/app-icon.svg",
+    "src": "../app-icon.svg"
+  },
   "index.html": {
     "file": "open-file-viewer.js",
     "name": "index",
@@ -9,7 +13,8 @@
     ],
     "assets": [
       "pdf.worker.mjs",
-      "pdf2.worker.mjs"
+      "pdf2.worker.mjs",
+      "assets/app-icon.svg"
     ]
   },
   "node_modules/pdfjs-dist/build/pdf.worker.mjs": {
