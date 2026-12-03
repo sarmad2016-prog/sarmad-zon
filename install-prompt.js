@@ -1,9 +1,11 @@
 (() => {
   'use strict';
   let deferredPrompt = null;
+  let start = null;
   window.addEventListener('beforeinstallprompt', (event) => {
     event.preventDefault();
     deferredPrompt = event;
+    if (start) start();
   });
   let appInstalled = false;
   window.addEventListener('appinstalled', () => {
@@ -11,8 +13,14 @@
     document.getElementById('szInstallBanner')?.remove();
   });
 
-  const start = () => {
+  start = () => {
     const path = location.pathname;
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      const scanner = path.includes('/s.scaner/');
+      const swUrl = scanner ? './sw.js' : '../sw.js';
+      const swScope = scanner ? './' : '../';
+      navigator.serviceWorker.register(swUrl,{scope:swScope}).catch(()=>{});
+    }
     const config = path.includes('/cv/') ? {key:'cv',name:'منشئ السيرة الذاتية'}
       : path.includes('/s.scaner/') ? {key:'scanner',name:'سكنر'}
       : path.includes('/sin/') ? {key:'sin',name:'سين'}
@@ -40,6 +48,9 @@
       })())
     );
     if (standalone() && !fromLibrary) return;
+
+    // لا نظهر زر تثبيت وهمياً: يظهر فقط بعد أن يؤكد المتصفح أن التطبيق قابل للتثبيت.
+    if (!deferredPrompt) return;
 
     const style = document.createElement('style');
     style.textContent = `
@@ -124,24 +135,17 @@
         deferredPrompt = null;
         try {
           await promptEvent.prompt();
-          const choice = await promptEvent.userChoice;
-          if (choice && choice.outcome === 'accepted') banner.remove();
+          await promptEvent.userChoice;
         } catch (_) {}
+        banner.remove();
         return;
       }
-      // لا نستبدل التثبيت الحقيقي برسائل تعليمات؛ لا يظهر الزر إلا للتثبيت الأصلي عند توفر الحدث.
     });
 
     const legacy = document.createElement('style');
     legacy.textContent = '#seenInstallBtn,#seenInstallHelp,.install-btn,#installToast{display:none!important}';
     document.head.appendChild(legacy);
 
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      const scanner = path.includes('/s.scaner/');
-      const swUrl = scanner ? './sw.js' : '../sw.js';
-      const swScope = scanner ? './' : '../';
-      window.addEventListener('load',() => navigator.serviceWorker.register(swUrl,{scope:swScope}).catch(()=>{}),{once:true});
-    }
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
