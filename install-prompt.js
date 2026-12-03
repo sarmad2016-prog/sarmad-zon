@@ -117,21 +117,39 @@
     const hint = banner.querySelector('#szInstallHint');
     const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    banner.querySelector('.sz-install-action').addEventListener('click',async () => {
+    const isSafari = /^((?!chrome|crios|fxios|edgios|opr|duckduckgo).)*safari/i.test(navigator.userAgent);
+    const installButton = banner.querySelector('.sz-install-action');
+    installButton.addEventListener('click', async () => {
       if (standalone() && !fromLibrary) { banner.remove(); return; }
       if (deferredPrompt) {
         const promptEvent = deferredPrompt;
         deferredPrompt = null;
+        installButton.disabled = true;
+        installButton.textContent = 'جارٍ التثبيت…';
         try {
           await promptEvent.prompt();
           const choice = await promptEvent.userChoice;
-          if (choice && choice.outcome === 'accepted') banner.remove();
-        } catch (_) {}
+          if (choice && choice.outcome === 'accepted') {
+            banner.remove();
+            return;
+          }
+          hint.textContent = 'لم يكتمل التثبيت. جرّب مرة ثانية من زر التثبيت أو من قائمة المتصفح.';
+        } catch (_) {
+          hint.textContent = 'تعذّر فتح نافذة التثبيت. افتح قائمة المتصفح واختر تثبيت التطبيق.';
+        } finally {
+          installButton.disabled = false;
+          installButton.textContent = 'تثبيت';
+        }
+        hint.classList.add('show');
         return;
       }
-      hint.textContent = isIOS
-        ? 'افتح زر المشاركة في المتصفح ثم اختر «إضافة إلى الشاشة الرئيسية».'
-        : 'افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+      if (isIOS && !isSafari) {
+        hint.textContent = 'حتى يظهر خيار الإضافة، افتح رابط المكتبة بمتصفح Safari مباشرة، وليس من داخل تطبيق آخر أو متصفح مضمّن.';
+      } else if (isIOS) {
+        hint.textContent = 'من Safari اضغط زر المشاركة (مربع وسهم للأعلى)، ثم مرّر القائمة واختر «إضافة إلى الشاشة الرئيسية». إذا لم يظهر، مرّر لأسفل قائمة المشاركة أو افتح الرابط في Safari مباشرة.';
+      } else {
+        hint.textContent = 'هذا المتصفح لم يوفّر نافذة التثبيت. افتح قائمة المتصفح ⋮ واختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».';
+      }
       hint.classList.add('show');
     });
 
