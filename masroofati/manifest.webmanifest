@@ -1,27 +1,18 @@
 {
-  "name": "مصروفاتي - إدارة الدخل والمصروفات",
+  "id": "./",
+  "name": "مصروفاتي",
   "short_name": "مصروفاتي",
-  "description": "إدارة الدخل والمصروفات بسهولة",
+  "description": "تابع دخلك ومصروفاتك واعرف رصيدك المتبقي بطريقة واضحة ومنظمة.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f3f7f3",
-  "theme_color": "#17623f",
   "lang": "ar",
   "dir": "rtl",
+  "background_color": "#f3f7f3",
+  "theme_color": "#17623f",
   "icons": [
-    {
-      "src": "./icon.svg",
-      "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    },
-    {
-      "src": "./icon.svg",
-      "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
-    }
+    { "src": "./icon.svg", "sizes": "192x192", "type": "image/svg+xml", "purpose": "any" },
+    { "src": "./icon.svg", "sizes": "512x512", "type": "image/svg+xml", "purpose": "any" }
   ]
 }
