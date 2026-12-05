@@ -44,7 +44,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(r).then(m => m || fetch(r).then(res => {
       const ok = res.ok || res.type === 'opaque';
-      if (ok && (new URL(r.url).origin === location.origin || /fonts\\.(googleapis|gstatic)\\.com/.test(r.url))) {
+      if (ok && (new URL(r.url).origin === location.origin || /fonts[.](googleapis|gstatic)[.]com/.test(r.url))) {
         const c = res.clone();
         caches.open(V).then(x => x.put(r, c));
       }
