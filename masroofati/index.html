@@ -1,60 +1,137 @@
 <!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="../install-prompt.js?v=9"></script>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#17623f"><meta name="description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
-<link rel="manifest" href="./manifest.webmanifest?v=2"><link rel="icon" href="./icon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="./icon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17623f">
+<meta name="description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="مصروفاتي">
 <title>مصروفاتي | تنظيم الدخل والمصروفات</title>
-<style>
-:root{--green:#17623f;--green2:#258456;--gold:#d5a344;--ink:#20382c;--muted:#718276;--bg:#f3f7f3;--card:#fff;--line:#e2ebe4;--red:#c34d4d;--shadow:0 10px 30px #173e2810}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 90% 0,#e5f2e9 0,transparent 28%),var(--bg);font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:var(--ink);min-height:100vh}
-button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{max-width:1120px;margin:auto;padding:18px 18px 100px}
-header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 24px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#218354,#10452e);display:grid;place-items:center;color:#ffedbd;box-shadow:0 7px 18px #17623f30}.logo svg{width:28px}.brand h1{font-size:25px;margin:0;color:var(--green)}.brand p{margin:4px 0 0;color:var(--muted);font-size:12px}.month-wrap{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:13px}.month-wrap label{font-size:12px;color:var(--muted)}.month-wrap input{border:0;outline:0;color:var(--green);font-weight:bold;background:transparent}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}.stat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;left:-30px;bottom:-48px;background:#1c805012}.stat:not(.exp):not(.balance) strong{color:#075b32}.stat.exp strong{color:#2474c5}.stat.exp .dot{background:#2474c5}.stat.balance strong{transition:color .35s ease}.stat .k{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green2)}.stat.exp .dot{background:var(--red)}.stat.balance .dot{background:var(--gold)}.stat strong{display:block;font-size:clamp(20px,3vw,29px);margin-top:13px;color:var(--green);direction:ltr;text-align:right;unicode-bidi:plaintext}.stat.exp strong{color:var(--red)}.stat.balance strong{color:#9a7122}.currency{font-size:12px;color:var(--muted);margin-top:5px}
-.summary{display:grid;grid-template-columns:1.2fr .8fr;gap:14px;margin-bottom:20px}.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}.panel h2{font-size:16px;margin:0 0 16px;color:var(--green)}.barline{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin:12px 0 7px}.track{height:11px;background:#edf2ee;border-radius:99px;overflow:hidden}.fill{height:100%;border-radius:99px;background:linear-gradient(90deg,#258456,#62b887);width:0}.fill.red{background:linear-gradient(90deg,#d56b62,#b83f3f)}.insight{font-size:13px;color:var(--muted);line-height:1.8}.tabs{display:flex;gap:8px;overflow:auto;padding:4px 1px 12px;margin:4px 0 12px;scrollbar-width:none}.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#52685a;padding:11px 17px;border-radius:13px;font-size:13px;font-weight:bold}.tab.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 5px 14px #17623f28}
-.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}.toolbar h2{margin:0;color:var(--green);font-size:18px}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:10px 14px;font-size:13px;font-weight:bold}.primary{background:var(--green);color:#fff}.gold{background:#f4e7c8;color:#76571b;border:1px solid #ead49e}.light{background:#edf4ef;color:var(--green);border:1px solid #dce9df}.danger{background:#fff0ef;color:var(--red);border:1px solid #f3d6d3}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}.category{background:#fff;border:1px solid var(--line);border-radius:16px;padding:15px;display:flex;align-items:center;justify-content:space-between;gap:10px;box-shadow:0 5px 16px #173e2808}.cat-name{font-weight:bold;font-size:14px}.name-line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}.name-edit{position:relative;display:inline-grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #e7d39f;border-radius:8px;background:linear-gradient(145deg,#fff9e9,#f5e5bb);color:#b1842d;box-shadow:0 2px 7px #b1842d20;overflow:hidden;vertical-align:middle}.name-edit:after{content:"";position:absolute;top:-35%;left:-55%;width:35%;height:170%;background:linear-gradient(90deg,transparent,#ffffffd9,transparent);transform:rotate(25deg);animation:goldShine 3.2s ease-in-out infinite}.name-edit svg{width:13px;height:13px;position:relative;z-index:1}.amount-edit{margin-inline-start:7px;border:1px solid #cfe4d5;background:#eff8f1;color:#17623f;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800;white-space:nowrap}.amount-cell{white-space:nowrap}.cat-meta{font-size:11px;color:var(--muted);margin-top:5px}.cat-actions{display:flex;gap:6px}.mini{border:1px solid var(--line);background:#f8faf8;border-radius:9px;padding:7px 9px;color:#52685a;font-size:12px}.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}.table{width:100%;border-collapse:collapse;min-width:580px}.table th,.table td{text-align:right;padding:13px 15px;border-bottom:1px solid #edf1ed;font-size:13px}.table th{background:#f7faf7;color:#6c7c70;font-weight:700}.table tr:last-child td{border-bottom:0}.amount.in{color:var(--green);font-weight:bold;direction:ltr;text-align:right}.amount.out{color:var(--red);font-weight:bold;direction:ltr;text-align:right}.empty{text-align:center;color:var(--muted);padding:36px 15px;background:#fff;border:1px dashed #d7e3da;border-radius:16px;font-size:13px}
-.hidden{display:none!important}.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.filters input,.filters select,.field input,.field select,.field textarea{border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline-color:#83b99a;min-width:0}.filters input{flex:1;min-width:150px}
-dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 28px));box-shadow:0 25px 80px #102b1b40}dialog::backdrop{background:#10291d80;backdrop-filter:blur(3px)}.modal{padding:20px}.modal h3{margin:0 0 18px;color:var(--green)}.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}.field input,.field select,.field textarea{width:100%}.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
-footer{text-align:center;color:#9aa99e;font-size:11px;margin-top:32px}
-@keyframes goldShine{0%,65%{left:-55%}100%{left:130%}}
-@media(max-width:650px){.shell{padding:13px 13px 90px}header{align-items:flex-start;flex-direction:column}.month-wrap{width:100%;justify-content:space-between}.stats{gap:8px}.stat{padding:13px 11px;border-radius:15px}.stat .k{font-size:11px}.stat strong{font-size:18px;margin-top:10px}.currency{font-size:10px}.summary{grid-template-columns:1fr;gap:10px}.panel{padding:15px}.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%}.actions .btn{flex:1}.cards{grid-template-columns:1fr 1fr;gap:8px}.category{padding:11px;align-items:flex-start;flex-direction:column}.cat-actions{width:100%}.cat-actions button{flex:1}.tab{padding:10px 13px}}
-@media(max-width:390px){.cards{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stat.balance{grid-column:1/-1}}
-body{font-family:"Cairo","Segoe UI",Arial,sans-serif!important;font-size:16px;line-height:1.8}
-button,input,select,textarea{font-family:"Cairo","Segoe UI",Arial,sans-serif!important}
-.brand h1{font-size:28px!important;font-weight:900}.brand p{font-size:14px!important}
-.logo{overflow:hidden}.logo img{width:100%;height:100%;object-fit:cover;display:block}
-.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
-.install-btn{background:#d9ad50;color:#263f2e;border:1px solid #bd9138;box-shadow:0 4px 12px #8b6b2522;white-space:nowrap}
-.toast{position:fixed;z-index:99;bottom:20px;left:50%;transform:translateX(-50%);background:#17623f;color:#fff;padding:12px 18px;border-radius:14px;box-shadow:0 8px 25px #102b1b30;font-size:14px;max-width:calc(100% - 28px);text-align:center}
-.tab,.btn,.mini{font-size:15px}.toolbar h2{font-size:20px}.cat-name{font-size:17px}.table th,.table td{font-size:15px}.field label{font-size:14px}
-@media(max-width:650px){.header-actions{width:100%;justify-content:space-between}.month-wrap{flex:1;min-width:0}.install-btn{padding:9px 10px;font-size:13px}.brand h1{font-size:27px!important}}
-
-/* Professional in-app messages */
-#messageDialog{border:0;border-radius:22px;padding:0;width:min(420px,calc(100% - 30px));box-shadow:0 24px 80px #102b1b35;background:#fff;color:#24372b}#messageDialog::backdrop{background:#102b1b88;backdrop-filter:blur(4px)}.message-card{padding:25px 23px 20px;text-align:center}.message-symbol{width:58px;height:58px;border-radius:19px;margin:0 auto 13px;display:grid;place-items:center;font-size:27px;font-weight:900;background:linear-gradient(145deg,#e7f5eb,#cce8d4);color:#17623f;box-shadow:inset 0 1px #fff,0 7px 18px #17623f18}.message-symbol.warning{background:linear-gradient(145deg,#fff4d9,#f4dfaa);color:#9b6c13}.message-symbol.danger{background:linear-gradient(145deg,#ffeded,#f6d0d0);color:#b52d2d}.message-card h3{font-size:20px;font-weight:900;margin:0 0 7px;color:#234532}.message-card p{font-size:14px;line-height:1.9;color:#65756a;margin:0 0 17px;white-space:pre-line}.message-input{display:none;width:100%;height:48px;border:1px solid #dce8df;border-radius:12px;padding:0 13px;font-size:17px;font-weight:800;text-align:center;outline:none;margin:0 0 17px;background:#fbfdfb;color:#234532}.message-input:focus{border-color:#32935a;box-shadow:0 0 0 3px #32935a18}.message-actions{display:flex;gap:9px}.message-actions button{flex:1;min-height:45px;border:0;border-radius:12px;font-weight:800;font-size:14px;cursor:pointer}.message-cancel{background:#eef2ef;color:#53645a}.message-ok{background:linear-gradient(135deg,#21834b,#146238);color:white;box-shadow:0 5px 13px #17623f26}.message-ok.danger{background:linear-gradient(135deg,#d94b4b,#ae2929);box-shadow:0 5px 13px #ae292926}#appToast{position:fixed;z-index:200;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:calc(100% - 28px);padding:12px 19px;border-radius:14px;background:#17623f;color:#fff;box-shadow:0 9px 28px #102b1b35;font-size:14px;font-weight:800;text-align:center;transition:.22s ease}#appToast.show{opacity:1;transform:translate(-50%,0)}#appToast.error{background:#a92d2d}#appToast.warning{background:#986915}
-</style>
+<link rel="manifest" href="./manifest.webmanifest?v=3">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ar_IQ">
 <meta property="og:site_name" content="سرمد زون">
 <meta property="og:title" content="مصروفاتي | تنظيم الدخل والمصروفات">
 <meta property="og:description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
 <meta property="og:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
-<meta property="og:image:secure_url" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
-<meta property="og:image:type" content="image/svg+xml">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://sarmad2016-prog.github.io/sarmad-zon/masroofati/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="مصروفاتي | تنظيم الدخل والمصروفات">
-<meta name="twitter:description" content="تابع دخلك ومصروفاتك وسجّل الحركات المالية واعرف رصيدك والمتبقي بطريقة واضحة ومنظمة عبر برنامج مصروفاتي.">
-<meta name="twitter:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
 <link rel="canonical" href="https://sarmad2016-prog.github.io/sarmad-zon/masroofati/">
-<link rel="icon" href="./icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./icon.svg">
+<script src="../install-prompt.js?v=10"></script>
+<style>
+:root{--green:#17623f;--green2:#258456;--gold:#d5a344;--ink:#20382c;--muted:#718276;--bg:#f3f7f3;--line:#e2ebe4;--red:#c34d4d;--shadow:0 10px 30px #173e2810}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 90% 0,#e5f2e9 0,transparent 28%),var(--bg);font:16px/1.8 "Cairo","Segoe UI",Tahoma,Arial,sans-serif;color:var(--ink)}
+button,input,select,textarea{font:inherit}button{cursor:pointer}
+.shell{max-width:1120px;margin:auto;padding:max(18px,env(safe-area-inset-top)) 18px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:8px 0 24px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#218354,#10452e);overflow:hidden;box-shadow:0 7px 18px #17623f30}
+.logo img{width:100%;height:100%;object-fit:cover;display:block}
+.brand h1{font-size:28px;font-weight:900;margin:0;color:var(--green)}
+.brand p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.month-wrap{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);padding:8px 12px;border-radius:13px}
+.month-wrap label{font-size:12px;color:var(--muted)}
+.month-wrap input{border:0;outline:0;color:var(--green);font-weight:bold;background:transparent}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.stat:after{content:"";position:absolute;width:90px;height:90px;border-radius:50%;left:-30px;bottom:-48px;background:#1c805012}
+.stat .k{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--green2)}
+.stat.exp .dot{background:var(--red)}.stat.balance .dot{background:var(--gold)}
+.stat strong{display:block;font-size:clamp(20px,3vw,29px);margin-top:13px;color:#075b32;direction:ltr;text-align:right;unicode-bidi:plaintext;transition:color .35s ease}
+.stat.exp strong{color:var(--red)}.stat.balance strong{color:#9a7122}
+.currency{font-size:12px;color:var(--muted);margin-top:5px}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 1px 12px;margin:4px 0 12px;scrollbar-width:none}
+.tab{white-space:nowrap;border:1px solid var(--line);background:#fff;color:#52685a;padding:11px 17px;border-radius:13px;font-size:15px;font-weight:bold}
+.tab.active{background:var(--green);color:#fff;border-color:var(--green);box-shadow:0 5px 14px #17623f28}
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:12px 0}
+.toolbar h2{margin:0;color:var(--green);font-size:20px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:0;border-radius:12px;padding:10px 14px;font-size:15px;font-weight:bold}
+.primary{background:var(--green);color:#fff}
+.gold{background:#f4e7c8;color:#76571b;border:1px solid #ead49e}
+.light{background:#edf4ef;color:var(--green);border:1px solid #dce9df}
+.danger{background:#fff0ef;color:var(--red);border:1px solid #f3d6d3}
+.install-btn{background:#d9ad50;color:#263f2e;border:1px solid #bd9138;box-shadow:0 4px 12px #8b6b2522;white-space:nowrap}
+.name-line{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.name-edit{position:relative;display:inline-grid;place-items:center;width:25px;height:25px;padding:0;border:1px solid #e7d39f;border-radius:8px;background:linear-gradient(145deg,#fff9e9,#f5e5bb);color:#b1842d;box-shadow:0 2px 7px #b1842d20;overflow:hidden;vertical-align:middle}
+.name-edit:after{content:"";position:absolute;top:-35%;left:-55%;width:35%;height:170%;background:linear-gradient(90deg,transparent,#ffffffd9,transparent);transform:rotate(25deg);animation:goldShine 3.2s ease-in-out infinite}
+.name-edit svg{width:13px;height:13px;position:relative;z-index:1}
+.amount-edit{margin-inline-start:7px;border:1px solid #cfe4d5;background:#eff8f1;color:var(--green);border-radius:8px;padding:3px 8px;font-size:12px;font-weight:800;white-space:nowrap}
+.amount-cell{white-space:nowrap}
+.mini{border:1px solid var(--line);background:#f8faf8;border-radius:9px;padding:7px 9px;color:#52685a;font-size:15px}
+.table-wrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:16px}
+.table{width:100%;border-collapse:collapse;min-width:580px}
+.table th,.table td{text-align:right;padding:13px 15px;border-bottom:1px solid #edf1ed;font-size:15px}
+.table th{background:#f7faf7;color:#6c7c70;font-weight:700}
+.table tr:last-child td{border-bottom:0}
+.amount.in,.amount.out{font-weight:bold;direction:ltr;text-align:right}
+.amount.in{color:var(--green)}.amount.out{color:var(--red)}
+.empty{text-align:center;color:var(--muted);padding:36px 15px;background:#fff;border:1px dashed #d7e3da;border-radius:16px;font-size:14px}
+.hidden{display:none!important}
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,calc(100% - 28px));box-shadow:0 25px 80px #102b1b40}
+dialog::backdrop{background:#10291d80;backdrop-filter:blur(3px)}
+.modal{padding:20px}.modal h3{margin:0 0 18px;color:var(--green)}
+.field{display:flex;flex-direction:column;gap:7px;margin:12px 0}
+.field label{font-size:14px;color:var(--muted)}
+.field input,.field select,.field textarea{width:100%;min-width:0;border:1px solid var(--line);border-radius:11px;padding:11px 12px;background:#fff;color:var(--ink);outline-color:#83b99a}
+.modal-actions{display:flex;gap:8px;margin-top:18px}.modal-actions button{flex:1}
+footer{text-align:center;color:#9aa99e;font-size:11px;margin-top:32px}
+@keyframes goldShine{0%,65%{left:-55%}100%{left:130%}}
+/* رسائل التطبيق */
+#messageDialog{width:min(420px,calc(100% - 30px));border-radius:22px;background:#fff;color:#24372b;box-shadow:0 24px 80px #102b1b35}
+#messageDialog::backdrop{background:#102b1b88;backdrop-filter:blur(4px)}
+.message-card{padding:25px 23px 20px;text-align:center}
+.message-symbol{width:58px;height:58px;border-radius:19px;margin:0 auto 13px;display:grid;place-items:center;font-size:27px;font-weight:900;background:linear-gradient(145deg,#e7f5eb,#cce8d4);color:var(--green);box-shadow:inset 0 1px #fff,0 7px 18px #17623f18}
+.message-symbol.warning{background:linear-gradient(145deg,#fff4d9,#f4dfaa);color:#9b6c13}
+.message-symbol.danger{background:linear-gradient(145deg,#ffeded,#f6d0d0);color:#b52d2d}
+.message-card h3{font-size:20px;font-weight:900;margin:0 0 7px;color:#234532}
+.message-card p{font-size:14px;line-height:1.9;color:#65756a;margin:0 0 17px;white-space:pre-line}
+.message-input{display:none;width:100%;height:48px;border:1px solid #dce8df;border-radius:12px;padding:0 13px;font-size:17px;font-weight:800;text-align:center;outline:none;margin:0 0 17px;background:#fbfdfb;color:#234532}
+.message-input:focus{border-color:#32935a;box-shadow:0 0 0 3px #32935a18}
+.message-actions{display:flex;gap:9px}
+.message-actions button{flex:1;min-height:45px;border:0;border-radius:12px;font-weight:800;font-size:14px}
+.message-cancel{background:#eef2ef;color:#53645a}
+.message-ok{background:linear-gradient(135deg,#21834b,#146238);color:#fff;box-shadow:0 5px 13px #17623f26}
+.message-ok.danger{background:linear-gradient(135deg,#d94b4b,#ae2929);box-shadow:0 5px 13px #ae292926}
+#appToast{position:fixed;z-index:200;bottom:22px;left:50%;transform:translate(-50%,18px);opacity:0;pointer-events:none;max-width:calc(100% - 28px);padding:12px 19px;border-radius:14px;background:var(--green);color:#fff;box-shadow:0 9px 28px #102b1b35;font-size:14px;font-weight:800;text-align:center;transition:.22s ease}
+#appToast.show{opacity:1;transform:translate(-50%,0)}
+#appToast.error{background:#a92d2d}#appToast.warning{background:#986915}
+@media(max-width:650px){
+.shell{padding:max(13px,env(safe-area-inset-top)) 13px 90px}
+header{align-items:flex-start;flex-direction:column}
+.header-actions{width:100%;justify-content:space-between}
+.install-btn{flex:1 1 100%;padding:11px}
+.month-wrap{flex:1;min-width:0;justify-content:space-between}
+.stats{gap:8px}.stat{padding:13px 11px;border-radius:15px}.stat .k{font-size:11px}
+.stat strong{font-size:18px;margin-top:10px}.currency{font-size:10px}
+.toolbar{align-items:flex-start;flex-direction:column}
+.actions{width:100%}.actions .btn{flex:1}
+.tab{padding:10px 13px}
+}
+@media(max-width:390px){.stats{grid-template-columns:1fr 1fr}.stat.balance{grid-column:1/-1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body><div class="shell">
-<header><div class="brand"><div class="logo"><img src="../icon.svg" alt="شعار سرمد"></div><div><h1>مصروفاتي</h1><p>إدارة دخلك ومصروفاتك بسهولة</p></div></div><div class="header-actions"><div class="month-wrap"><label for="month">الشهر المحدد</label><input id="month" type="month"></div><button class="btn danger" type="button" onclick="resetProgram()">تصفير البرنامج</button></div></header>
+<header>
+<div class="brand"><div class="logo"><img src="../icon.svg" alt="شعار سرمد"></div><div><h1>مصروفاتي</h1><p>إدارة دخلك ومصروفاتك بسهولة</p></div></div>
+<div class="header-actions">
+<button class="btn install-btn" type="button" data-install-btn hidden>تثبيت التطبيق</button>
+<div class="month-wrap"><label for="month">الشهر المحدد</label><input id="month" type="month"></div>
+<button class="btn danger" type="button" data-act="reset">تصفير البرنامج</button>
+</div>
+</header>
+
 <section class="stats">
 <div class="stat"><div class="k"><i class="dot"></i> مجموع الدخل</div><strong id="totalIncome">0</strong><div class="currency">دينار عراقي</div></div>
 <div class="stat exp"><div class="k"><i class="dot"></i> مجموع المصروفات</div><strong id="totalExpense">0</strong><div class="currency">دينار عراقي</div></div>
@@ -62,50 +139,196 @@ button,input,select,textarea{font-family:"Cairo","Segoe UI",Arial,sans-serif!imp
 </section>
 
 <nav class="tabs"><button class="tab active" data-tab="home">الرئيسية</button><button class="tab" data-tab="income">الدخل</button><button class="tab" data-tab="expense">المصروفات</button></nav>
-<section id="home" class="view"><div class="toolbar"><h2>آخر العمليات</h2><div class="actions"><button class="btn primary" onclick="openTransaction('income')">＋ إضافة دخل</button><button class="btn gold" onclick="openTransaction('expense')">＋ إضافة مصروف</button></div></div><div id="recent"></div></section>
-<section id="income" class="view hidden"><div class="toolbar"><h2>عمليات الدخل</h2><div class="actions"><button class="btn primary" onclick="openTransaction('income')">＋ تسجيل دخل</button></div></div><div id="incomeCats" class="cards"></div></section>
-<section id="expense" class="view hidden"><div class="toolbar"><h2>عمليات المصروفات</h2><div class="actions"><button class="btn primary" onclick="openTransaction('expense')">＋ تسجيل مصروف</button></div></div><div id="expenseCats" class="cards"></div></section>
+
+<section id="home" class="view"><div class="toolbar"><h2>آخر العمليات</h2><div class="actions"><button class="btn primary" data-act="new" data-type="income">＋ إضافة دخل</button><button class="btn gold" data-act="new" data-type="expense">＋ إضافة مصروف</button></div></div><div id="recent"></div></section>
+<section id="income" class="view hidden"><div class="toolbar"><h2>عمليات الدخل</h2><div class="actions"><button class="btn primary" data-act="new" data-type="income">＋ تسجيل دخل</button></div></div><div id="incomeList"></div></section>
+<section id="expense" class="view hidden"><div class="toolbar"><h2>عمليات المصروفات</h2><div class="actions"><button class="btn primary" data-act="new" data-type="expense">＋ تسجيل مصروف</button></div></div><div id="expenseList"></div></section>
 
 <footer>مصروفاتي · sarmad</footer></div>
-<dialog id="transactionDialog"><form class="modal" id="transactionForm"><h3 id="transactionTitle">إضافة عملية</h3><input type="hidden" id="txId"><div class="field"><label>نوع العملية</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div><div class="field"><label>اسم الحركة</label><input id="txCategory" type="text" maxlength="60" required placeholder="اكتب اسم حركة الدخل أو المصروف"></div><div class="field"><label>المبلغ بالدينار العراقي</label><input id="txAmount" type="number" min="1" step="1" required placeholder="مثلاً 500000"></div><div class="field"><label>التاريخ</label><input id="txDate" type="date" required></div><div class="field"><label>ملاحظة (اختياري)</label><textarea id="txNote" rows="2" placeholder="تفاصيل إضافية"></textarea></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ العملية</button><button class="btn light" type="button" onclick="transactionDialog.close()">إلغاء</button></div></form></dialog>
-<dialog id="categoryDialog"><form class="modal" id="categoryForm"><h3 id="categoryTitle">إضافة تصنيف</h3><input type="hidden" id="catType"><input type="hidden" id="catOld"><div class="field"><label>اسم التصنيف</label><input id="catName" maxlength="40" required placeholder="اكتب اسم التصنيف"></div><div class="modal-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn light" type="button" onclick="categoryDialog.close()">إلغاء</button></div></form></dialog>
-<dialog id="messageDialog"><div class="message-card"><div id="messageSymbol" class="message-symbol">✓</div><h3 id="messageTitle">تأكيد العملية</h3><p id="messageText"></p><input id="messageInput" class="message-input" inputmode="numeric" type="text"><div class="message-actions"><button id="messageCancel" class="message-cancel" type="button">إلغاء</button><button id="messageOk" class="message-ok" type="button">تأكيد</button></div></div></dialog><div id="appToast" role="status" aria-live="polite"></div>
-<script>let messageResolver=null;
-function appDialog({title,message,kind='info',confirmText='تأكيد',cancelText='إلغاء',inputValue=null}){return new Promise(resolve=>{const d=document.getElementById('messageDialog'),symbol=document.getElementById('messageSymbol'),input=document.getElementById('messageInput'),ok=document.getElementById('messageOk'),cancel=document.getElementById('messageCancel');messageResolver=resolve;document.getElementById('messageTitle').textContent=title;document.getElementById('messageText').textContent=message;symbol.className='message-symbol '+(kind==='danger'?'danger':kind==='warning'?'warning':'');symbol.textContent=kind==='danger'?'!':kind==='warning'?'؟':kind==='success'?'✓':'i';input.style.display=inputValue===null?'none':'block';input.value=inputValue===null?'':String(inputValue);ok.textContent=confirmText;ok.className='message-ok'+(kind==='danger'?' danger':'');cancel.textContent=cancelText;cancel.style.display=cancelText?'block':'none';ok.onclick=()=>finishMessage(inputValue===null?true:input.value);cancel.onclick=()=>finishMessage(inputValue===null?false:null);d.showModal();if(inputValue!==null){input.focus();input.select()}})}
-function finishMessage(value){const d=document.getElementById('messageDialog'),resolve=messageResolver;messageResolver=null;if(d.open)d.close();if(resolve)resolve(value)}
-document.getElementById('messageDialog').addEventListener('cancel',e=>{e.preventDefault();finishMessage(null)});
-function notify(message,kind='success'){const t=document.getElementById('appToast');t.textContent=message;t.className='show'+(kind==='error'?' error':kind==='warning'?' warning':'');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.className='',3000)}
 
+<dialog id="transactionDialog"><form class="modal" id="transactionForm">
+<h3 id="transactionTitle">إضافة عملية</h3>
+<div class="field"><label for="txType">نوع العملية</label><select id="txType"><option value="income">دخل</option><option value="expense">مصروف</option></select></div>
+<div class="field"><label for="txCategory">اسم الحركة</label><input id="txCategory" type="text" list="catList" autocomplete="off" maxlength="60" required placeholder="اكتب اسم حركة الدخل أو المصروف"><datalist id="catList"></datalist></div>
+<div class="field"><label for="txAmount">المبلغ بالدينار العراقي</label><input id="txAmount" type="number" inputmode="numeric" min="1" step="1" required placeholder="مثلاً 500000"></div>
+<div class="field"><label for="txDate">التاريخ</label><input id="txDate" type="date" required></div>
+<div class="field"><label for="txNote">ملاحظة (اختياري)</label><textarea id="txNote" rows="2" placeholder="تفاصيل إضافية"></textarea></div>
+<div class="modal-actions"><button class="btn primary" type="submit">حفظ العملية</button><button class="btn light" type="button" data-act="close-tx">إلغاء</button></div>
+</form></dialog>
+
+<dialog id="categoryDialog"><form class="modal" id="categoryForm"><h3>تعديل اسم البند</h3><input type="hidden" id="catType"><input type="hidden" id="catOld">
+<div class="field"><label for="catName">الاسم الجديد (يتغير في كل العمليات المسجلة بنفس الاسم)</label><input id="catName" maxlength="60" required placeholder="اكتب الاسم"></div>
+<div class="modal-actions"><button class="btn primary" type="submit">حفظ</button><button class="btn light" type="button" data-act="close-cat">إلغاء</button></div>
+</form></dialog>
+
+<dialog id="messageDialog"><div class="message-card"><div id="messageSymbol" class="message-symbol">✓</div><h3 id="messageTitle">تأكيد العملية</h3><p id="messageText"></p><input id="messageInput" class="message-input" inputmode="numeric" type="text"><div class="message-actions"><button id="messageCancel" class="message-cancel" type="button">إلغاء</button><button id="messageOk" class="message-ok" type="button">تأكيد</button></div></div></dialog>
+<div id="appToast" role="status" aria-live="polite"></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const KEY='sarmad_expenses_v1',ROLL='sarmad_rollover_done_';
 const DEFAULTS={income:['الراتب','الطلب'],expense:['الإيجار','أقساط المدرسة','أقساط أجهزة','سلفة','دين','أجور خطوط','مولدة كهرباء','إنترنت']};
-const KEY='sarmad_expenses_v1';let state=load();let activeTab='home';
-function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&x.categories&&Array.isArray(x.transactions))return x}catch(e){}return{categories:structuredClone(DEFAULTS),transactions:[]}}
-function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
-function money(n){return new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(Number(n)||0))}
-function monthNow(){return new Date().toISOString().slice(0,7)}
-const month=document.getElementById('month');month.value=monthNow();month.addEventListener('change',()=>{render();checkMonthlyRollover()});
-function previousMonth(value){const [y,m]=value.split('-').map(Number);const d=new Date(y,m-2,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')}
-async function checkMonthlyRollover(){const current=monthNow();if(month.value!==current)return;const marker='sarmad_rollover_done_'+current;if(localStorage.getItem(marker))return;const prev=previousMonth(current);const rows=state.transactions.filter(x=>x.date&&x.date.slice(0,7)===prev);if(!rows.length)return;const remaining=sum(rows,'income')-sum(rows,'expense');if(!remaining){localStorage.setItem(marker,'1');return}const carryDate=current+'-01';if(remaining<0){const amount=Math.abs(remaining);const yes=await appDialog({title:'ترحيل العجز الشهري',message:'مصروفات شهر '+prev+' تجاوزت الدخل بمقدار '+money(amount)+' د.ع.\nهل ترغب بترحيل المبلغ إلى الشهر الجديد وتسجيله كدين؟',kind:'warning',confirmText:'ترحيل الدين'});if(yes){if(!state.categories.expense.includes('دين'))state.categories.expense.push('دين');state.transactions.push({id:crypto.randomUUID(),type:'expense',category:'دين',amount,date:carryDate,note:'دين مرحّل من شهر '+prev})}}else{const amount=remaining;const yes=await appDialog({title:'ترحيل الرصيد المتبقي',message:'لديك رصيد متبقٍ من شهر '+prev+' بمقدار '+money(amount)+' د.ع.\nهل ترغب بترحيله وإضافته إلى الراتب؟',kind:'success',confirmText:'ترحيل الرصيد'});if(yes){if(!state.categories.income.includes('الراتب'))state.categories.income.push('الراتب');state.transactions.push({id:crypto.randomUUID(),type:'income',category:'الراتب',amount,date:carryDate,note:'رصيد مرحّل من شهر '+prev})}}localStorage.setItem(marker,'1');save()}
+const PEN='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg>';
 
-async function resetProgram(){const yes=await appDialog({title:'تصفير بيانات البرنامج',message:'سيتم حذف جميع عمليات الدخل والمصروفات والتصنيفات المحفوظة على هذا الجهاز نهائياً. لا يمكن التراجع عن هذه الخطوة. هل تريد المتابعة؟',kind:'danger',confirmText:'نعم، تصفير البرنامج'});if(!yes)return;localStorage.removeItem(KEY);Object.keys(localStorage).filter(k=>k.startsWith('sarmad_rollover_done_')).forEach(k=>localStorage.removeItem(k));location.reload()}
-function monthRows(){return state.transactions.filter(x=>x.date&&x.date.slice(0,7)===month.value)}
-function sum(rows,type){return rows.filter(x=>x.type===type).reduce((a,x)=>a+Number(x.amount||0),0)}
-function balanceColor(income,remaining){if(remaining<=0)return '#c62828';if(income<=0)return '#16834a';const ratio=Math.max(0,Math.min(1,remaining/income));const red={r:198,g:40,b:40},green={r:22,g:131,b:74};const r=Math.round(red.r+(green.r-red.r)*ratio),g=Math.round(red.g+(green.g-red.g)*ratio),b=Math.round(red.b+(green.b-red.b)*ratio);return 'rgb('+r+','+g+','+b+')'}
-function render(){const rows=monthRows(),inc=sum(rows,'income'),exp=sum(rows,'expense'),bal=inc-exp;totalIncome.textContent=money(inc);totalExpense.textContent=money(exp);balance.textContent=money(bal);balance.style.color=balanceColor(inc,bal);renderCategories('income');renderCategories('expense');renderRecent()}
-function renderCategories(type){const target=document.getElementById(type+'Cats');const rows=monthRows().filter(x=>(type==='income'?String(x.type||'').trim().toLowerCase()==='income':String(x.type||'').trim().toLowerCase()!=='income')&&Number(x.amount)>0).slice().sort((a,b)=>String(b.date||'').localeCompare(String(a.date||'')));target.innerHTML=rows.length?tableHTML(rows,true):'<div class="empty">لا توجد عمليات مالية مسجلة لهذا الشهر.</div>'}
-function renderRecent(){const rows=monthRows().slice().sort((a,b)=>b.date.localeCompare(a.date));recent.innerHTML=rows.length?tableHTML(rows,false):'<div class="empty">لا توجد عمليات لهذا الشهر بعد.</div>'}
-function tableHTML(rows,actions){return '<div class="table-wrap"><table class="table"><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظة</th><th>المبلغ</th>'+(actions?'<th>إجراءات</th>':'')+'</tr></thead><tbody>'+rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+ (x.type==='income'?'دخل':'مصروف')+'</td><td><span class="name-line"><span>'+esc(x.category)+'</span>'+(actions?'<button class="name-edit" title="تعديل اسم البند" aria-label="تعديل اسم البند" onclick="openCategory(\''+x.type+'\',\''+attr(x.category)+'\')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"/></svg></button>':'')+'</td><td>'+esc(x.note||'—')+'</td><td class="amount-cell"><span class="amount '+(x.type==='income'?'in':'out')+'">'+money(x.amount)+'</span><button class="amount-edit" onclick="editAmount(\''+x.id+'\')">تعديل المبلغ</button></td>'+(actions?'<td><button class="mini" onclick="deleteTransaction(\''+x.id+'\')">حذف</button></td>':'')+'</tr>').join('')+'</tbody></table></div>'}
-function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function attr(s){return esc(s).replace(/\\/g,'\\\\')}
-function openTransaction(type,id,category){txType.value=type;txId.value=id||'';transactionTitle.textContent=id?'تعديل العملية':type==='income'?'تسجيل دخل':'تسجيل مصروف';txAmount.value='';txDate.value=new Date().toISOString().slice(0,10);txNote.value='';if(id){const x=state.transactions.find(t=>t.id===id);if(!x)return;txType.value=x.type;txCategory.value=x.category||'';txAmount.value=x.amount;txDate.value=x.date;txNote.value=x.note||''}else txCategory.value=category||'';transactionDialog.showModal()}
+/* ---------- أدوات ---------- */
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v);return true}catch(e){return false}}};
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2,10);
+const pad=n=>String(n).padStart(2,'0');
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}; // بتوقيت الجهاز وليس UTC
+const monthNow=()=>today().slice(0,7);
+const toNum=v=>Number(String(v).replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632).replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[٬،,\s]/g,''));
+const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:0}).format(Math.round(Number(n)||0));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function previousMonth(v){const[y,m]=v.split('-').map(Number),d=new Date(y,m-2,1);return d.getFullYear()+'-'+pad(d.getMonth()+1)}
 
-function editTransaction(id){openTransaction('income',id)}
-async function editAmount(id){const x=state.transactions.find(t=>t.id===id);if(!x)return;const value=await appDialog({title:'تعديل مبلغ العملية',message:'أدخل المبلغ الجديد بالدينار العراقي.',kind:'info',confirmText:'حفظ المبلغ',inputValue:String(x.amount)});if(value===null)return;const amount=Number(String(value).replace(/[,،\\s]/g,''));if(!Number.isFinite(amount)||amount<1){notify('يرجى إدخال مبلغ صحيح أكبر من صفر','error');return}x.amount=amount;save();notify('تم تحديث مبلغ العملية بنجاح')}
-transactionForm.addEventListener('submit',e=>{e.preventDefault();const item={id:txId.value||crypto.randomUUID(),type:txType.value,category:txCategory.value,amount:Number(txAmount.value),date:txDate.value,note:txNote.value.trim()};item.category=String(item.category||'').trim();if(!item.category||!item.amount||item.amount<1||!item.date)return;const i=state.transactions.findIndex(x=>x.id===item.id);if(i>=0)state.transactions[i]=item;else state.transactions.push(item);month.value=item.date.slice(0,7);try{save();transactionDialog.close()}catch(err){notify('تعذر حفظ العملية على هذا الجهاز: '+(err&&err.message?err.message:'خطأ غير معروف'),'error');}});
-async function deleteTransaction(id){const yes=await appDialog({title:'حذف العملية المالية',message:'هل أنت متأكد من حذف هذه العملية؟ لا يمكن استعادتها بعد الحذف.',kind:'danger',confirmText:'حذف العملية'});if(!yes)return;state.transactions=state.transactions.filter(x=>x.id!==id);save();notify('تم حذف العملية بنجاح')}
-function openCategory(type,name){catType.value=type;catOld.value=name||'';catName.value=name||'';categoryTitle.textContent=name?'تعديل التصنيف':'إضافة تصنيف جديد';categoryDialog.showModal()}
-categoryForm.addEventListener('submit',e=>{e.preventDefault();const type=catType.value,old=catOld.value,name=catName.value.trim();if(!name)return;const list=state.categories[type]||[];if(list.some(x=>x.toLowerCase()===name.toLowerCase()&&x!==old)){notify('هذا التصنيف موجود مسبقاً','warning');return}if(old){const i=list.indexOf(old);if(i>=0)list[i]=name;state.transactions.forEach(x=>{if(x.type===type&&x.category===old)x.category=name})}else list.push(name);categoryDialog.close();save()});
-async function deleteCategory(type,name){const yes=await appDialog({title:'حذف بند التصنيف',message:'هل تريد حذف التصنيف «'+name+'»؟\nملاحظة: العمليات السابقة ستبقى محفوظة باسم التصنيف القديم.',kind:'danger',confirmText:'حذف التصنيف'});if(!yes)return;state.categories[type]=state.categories[type].filter(x=>x!==name);save();notify('تم حذف التصنيف بنجاح')}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab));activeTab=b.dataset.tab;render()}));
+/* ---------- الحالة ---------- */
+function clean(t){
+ if(!t)return null;
+ const amount=Number(t.amount),date=String(t.date||'');
+ if(!(amount>0)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+ return{id:t.id||uid(),type:String(t.type||'').trim().toLowerCase()==='income'?'income':'expense',category:String(t.category||'').trim()||'بدون اسم',amount,date,note:String(t.note||'')}
+}
+function load(){try{const x=JSON.parse(store.get(KEY));if(x&&Array.isArray(x.transactions))return{transactions:x.transactions.map(clean).filter(Boolean)}}catch(e){}return{transactions:[]}}
+let state=load();
+function save(){
+ if(!store.set(KEY,JSON.stringify(state))){notify('تعذر حفظ البيانات على هذا الجهاز. تحقق من مساحة التخزين أو من وضع التصفح الخاص','error');return false}
+ render();return true
+}
+window.addEventListener('storage',e=>{if(e.key===KEY){state=load();render()}});
+
+/* ---------- الرسائل ---------- */
+let messageResolver=null;
+function appDialog({title,message,kind='info',confirmText='تأكيد',cancelText='إلغاء',inputValue=null}){return new Promise(resolve=>{
+ const d=$('messageDialog'),symbol=$('messageSymbol'),input=$('messageInput'),ok=$('messageOk'),cancel=$('messageCancel');
+ messageResolver=resolve;$('messageTitle').textContent=title;$('messageText').textContent=message;
+ symbol.className='message-symbol '+(kind==='danger'?'danger':kind==='warning'?'warning':'');
+ symbol.textContent=kind==='danger'?'!':kind==='warning'?'؟':kind==='success'?'✓':'i';
+ input.style.display=inputValue===null?'none':'block';input.value=inputValue===null?'':String(inputValue);
+ ok.textContent=confirmText;ok.className='message-ok'+(kind==='danger'?' danger':'');
+ cancel.textContent=cancelText;cancel.style.display=cancelText?'block':'none';
+ ok.onclick=()=>finishMessage(inputValue===null?true:input.value);
+ cancel.onclick=()=>finishMessage(inputValue===null?false:null);
+ d.showModal();if(inputValue!==null){input.focus();input.select()}
+})}
+function finishMessage(value){const d=$('messageDialog'),r=messageResolver;messageResolver=null;if(d.open)d.close();if(r)r(value)}
+$('messageDialog').addEventListener('cancel',e=>{e.preventDefault();finishMessage(null)});
+function notify(message,kind='success'){const t=$('appToast');t.textContent=message;t.className='show'+(kind==='error'?' error':kind==='warning'?' warning':'');clearTimeout(notify.timer);notify.timer=setTimeout(()=>t.className='',3200)}
+
+/* ---------- الحسابات ---------- */
+const month=$('month');month.value=monthNow();
+const monthRows=()=>state.transactions.filter(x=>x.date.slice(0,7)===month.value);
+const sum=(rows,type)=>rows.filter(x=>x.type===type).reduce((a,x)=>a+x.amount,0);
+function balanceColor(income,remaining){
+ if(remaining<=0)return'#c62828';if(income<=0)return'#16834a';
+ const k=Math.min(1,remaining/income),r=Math.round(198+(22-198)*k),g=Math.round(40+(131-40)*k),b=Math.round(40+(74-40)*k);
+ return'rgb('+r+','+g+','+b+')'
+}
+
+/* ---------- العرض ---------- */
+function render(){
+ const rows=monthRows(),inc=sum(rows,'income'),exp=sum(rows,'expense'),bal=inc-exp;
+ $('totalIncome').textContent=money(inc);$('totalExpense').textContent=money(exp);
+ const b=$('balance');b.textContent=money(bal);b.style.color=balanceColor(inc,bal);
+ renderList('income');renderList('expense');renderRecent()
+}
+const byDate=(a,b)=>b.date.localeCompare(a.date);
+function renderList(type){const rows=monthRows().filter(x=>x.type===type).sort(byDate);$(type+'List').innerHTML=rows.length?tableHTML(rows,true):'<div class="empty">لا توجد عمليات مالية مسجلة لهذا الشهر.</div>'}
+function renderRecent(){const rows=monthRows().sort(byDate);$('recent').innerHTML=rows.length?tableHTML(rows,false):'<div class="empty">لا توجد عمليات لهذا الشهر بعد.</div>'}
+function tableHTML(rows,actions){
+ return'<div class="table-wrap"><table class="table"><thead><tr><th>التاريخ</th><th>النوع</th><th>التصنيف</th><th>الملاحظة</th><th>المبلغ</th>'+(actions?'<th>إجراءات</th>':'')+'</tr></thead><tbody>'+
+ rows.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+(x.type==='income'?'دخل':'مصروف')+'</td><td><span class="name-line"><span>'+esc(x.category)+'</span>'+
+ (actions?'<button class="name-edit" data-act="rename" data-type="'+x.type+'" data-cat="'+esc(x.category)+'" title="تعديل اسم البند" aria-label="تعديل اسم البند">'+PEN+'</button>':'')+
+ '</span></td><td>'+esc(x.note||'—')+'</td><td class="amount-cell"><span class="amount '+(x.type==='income'?'in':'out')+'">'+money(x.amount)+'</span><button class="amount-edit" data-act="amount" data-id="'+esc(x.id)+'">تعديل المبلغ</button></td>'+
+ (actions?'<td><button class="mini" data-act="delete" data-id="'+esc(x.id)+'">حذف</button></td>':'')+'</tr>').join('')+'</tbody></table></div>'
+}
+
+/* ---------- العمليات ---------- */
+function fillSuggestions(){
+ const t=$('txType').value,names=new Set([...DEFAULTS[t],...state.transactions.filter(x=>x.type===t).map(x=>x.category)]);
+ $('catList').innerHTML=[...names].map(n=>'<option value="'+esc(n)+'">').join('');
+ $('transactionTitle').textContent=t==='income'?'تسجيل دخل':'تسجيل مصروف'
+}
+function openTransaction(type){
+ $('txType').value=type;$('txCategory').value='';$('txAmount').value='';$('txDate').value=today();$('txNote').value='';
+ fillSuggestions();$('transactionDialog').showModal()
+}
+$('txType').addEventListener('change',fillSuggestions);
+$('transactionForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const category=$('txCategory').value.trim(),amount=toNum($('txAmount').value),date=$('txDate').value;
+ if(!category||!(amount>=1)||!date)return;
+ const item={id:uid(),type:$('txType').value,category,amount,date,note:$('txNote').value.trim()};
+ state.transactions.push(item);month.value=date.slice(0,7);
+ if(save()){$('transactionDialog').close();notify('تم حفظ العملية بنجاح')}else state.transactions.pop()
+});
+async function editAmount(id){
+ const x=state.transactions.find(t=>t.id===id);if(!x)return;
+ const value=await appDialog({title:'تعديل مبلغ العملية',message:'أدخل المبلغ الجديد بالدينار العراقي.',confirmText:'حفظ المبلغ',inputValue:String(x.amount)});
+ if(value===null)return;
+ const amount=toNum(value);
+ if(!Number.isFinite(amount)||amount<1){notify('يرجى إدخال مبلغ صحيح أكبر من صفر','error');return}
+ const old=x.amount;x.amount=amount;
+ if(save())notify('تم تحديث مبلغ العملية بنجاح');else x.amount=old
+}
+async function deleteTransaction(id){
+ const yes=await appDialog({title:'حذف العملية المالية',message:'هل أنت متأكد من حذف هذه العملية؟ لا يمكن استعادتها بعد الحذف.',kind:'danger',confirmText:'حذف العملية'});
+ if(!yes)return;
+ const before=state.transactions;state.transactions=before.filter(x=>x.id!==id);
+ if(save())notify('تم حذف العملية بنجاح');else state.transactions=before
+}
+function openCategory(type,name){$('catType').value=type;$('catOld').value=name;$('catName').value=name;$('categoryDialog').showModal()}
+$('categoryForm').addEventListener('submit',e=>{
+ e.preventDefault();
+ const type=$('catType').value,old=$('catOld').value,name=$('catName').value.trim();if(!name)return;
+ if(state.transactions.some(x=>x.type===type&&x.category!==old&&x.category.toLowerCase()===name.toLowerCase())){notify('هذا الاسم مستخدم مسبقاً','warning');return}
+ state.transactions.forEach(x=>{if(x.type===type&&x.category===old)x.category=name});
+ $('categoryDialog').close();save()
+});
+async function resetProgram(){
+ const yes=await appDialog({title:'تصفير بيانات البرنامج',message:'سيتم حذف جميع عمليات الدخل والمصروفات المحفوظة على هذا الجهاز نهائياً. لا يمكن التراجع عن هذه الخطوة. هل تريد المتابعة؟',kind:'danger',confirmText:'نعم، تصفير البرنامج'});
+ if(!yes)return;
+ try{Object.keys(localStorage).filter(k=>k===KEY||k.startsWith(ROLL)).forEach(k=>localStorage.removeItem(k))}catch(e){}
+ location.reload()
+}
+
+/* ---------- الترحيل الشهري ---------- */
+let rolloverBusy=false;
+async function checkMonthlyRollover(){
+ const cur=monthNow();if(month.value!==cur||rolloverBusy)return;
+ const marker=ROLL+cur;if(store.get(marker))return;
+ const prev=previousMonth(cur),rows=state.transactions.filter(x=>x.date.slice(0,7)===prev);if(!rows.length)return;
+ const rem=sum(rows,'income')-sum(rows,'expense');
+ if(!rem){store.set(marker,'1');return}
+ const debt=rem<0,amount=Math.abs(rem);rolloverBusy=true;
+ const ans=await appDialog(debt
+  ?{title:'ترحيل العجز الشهري',message:'مصروفات شهر '+prev+' تجاوزت الدخل بمقدار '+money(amount)+' د.ع.\nهل ترغب بترحيل المبلغ إلى الشهر الجديد وتسجيله كدين؟',kind:'warning',confirmText:'ترحيل الدين'}
+  :{title:'ترحيل الرصيد المتبقي',message:'لديك رصيد متبقٍ من شهر '+prev+' بمقدار '+money(amount)+' د.ع.\nهل ترغب بترحيله وإضافته إلى الراتب؟',kind:'success',confirmText:'ترحيل الرصيد'});
+ rolloverBusy=false;
+ if(ans===null)return; // أُغلقت الرسالة بدون اختيار: نسأل مرة ثانية لاحقاً
+ if(ans)state.transactions.push({id:uid(),type:debt?'expense':'income',category:debt?'دين':'الراتب',amount,date:cur+'-01',note:(debt?'دين مرحّل من شهر ':'رصيد مرحّل من شهر ')+prev});
+ store.set(marker,'1');save()
+}
+month.addEventListener('change',()=>{render();checkMonthlyRollover()});
+
+/* ---------- الأحداث ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;
+ const{act,id,type,cat}=b.dataset;
+ if(act==='new')openTransaction(type);
+ else if(act==='rename')openCategory(type,cat);
+ else if(act==='amount')editAmount(id);
+ else if(act==='delete')deleteTransaction(id);
+ else if(act==='reset')resetProgram();
+ else if(act==='close-tx')$('transactionDialog').close();
+ else if(act==='close-cat')$('categoryDialog').close()
+});
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));
+ document.querySelectorAll('.view').forEach(x=>x.classList.toggle('hidden',x.id!==b.dataset.tab))
+}));
 
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 render();checkMonthlyRollover();
-</script></body></html>
+</script>
+</body>
+</html>
