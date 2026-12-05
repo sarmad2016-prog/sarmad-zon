@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0d3f29">
+<meta name="description" content="استوديو سحابي لتوليد الفيديو من النصوص والصور باستخدام محرك LTX-2.">
+<title>استوديو الفيديو | Sarmad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--green:#0d3f29;--green2:#1d6547;--gold:#d8ad53;--ink:#18372c;--muted:#66756d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:"Tajawal",Tahoma,Arial,sans-serif;color:var(--ink);background:radial-gradient(circle at 12% 8%,#e7f3eb,transparent 30%),linear-gradient(145deg,#f5f8f4,#e8efec)}
+.wrap{width:min(900px,calc(100% - 28px));margin:auto}
+header{display:flex;align-items:center;justify-content:space-between;padding:22px 0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:900;color:var(--green);font-size:18px}
+.brand img{width:42px;height:42px;object-fit:contain}
+.back{color:var(--green2);font-weight:800;text-decoration:none;padding:9px 14px;border:1px solid #cbdcd1;border-radius:12px;background:#ffffffb8}
+main{padding:28px 0 54px}
+.hero{position:relative;overflow:hidden;padding:clamp(26px,6vw,58px);border-radius:30px;color:white;background:radial-gradient(circle at 85% 12%,#ffffff24,transparent 24%),linear-gradient(130deg,#092e22,#176447 68%,#287b59);box-shadow:0 22px 55px #0d3f2926}
+.kicker{display:inline-flex;align-items:center;gap:8px;color:#f8dfa0;font-size:13px;font-weight:800}
+.kicker:before{content:"";width:24px;height:2px;background:var(--gold)}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.25;margin:15px 0 10px;font-weight:900}
+.hero p{max-width:620px;margin:0;color:#e4eee8;font-size:16px;line-height:1.9}
+.status{display:inline-flex;align-items:center;gap:8px;margin-top:23px;padding:9px 14px;border:1px solid #f4d98a88;border-radius:999px;background:#ffffff16;color:#ffe7a9;font-weight:800;font-size:13px}
+.dot{width:8px;height:8px;border-radius:50%;background:#f2c85c;box-shadow:0 0 12px #f2c85c}
+.panel{margin-top:18px;padding:24px;border-radius:22px;background:#ffffffd9;border:1px solid #d9e5dc;box-shadow:0 10px 30px #123b2910}
+h2{margin:0 0 14px;color:var(--green);font-size:21px}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.feature{padding:16px;border-radius:16px;background:#f2f7f2;border:1px solid #e1ebe2}
+.feature b{display:block;margin-bottom:5px;color:#174b34}
+.feature span{font-size:13px;line-height:1.7;color:var(--muted)}
+.note{margin:18px 0 0;padding:14px 16px;border-right:4px solid var(--gold);border-radius:12px;background:#fff8e8;color:#66552e;line-height:1.8;font-size:14px}
+footer{text-align:center;padding:22px;color:#7a8980;font-size:13px}
+@media(max-width:620px){.features{grid-template-columns:1fr}.hero{border-radius:22px}.panel{padding:18px}header{padding:14px 0}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><img src="../assets/logos/logo-1-library.webp" alt=""><span>Sarmad Studio</span></div>
+  <a class="back" href="../library/">العودة إلى مكتبتي ←</a>
+</header>
+<main>
+  <section class="hero">
+    <span class="kicker">أدوات إبداعية سحابية</span>
+    <h1>استوديو الفيديو بالذكاء الاصطناعي</h1>
+    <p>مساحة لإنشاء فيديوهات من وصف نصي أو صورة، مع معالجة الفيديو على خادم سحابي قوي بدلاً من الاعتماد على مواصفات هاتفك أو حاسوبك.</p>
+    <div class="status"><span class="dot"></span> قيد التجهيز والربط السحابي</div>
+  </section>
+  <section class="panel">
+    <h2>شنو راح يوفر الاستوديو؟</h2>
+    <div class="features">
+      <article class="feature"><b>🎬 نص إلى فيديو</b><span>اكتب وصف المشهد وحوّله إلى فيديو.</span></article>
+      <article class="feature"><b>🖼️ صورة إلى فيديو</b><span>ارفع صورة واطلب تحريكها وتحويلها إلى مشهد.</span></article>
+      <article class="feature"><b>🔊 صوت متزامن</b><span>إمكانية توليد الصوت مع الفيديو حسب قدرات النموذج وإعدادات التشغيل.</span></article>
+    </div>
+    <p class="note">ملاحظة: هذه صفحة تعريفية أولية. إنشاء الفيديو غير مفعّل حالياً؛ يحتاج تجهيز خادم GPU سحابي وربط واجهة الموقع بمحرك LTX-2 ومراجعة كلفة التشغيل والترخيص قبل فتح الخدمة.</p>
+  </section>
+</main>
+<footer>جميع الحقوق محفوظة © 2026 — Sarmad</footer>
+</div>
+</body>
+</html>
