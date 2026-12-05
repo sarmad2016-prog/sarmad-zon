@@ -1,5 +1,14 @@
-const V = 'masroofati-v3';
-const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './apple-touch-icon.png', '../install-prompt.js?v=10'];
+const V = 'masroofati-v4';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest?v=4',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './install-prompt.js?v=10'
+];
 
 self.addEventListener('install', e => {
   e.waitUntil(
@@ -35,7 +44,7 @@ self.addEventListener('fetch', e => {
   e.respondWith(
     caches.match(r).then(m => m || fetch(r).then(res => {
       const ok = res.ok || res.type === 'opaque';
-      if (ok && (new URL(r.url).origin === location.origin || /fonts\.(googleapis|gstatic)\.com/.test(r.url))) {
+      if (ok && (new URL(r.url).origin === location.origin || /fonts\\.(googleapis|gstatic)\\.com/.test(r.url))) {
         const c = res.clone();
         caches.open(V).then(x => x.put(r, c));
       }
