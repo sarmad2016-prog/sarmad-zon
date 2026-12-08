@@ -23,7 +23,6 @@
     }
     const config = path.includes('/cv/') ? {key:'cv',name:'منشئ السيرة الذاتية'}
       : path.includes('/s.scaner/') ? {key:'scanner',name:'سكنر'}
-      : path.includes('/sin/') ? {key:'sin',name:'سين'}
       : path.includes('/masroofati/') ? {key:'masroofati',name:'مصروفاتي'}
       : path.includes('/games/') ? {key:'games',name:'ساحة الألعاب'}
       : path.includes('/library/') ? {key:'library',name:'مكتبتي الرقمية'}
