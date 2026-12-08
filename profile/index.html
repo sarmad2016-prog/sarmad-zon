@@ -206,17 +206,7 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
     <div class="modal-actions">
       <a class="modal-action android" id="modalAndroidLink" href="https://github.com/sarmad2016-prog/sarmad-zon/releases/download/scanner-v1.0/s.scaner.apk" download>Android</a>
       <a class="modal-action open-app" id="modalOpenLink" href="#">↗ فتح البرنامج مباشرة</a>
-      <button class="modal-action iphone" id="showIosGuide" type="button">＋ طريقة التثبيت على iPhone</button>
-    </div>
-    <div class="ios-guide" id="iosInstallGuide" hidden>
-      <strong>تثبيت البرنامج على iPhone</strong>
-      <ol>
-        <li>افتح رابط البرنامج مباشرة باستخدام متصفح Safari.</li>
-        <li>اضغط زر المشاركة في Safari.</li>
-        <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
-        <li>اضغط «إضافة»؛ سيظهر اختصار البرنامج على الشاشة الرئيسية.</li>
-      </ol>
-      <p>ملاحظة: هذه الطريقة لنسخ الويب المتوافقة مع التثبيت، ولا يمكن تثبيت ملف APK على iPhone.</p>
+      <button class="modal-action iphone" id="showIosGuide" type="button">＋ تثبيت على iPhone</button>
     </div>
   </div>
 </dialog>
@@ -228,7 +218,6 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
   const icon = document.getElementById('modalProjectIcon');
   const openLink = document.getElementById('modalOpenLink');
   const androidLink = document.getElementById('modalAndroidLink');
-  const iosGuide = document.getElementById('iosInstallGuide');
   const iosButton = document.getElementById('showIosGuide');
   let lastTrigger = null;
 
@@ -253,8 +242,7 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
       }
       const isScanner = destination.includes('s.scaner');
       androidLink.hidden = !isScanner;
-      iosGuide.hidden = true;
-      iosButton.setAttribute('aria-expanded','false');
+      iosButton.hidden = card.getAttribute('target') === '_blank';
       if (typeof modal.showModal === 'function') modal.showModal();
       else modal.setAttribute('open','');
     });
@@ -262,8 +250,11 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
 
   document.getElementById('closeProjectModal').addEventListener('click', () => modal.close());
   iosButton.addEventListener('click', () => {
-    iosGuide.hidden = !iosGuide.hidden;
-    iosButton.setAttribute('aria-expanded', String(!iosGuide.hidden));
+    const destination = openLink.href;
+    if (!destination || destination === '#') return;
+    const installUrl = new URL(destination, window.location.href);
+    installUrl.searchParams.set('ios-install-guide', '1');
+    window.location.assign(installUrl.href);
   });
   modal.addEventListener('click', event => {
     if (event.target === modal) modal.close();
