@@ -241,7 +241,11 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
         openLink.removeAttribute('rel');
       }
       const isScanner = destination.includes('s.scaner');
-      androidLink.hidden = !isScanner;
+      const isMasroofati = destination.includes('masroofati');
+      androidLink.hidden = !(isScanner || isMasroofati);
+      androidLink.href = isMasroofati
+        ? 'https://github.com/sarmad2016-prog/sarmad-zon/releases/download/masroofati-v1.0/Masroofat.apk'
+        : 'https://github.com/sarmad2016-prog/sarmad-zon/releases/download/scanner-v1.0/s.scaner.apk';
       iosButton.hidden = card.getAttribute('target') === '_blank';
       if (typeof modal.showModal === 'function') modal.showModal();
       else modal.setAttribute('open','');
