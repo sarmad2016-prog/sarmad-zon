@@ -89,6 +89,29 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
 @media(max-width:800px){.hero{grid-template-columns:1fr;text-align:center;gap:26px}.hero-copy{grid-row:2}.portrait-wrap{grid-row:1;width:180px;height:180px}.avatar{width:150px;height:150px}.avatar img{width:100%;height:100%;object-fit:cover}.eyebrow{justify-content:center}h1{text-align:center}.hero p{margin:auto}.actions{justify-content:center}.grid{grid-template-columns:repeat(2,1fr)}.nav{gap:13px;font-size:13px}}
 @media(max-width:520px){.wrap{width:calc(100% - 22px)}.topbar{height:auto;min-height:70px;align-items:flex-start;flex-direction:column;justify-content:center;padding:12px 0;gap:3px}.brand{font-size:19px}.nav{width:100%;justify-content:space-between;gap:7px;font-size:11px}.hero{padding:26px 17px;border-radius:24px;margin-top:10px;min-height:0}.hero h2{font-size:17px}.hero p{font-size:14px}.portrait-wrap{width:158px;height:158px}.avatar{width:132px;height:132px}.avatar img{width:100%;height:100%;object-fit:cover}.section{margin:39px auto}.section-head h2{font-size:22px}.section-head p{display:none}.panel{padding:19px}.about-text{font-size:14px}.stats{grid-template-columns:1fr;gap:8px}.stat{padding:12px}.grid{grid-template-columns:1fr 1fr;gap:9px}.tile{padding:14px;border-radius:16px}.ico{width:40px;height:40px;font-size:20px;margin-bottom:8px}.tile h3{font-size:14px}.tile p{font-size:11.5px}.project{min-height:205px}.contact{padding:22px 17px;border-radius:22px}.contact h2{font-size:21px}.contact-links{width:100%}.contact-links a{flex:1;text-align:center}footer{padding:26px 8px 18px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+/* نافذة تفاصيل البرامج */
+.project-modal{width:min(560px,calc(100% - 28px));max-height:min(88vh,760px);overflow:auto;border:1px solid rgba(216,173,83,.48);border-radius:25px;padding:0;color:var(--ink);background:linear-gradient(145deg,#fff,#f2f8f2);box-shadow:0 28px 90px rgba(4,30,21,.35)}
+.project-modal::backdrop{background:rgba(4,24,17,.68);backdrop-filter:blur(5px)}
+.modal-head{display:flex;align-items:center;gap:14px;padding:23px 24px 16px;background:radial-gradient(circle at 90% 0,rgba(216,173,83,.18),transparent 35%),linear-gradient(120deg,#0a3024,#176447);color:#fff}
+.modal-app-icon{width:58px;height:58px;flex:0 0 58px;display:grid;place-items:center;border-radius:17px;background:rgba(255,255,255,.13);border:1px solid rgba(247,223,160,.5);font-size:29px;overflow:hidden}
+.modal-app-icon img{width:100%;height:100%;object-fit:cover}
+.modal-app-icon svg{width:30px;height:30px}
+.modal-heading{min-width:0;flex:1}.modal-heading h2{margin:0;color:#fff;font-size:22px;font-weight:900}.modal-heading span{font-size:12px;color:var(--gold2)}
+.modal-close{width:37px;height:37px;border:1px solid rgba(255,255,255,.25);border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:22px;cursor:pointer}
+.modal-body{padding:20px 24px 24px}.modal-description{margin:0 0 20px;color:#5a6e62;font-size:14px}
+.modal-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.modal-action{min-height:49px;padding:11px 13px;border:1px solid #dce8df;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font:800 13px "Tajawal",sans-serif;cursor:pointer;text-align:center;transition:transform .2s,box-shadow .2s}
+.modal-action:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 20px rgba(8,45,31,.12)}
+.modal-action.android{background:linear-gradient(120deg,#f7e2a8,#d4a442);color:#25351f;border-color:#d4a442}
+.modal-action.open-app{background:linear-gradient(120deg,#0e4632,#1b7652);color:#fff;border-color:#176447}
+.modal-action.iphone{grid-column:1/-1;background:#fff;color:#24533e;border-color:#d5e5d8}
+.modal-action:disabled{opacity:.5;cursor:not-allowed;background:#edf1ed;color:#77847c}
+.ios-guide{margin-top:15px;padding:16px;border:1px solid #dce8df;border-radius:16px;background:#f7faf6;color:#52675a;font-size:13px}
+.ios-guide[hidden]{display:none}.ios-guide strong{display:block;color:var(--green);font-size:14px;margin-bottom:7px}.ios-guide ol{margin:7px 0 0;padding-right:21px}.ios-guide li{margin:4px 0}
+.modal-footnote{margin:14px 0 0;color:#849087;font-size:11px;text-align:center}
+@media(max-width:480px){.modal-head{padding:18px}.modal-body{padding:17px}.modal-heading h2{font-size:19px}.modal-actions{grid-template-columns:1fr}.modal-action.iphone{grid-column:auto}}
+
 </style>
 
 <meta property="og:type" content="website">
@@ -169,5 +192,95 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
 </main>
 <footer>جميع الحقوق محفوظة © 2026 — <b>Sarmad</b></footer>
 </div>
+
+<dialog class="project-modal" id="projectModal" aria-labelledby="modalProjectTitle">
+  <div class="modal-head">
+    <div class="modal-app-icon" id="modalProjectIcon" aria-hidden="true">📦</div>
+    <div class="modal-heading"><h2 id="modalProjectTitle">تفاصيل البرنامج</h2><span>من مشاريع Sarmad</span></div>
+    <button class="modal-close" id="closeProjectModal" type="button" aria-label="إغلاق">×</button>
+  </div>
+  <div class="modal-body">
+    <p class="modal-description" id="modalProjectDescription"></p>
+    <div class="modal-actions">
+      <a class="modal-action android" id="modalAndroidLink" href="https://github.com/sarmad2016-prog/sarmad-zon/releases/download/scanner-v1.0/s.scaner.apk" download>⬇ Android · تنزيل APK</a>
+      <button class="modal-action android" id="androidUnavailable" type="button" disabled hidden>ملف Android غير متوفر حالياً</button>
+      <a class="modal-action open-app" id="modalOpenLink" href="#">↗ فتح البرنامج مباشرة</a>
+      <button class="modal-action iphone" id="showIosGuide" type="button">＋ طريقة التثبيت على iPhone</button>
+    </div>
+    <div class="ios-guide" id="iosInstallGuide" hidden>
+      <strong>تثبيت البرنامج على iPhone</strong>
+      <ol>
+        <li>افتح رابط البرنامج مباشرة باستخدام متصفح Safari.</li>
+        <li>اضغط زر المشاركة في Safari.</li>
+        <li>اختر «إضافة إلى الشاشة الرئيسية».</li>
+        <li>اضغط «إضافة»؛ سيظهر اختصار البرنامج على الشاشة الرئيسية.</li>
+      </ol>
+      <p>ملاحظة: هذه الطريقة لنسخ الويب المتوافقة مع التثبيت، ولا يمكن تثبيت ملف APK على iPhone.</p>
+    </div>
+    <p class="modal-footnote" id="modalFootnote">تختلف خيارات التثبيت حسب توفر نسخة Android أو توافق نسخة الويب.</p>
+  </div>
+</dialog>
+<script>
+(() => {
+  const modal = document.getElementById('projectModal');
+  const title = document.getElementById('modalProjectTitle');
+  const description = document.getElementById('modalProjectDescription');
+  const icon = document.getElementById('modalProjectIcon');
+  const openLink = document.getElementById('modalOpenLink');
+  const androidLink = document.getElementById('modalAndroidLink');
+  const androidUnavailable = document.getElementById('androidUnavailable');
+  const iosGuide = document.getElementById('iosInstallGuide');
+  const iosButton = document.getElementById('showIosGuide');
+  let lastTrigger = null;
+
+  document.querySelectorAll('.tile.project').forEach(card => {
+    card.addEventListener('click', event => {
+      event.preventDefault();
+      lastTrigger = card;
+      const heading = card.querySelector('h3');
+      const detail = card.querySelector('p');
+      const projectIcon = card.querySelector('.ico');
+      title.textContent = heading ? heading.textContent.trim() : 'مشروع رقمي';
+      description.textContent = detail ? detail.textContent.trim() : '';
+      icon.innerHTML = projectIcon ? projectIcon.innerHTML : '📦';
+      const destination = card.getAttribute('href') || '#';
+      openLink.href = destination;
+      if (card.getAttribute('target') === '_blank') {
+        openLink.target = '_blank';
+        openLink.rel = 'noopener';
+      } else {
+        openLink.removeAttribute('target');
+        openLink.removeAttribute('rel');
+      }
+      const isScanner = destination.includes('s.scaner');
+      androidLink.hidden = !isScanner;
+      androidUnavailable.hidden = isScanner;
+      iosGuide.hidden = true;
+      iosButton.setAttribute('aria-expanded','false');
+      document.getElementById('modalFootnote').textContent = isScanner
+        ? 'ملف APK الخاص بالسكنر منشور على GitHub Releases.'
+        : 'ملف Android لهذا البرنامج غير متوفر حالياً؛ زر فتح البرنامج يوصلك إلى نسخته الحالية.';
+      if (typeof modal.showModal === 'function') modal.showModal();
+      else modal.setAttribute('open','');
+    });
+  });
+
+  document.getElementById('closeProjectModal').addEventListener('click', () => modal.close());
+  iosButton.addEventListener('click', () => {
+    iosGuide.hidden = !iosGuide.hidden;
+    iosButton.setAttribute('aria-expanded', String(!iosGuide.hidden));
+  });
+  modal.addEventListener('click', event => {
+    if (event.target === modal) modal.close();
+  });
+  modal.addEventListener('close', () => {
+    if (lastTrigger) lastTrigger.focus();
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && modal.open) modal.close();
+  });
+})();
+</script>
+
 </body>
 </html>
