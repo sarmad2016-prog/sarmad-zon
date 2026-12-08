@@ -269,6 +269,16 @@ footer b{direction:ltr;display:inline-block;color:var(--green)}
   document.addEventListener('keydown', event => {
     if (event.key === 'Escape' && modal.open) modal.close();
   });
+
+  // فتح نافذة البرنامج مباشرة عند استخدام رابط مشاركة خاص
+  const requestedApp = new URLSearchParams(window.location.search).get('app');
+  if (requestedApp === 'masroofati' || requestedApp === 'scanner') {
+    const targetPath = requestedApp === 'masroofati' ? '../masroofati/' : '../s.scaner/';
+    const targetCard = [...document.querySelectorAll('.tile.project')].find(card =>
+      (card.getAttribute('href') || '').includes(targetPath)
+    );
+    if (targetCard) targetCard.click();
+  }
 })();
 </script>
 
