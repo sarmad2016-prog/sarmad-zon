@@ -18,9 +18,8 @@ input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;pad
 .empty{color:var(--sub);text-align:center;padding:20px 5px}
 </style></head>
 <body><main>
-<div class="top"><button class="back" id="back">رجوع</button><div><div class="title">ضغط الملفات</div><div class="sub">File Compressor · معالجة داخل الجهاز</div></div></div>
+<div class="top"><button class="back" id="back">رجوع</button><div class="title">ضغط الملفات</div></div>
 <section class="card">
- <div style="font-weight:800;margin-bottom:10px">اختيار الملفات</div>
  <div class="actions"><button class="btn" id="choose">اختيار من الجهاز</button><button class="btn gold" id="loadLibrary">ملفاتي داخل السكنر</button></div>
  <input id="picker" type="file" accept="image/*,.pdf,application/pdf" multiple>
  <div id="files" class="empty">اختَر ملفات من جهازك أو حمّل الملفات المحفوظة داخل السكنر.</div>
@@ -36,10 +35,16 @@ input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;pad
  <div class="actions" style="margin-top:14px"><button class="btn" id="compress" disabled>بدء الضغط</button><button class="btn gold" id="clear">مسح التحديد</button></div>
  <div class="progress"><span id="bar"></span></div><div id="status" class="meta" aria-live="polite"></div>
 </section>
-<section class="card"><div style="font-weight:800;margin-bottom:8px">النتائج والتنزيل</div><div id="results" class="empty">ستظهر النتائج هنا.</div></section>
+<section class="card"><div style="font-weight:800;margin-bottom:8px">الملفات المضغوطة</div><div class="meta" style="margin-bottom:10px">تُحفظ هنا داخل جهازك حتى ترجع إلها لاحقاً.</div><div id="results" class="empty">ماكو ملفات مضغوطة محفوظة حالياً.</div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);let selected=[],library=[];
+function openCompressorDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('sarmadScannerCompressorDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('outputs'))r.result.createObjectStore('outputs',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function saveOutput(blob,name,originalSize,type){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');tx.objectStore('outputs').add({blob,name,originalSize,size:blob.size,type,createdAt:Date.now()}).onsuccess=e=>resolve(e.target.result);tx.onerror=()=>reject(tx.error)})}
+async function listOutputs(){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const r=db.transaction('outputs','readonly').objectStore('outputs').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
+async function deleteOutput(id){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');tx.objectStore('outputs').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
+async function renderOutputs(){const box=$('results');try{const rows=await listOutputs();box.innerHTML='';if(!rows.length){box.className='empty';box.textContent='ماكو ملفات مضغوطة محفوظة حالياً.';return}box.className='';rows.sort((a,b)=>b.createdAt-a.createdAt).forEach(item=>{const row=document.createElement('div');row.className='result';const title=document.createElement('strong');title.textContent=item.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='الحجم الأصلي: '+size(item.originalSize)+' · بعد الضغط: '+size(item.size)+' · '+new Date(item.createdAt).toLocaleString('ar-IQ');const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='9px';const download=document.createElement('button');download.className='btn';download.textContent='تصدير / تنزيل';download.onclick=()=>{const u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};const preview=document.createElement('button');preview.className='btn gold';preview.textContent='معاينة';preview.onclick=()=>{const u=URL.createObjectURL(item.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};const del=document.createElement('button');del.className='btn';del.textContent='حذف';del.onclick=async()=>{if(confirm('تريد تحذف الملف المحفوظ من قائمة الضغط؟')){await deleteOutput(item.id);renderOutputs()}};actions.append(download,preview,del);row.append(title,meta,actions);box.append(row)})}catch(e){box.className='empty';box.textContent='تعذر تحميل الملفات المحفوظة.'}}
+
 function size(n){return n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
 function safeName(n){return String(n||'file').replace(/[\\/:*?"<>|]+/g,'_')}
 function render(){
@@ -125,6 +130,7 @@ $('compress').onclick=async()=>{
     row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="meta">جاري تحليل الصفحات وضغطها محلياً...</div>';
     const result=await compressPdf(file,pdfLevel,(n,total)=>{row.querySelector('.meta').textContent='ضغط الصفحة '+n+' من '+total+'...'});
     if(result.blob.size<file.size){
+     await saveOutput(result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf',file.size,'application/pdf');
      row.querySelector('.meta').textContent='اكتمل الضغط · '+result.pageCount+' صفحة · '+size(file.size)+' ← '+size(result.blob.size)+' · توفير '+((1-result.blob.size/file.size)*100).toFixed(1)+'%';
      row.querySelector('.meta').className='ok';
      addDownload(row,result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf','تنزيل PDF المضغوط');
@@ -134,13 +140,14 @@ $('compress').onclick=async()=>{
     }
    }else if(file.type.startsWith('image/')){
     const blob=await imageToPng(file),name=safeName(file.name.replace(/\.[^.]+$/,''))+'.png';
-    if(blob.size<file.size){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>';addDownload(row,blob,name,'تنزيل PNG المحفوظ الجودة')}
+    if(blob.size<file.size){await saveOutput(blob,name,file.size,'image/png');row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>';addDownload(row,blob,name,'تنزيل PNG المحفوظ الجودة')}
     else row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">التحويل دون فقدان لم يقلل الحجم؛ الأصل محفوظ كما هو.</div>';
    }else row.textContent=file.name+': صيغة غير مدعومة.';
   }catch(e){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">تعذرت المعالجة: '+String(e.message||e).replace(/[<>]/g,'')+'</div>'}
   done++;$('bar').style.width=(done/selected.length*100)+'%';
  }
- $('status').textContent='انتهت المعالجة. الملفات الأصلية لم تتغير.';btn.disabled=false;
+ $('status').textContent='انتهت المعالجة. تم حفظ النتائج داخل قائمة الملفات المضغوطة على جهازك.';await renderOutputs();btn.disabled=false;
 };
 try{if(localStorage.getItem('s-scaner-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}
+renderOutputs();
 </script></body></html>
