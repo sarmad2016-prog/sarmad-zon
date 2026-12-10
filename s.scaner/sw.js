@@ -4,6 +4,7 @@ const FILES = [
   ROOT,
   ROOT + 'index.html',
   ROOT + 'compressor.html',
+  ROOT + 'viewer-assets/open-file-viewer.js',
   ROOT + 'manifest.webmanifest',
   ROOT + 'scanner-logo.svg',
   ROOT + 'viewer-assets/open-file-viewer.js?v=1',
@@ -51,7 +52,7 @@ self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
     for (const url of FILES) {
-      if (url === ROOT || /index\.html$/.test(url)) await savePageAssets(cache, url);
+      if (url === ROOT || /(?:index|compressor)\.html$/.test(url)) await savePageAssets(cache, url);
       else await save(cache, url);
     }
     await self.skipWaiting();
