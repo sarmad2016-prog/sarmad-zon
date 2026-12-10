@@ -40,7 +40,7 @@ input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;pad
 <script>
 const $=id=>document.getElementById(id);let selected=[],library=[];
 function openCompressorDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('sarmadScannerCompressorDB',1);r.onupgradeneeded=()=>{if(!r.result.objectStoreNames.contains('outputs'))r.result.createObjectStore('outputs',{keyPath:'id',autoIncrement:true})};r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-async function saveOutput(blob,name,originalSize,type){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');tx.objectStore('outputs').add({blob,name,originalSize,size:blob.size,type,createdAt:Date.now()}).onsuccess=e=>resolve(e.target.result);tx.onerror=()=>reject(tx.error)})}
+async function saveOutput(blob,name,originalSize,type){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');const req=tx.objectStore('outputs').add({blob,name,originalSize,size:blob.size,type,createdAt:Date.now()});let id=null;req.onsuccess=()=>{id=req.result};req.onerror=()=>reject(req.error);tx.oncomplete=()=>resolve(id);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('تم إلغاء حفظ الملف'))})}
 async function listOutputs(){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const r=db.transaction('outputs','readonly').objectStore('outputs').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
 async function deleteOutput(id){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');tx.objectStore('outputs').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
 async function renderOutputs(){const box=$('results');try{const rows=await listOutputs();box.innerHTML='';if(!rows.length){box.className='empty';box.textContent='ماكو ملفات مضغوطة محفوظة حالياً.';return}box.className='';rows.sort((a,b)=>b.createdAt-a.createdAt).forEach(item=>{const row=document.createElement('div');row.className='result';const title=document.createElement('strong');title.textContent=item.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='الحجم الأصلي: '+size(item.originalSize)+' · بعد الضغط: '+size(item.size)+' · '+new Date(item.createdAt).toLocaleString('ar-IQ');const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='9px';const download=document.createElement('button');download.className='btn';download.textContent='تصدير / تنزيل';download.onclick=()=>{const u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};const preview=document.createElement('button');preview.className='btn gold';preview.textContent='معاينة';preview.onclick=()=>{const u=URL.createObjectURL(item.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};const del=document.createElement('button');del.className='btn';del.textContent='حذف';del.onclick=async()=>{if(confirm('تريد تحذف الملف المحفوظ من قائمة الضغط؟')){await deleteOutput(item.id);renderOutputs()}};actions.append(download,preview,del);row.append(title,meta,actions);box.append(row)})}catch(e){box.className='empty';box.textContent='تعذر تحميل الملفات المحفوظة.'}}
@@ -129,19 +129,19 @@ $('compress').onclick=async()=>{
     if(!$('rasterConsent').checked){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">لم تتم المعالجة: وافق على تحويل صفحات PDF إلى صور أولاً.</div>';continue}
     row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="meta">جاري تحليل الصفحات وضغطها محلياً...</div>';
     const result=await compressPdf(file,pdfLevel,(n,total)=>{row.querySelector('.meta').textContent='ضغط الصفحة '+n+' من '+total+'...'});
+    await saveOutput(result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf',file.size,'application/pdf');
     if(result.blob.size<file.size){
-     await saveOutput(result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf',file.size,'application/pdf');
      row.querySelector('.meta').textContent='اكتمل الضغط · '+result.pageCount+' صفحة · '+size(file.size)+' ← '+size(result.blob.size)+' · توفير '+((1-result.blob.size/file.size)*100).toFixed(1)+'%';
      row.querySelector('.meta').className='ok';
      addDownload(row,result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf','تنزيل PDF المضغوط');
     }else{
-     row.querySelector('.meta').textContent='النتيجة أكبر من الأصل؛ لم نستبدل الملف ولم ننزّل نسخة أكبر.';
+     row.querySelector('.meta').textContent='تم حفظ الملف الناتج، لكن حجمه أكبر من الأصل؛ راجع الحجم قبل التصدير.';
      row.querySelector('.meta').className='bad';
     }
    }else if(file.type.startsWith('image/')){
     const blob=await imageToPng(file),name=safeName(file.name.replace(/\.[^.]+$/,''))+'.png';
-    if(blob.size<file.size){await saveOutput(blob,name,file.size,'image/png');row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>';addDownload(row,blob,name,'تنزيل PNG المحفوظ الجودة')}
-    else row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">التحويل دون فقدان لم يقلل الحجم؛ الأصل محفوظ كما هو.</div>';
+    await saveOutput(blob,name,file.size,'image/png');if(blob.size<file.size){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>';addDownload(row,blob,name,'تنزيل PNG المحفوظ الجودة')}
+    else row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">تم حفظ الناتج، لكن حجمه لم يقل عن الأصل. تقدر تصدّره أو تحذفه من القائمة بالأسفل.</div>';
    }else row.textContent=file.name+': صيغة غير مدعومة.';
   }catch(e){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">تعذرت المعالجة: '+String(e.message||e).replace(/[<>]/g,'')+'</div>'}
   done++;$('bar').style.width=(done/selected.length*100)+'%';
