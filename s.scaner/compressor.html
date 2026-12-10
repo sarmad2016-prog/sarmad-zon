@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<meta name="theme-color" content="#0d3f29"><title>ضغط الملفات | S.SCANER</title>
+<link rel="manifest" href="./manifest.webmanifest?v=7">
+<style>
+:root{--bg:#e3ecea;--card:#fff;--text:#12352a;--sub:#59656d;--line:#cfdcd8;--green:#1d5a40;--gold:#b98b27}
+:root[data-theme=dark]{--bg:#101a16;--card:#1b2c24;--text:#edf7f0;--sub:#a9bdb1;--line:#355244;--green:#3a9b70;--gold:#d8b34f}
+*{box-sizing:border-box}body{margin:0;padding:16px;font-family:system-ui,Tahoma,sans-serif;background:linear-gradient(180deg,var(--bg),color-mix(in srgb,var(--bg),#d8e8f3 30%));color:var(--text)}
+main{max-width:720px;margin:auto}.top{display:flex;align-items:center;gap:12px;margin:4px 0 18px}.back{border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:12px;padding:10px 14px;font-weight:700}.title{font-size:20px;font-weight:800}.sub{font-size:13px;color:var(--sub);margin-top:4px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 5px 18px #163c2510}
+.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 15px;font-weight:800;font-size:14px;cursor:pointer;background:linear-gradient(135deg,var(--green),#2f7a5c);color:white;box-shadow:inset 0 1px #ffffff70,0 3px 9px #163c2520}.btn.gold{background:linear-gradient(135deg,#9c741b,#d1aa4a)}.btn:disabled{opacity:.45}
+input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.file:last-child{border:0}.file input{width:18px;height:18px;accent-color:var(--green)}.fname{font-weight:700;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--sub);margin-top:3px}
+.notice{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px;font-size:13px;line-height:1.8}
+#results .result{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}#results .result:last-child{border:0}.ok{color:#16834b}.bad{color:#b65a21}
+.progress{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.empty{color:var(--sub);text-align:center;padding:20px 5px}
+</style></head>
+<body><main>
+<div class="top"><button class="back" id="back">رجوع</button><div><div class="title">ضغط الملفات</div><div class="sub">File Compressor · معالجة داخل الجهاز</div></div></div>
+<section class="card">
+ <div style="font-weight:800;margin-bottom:10px">اختيار الملفات</div>
+ <div class="actions"><button class="btn" id="choose">اختيار من الجهاز</button><button class="btn gold" id="loadLibrary">ملفاتي داخل السكنر</button></div>
+ <input id="picker" type="file" accept="image/*,.pdf,application/pdf" multiple>
+ <div id="files" class="empty">اختَر ملفات من جهازك أو حمّل الملفات المحفوظة داخل السكنر.</div>
+</section>
+<section class="card">
+ <div class="notice">وضع الحفاظ على الجودة: الصور تُحوّل إلى PNG دون ضغط بصري (قد يكبر حجم بعض الصور بدلاً من أن يصغر). لا يمكن ضمان الوصول إلى أقل من 2MB لكل ملف. ملفات PDF تبقى كما هي حالياً؛ لن نعيد رسم صفحاتها أو نقلل وضوحها دون موافقتك.</div>
+ <div class="actions" style="margin-top:14px"><button class="btn" id="compress" disabled>بدء الضغط الآمن</button><button class="btn gold" id="clear">مسح التحديد</button></div>
+ <div class="progress"><span id="bar"></span></div><div id="status" class="meta" aria-live="polite"></div>
+</section>
+<section class="card"><div style="font-weight:800;margin-bottom:8px">النتائج والتنزيل</div><div id="results" class="empty">ستظهر النتائج هنا.</div></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);let selected=[],library=[];
+function size(n){return n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
+function safeName(n){return String(n||'file').replace(/[\\/:*?"<>|]+/g,'_')}
+function render(){
+ const box=$('files');box.innerHTML='';
+ if(!selected.length){box.className='empty';box.textContent='ماكو ملفات محددة حالياً.';$('compress').disabled=true;return}
+ box.className='';selected.forEach((f,i)=>{const row=document.createElement('label');row.className='file';const check=document.createElement('input');check.type='checkbox';check.checked=true;check.onchange=()=>{if(!check.checked)selected.splice(i,1);render()};const info=document.createElement('div');const name=document.createElement('div');name.className='fname';name.textContent=f.name;const meta=document.createElement('div');meta.className='meta';meta.textContent=(f.size?size(f.size):'حجم غير معروف')+' · '+(f.type||'ملف');info.append(name,meta);row.append(check,info);box.append(row)});
+ $('compress').disabled=!selected.length;
+}
+$('back').onclick=()=>location.href='./';
+$('choose').onclick=()=>$('picker').click();
+$('picker').onchange=e=>{selected.push(...Array.from(e.target.files||[]));$('picker').value='';render()};
+$('clear').onclick=()=>{selected=[];render();$('results').textContent='ستظهر النتائج هنا.';$('results').className='empty';$('bar').style.width='0';$('status').textContent=''};
+$('loadLibrary').onclick=async()=>{
+ try{
+  const db=await openDB(),tx=db.transaction(['misc','groups'],'readonly');
+  const recentReq=tx.objectStore('misc').get('recentFiles'),groupsReq=tx.objectStore('groups').getAll();
+  const [recent,groups]=await Promise.all([req(recentReq),req(groupsReq)]);
+  const rows=[];
+  for(const item of (recent?.value||[])){if(item?.blob)rows.push(new File([item.blob],item.name||'ملف',{type:item.type||item.blob.type}));}
+  for(const group of (groups||[])){for(let i=0;i<(group.pages||[]).length;i++){const p=group.pages[i],src=p?.url||p?.src;if(!src)continue;try{const b=await(await fetch(src)).blob();rows.push(new File([b],safeName((group.name||'مستند')+'_صفحة_'+(i+1)+'.'+((b.type.split('/')[1]||'jpg').replace('jpeg','jpg'))),{type:b.type||'image/jpeg'}))}catch(_){}}}
+  if(!rows.length){$('status').textContent='ما لقينا ملفات محفوظة قابلة للاستيراد.';return}
+  selected.push(...rows);render();$('status').textContent='تم تحميل '+rows.length+' عنصر من مكتبة السكنر.';
+ }catch(e){$('status').textContent='تعذر الوصول إلى مكتبة السكنر. افتح الأداة من داخل التطبيق.'}
+};
+function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('sarmadScannerDB',3);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+function imageToPng(file){return new Promise(async(resolve,reject)=>{try{const bmp=await createImageBitmap(file);const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d',{alpha:true});ctx.drawImage(bmp,0,0);bmp.close?.();c.toBlob(b=>b?resolve(b):reject(new Error('تعذر إنشاء صورة PNG')),'image/png');}catch(e){reject(e)}})}
+$('compress').onclick=async()=>{
+ const btn=$('compress'),out=$('results');btn.disabled=true;out.className='';out.innerHTML='';$('bar').style.width='0';let done=0;
+ for(const file of selected){
+  const row=document.createElement('div');row.className='result';out.append(row);
+  try{
+   if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">PDF: لم نغيّر الملف؛ لا تتوفر حالياً طريقة ضغط PDF دون احتمال تغيير المحتوى أو الجودة.</div>';continue}
+   if(!file.type.startsWith('image/')){row.textContent=file.name+': صيغة غير مدعومة.';continue}
+   const blob=await imageToPng(file),name=safeName(file.name.replace(/\.[^.]+$/,''))+'.png';
+   if(blob.size<file.size){
+    const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.textContent='تنزيل PNG المحفوظ الجودة';a.className='btn';a.style.display='inline-block';a.style.textDecoration='none';row.append(document.createElement('br'),a);
+    row.insertAdjacentHTML('afterbegin','<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>');
+   }else row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">التحويل دون فقدان لم يقلل الحجم ('+size(file.size)+' ← '+size(blob.size)+'). لم نستبدل الأصل.</div>';
+  }catch(e){row.textContent=file.name+': تعذرت المعالجة — '+(e.message||'خطأ غير معروف')}
+  done++;$('bar').style.width=(done/selected.length*100)+'%';
+ }
+ $('status').textContent='انتهت المعالجة. الملفات الأصلية لم تتغير.';btn.disabled=false;
+};
+try{if(localStorage.getItem('s-scaner-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}
+</script></body></html>
