@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
 <meta name="theme-color" content="#0d3f29"><title>ضغط الملفات | S.SCANER</title>
+<meta name="description" content="ضغط احترافي للصور وملفات PDF داخل الجهاز مع الحفاظ على النصوص والعناصر قدر الإمكان.">
 <link rel="manifest" href="./manifest.webmanifest?v=7">
 <style>
 :root{--bg:#e3ecea;--card:#fff;--text:#12352a;--sub:#59656d;--line:#cfdcd8;--green:#1d5a40;--gold:#b98b27}
@@ -31,8 +32,7 @@ input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;pad
   <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="balanced"><span><b>متوازن</b><span class="meta">150 DPI · حجم أقل</span></span></label>
   <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="strong"><span><b>قوي</b><span class="meta">110 DPI · حجم أصغر</span></span></label>
  </div>
- <label class="file" style="align-items:flex-start"><input id="rasterConsent" type="checkbox" style="margin-top:3px"><span>أوافق على تحويل صفحات PDF إلى صور، وأفهم أن النص لن يبقى قابلاً للنسخ أو البحث.</span></label>
- <div class="actions" style="margin-top:14px"><button class="btn" id="compress" disabled>بدء الضغط</button><button class="btn gold" id="clear">مسح التحديد</button></div>
+  <div class="actions" style="margin-top:14px"><button class="btn" id="compress" disabled>بدء الضغط</button><button class="btn gold" id="clear">مسح التحديد</button></div>
  <div class="progress"><span id="bar"></span></div><div id="status" class="meta" aria-live="polite"></div>
 </section>
 <section class="card"><div style="font-weight:800;margin-bottom:8px">الملفات المضغوطة</div><div class="meta" style="margin-bottom:10px">تُحفظ هنا داخل جهازك حتى ترجع إلها لاحقاً.</div><div id="results" class="empty">ماكو ملفات مضغوطة محفوظة حالياً.</div></section>
@@ -71,83 +71,86 @@ $('loadLibrary').onclick=async()=>{
 };
 function openDB(){return new Promise((resolve,reject)=>{const r=indexedDB.open('sarmadScannerDB',3);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
 function req(r){return new Promise((resolve,reject)=>{r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
-function imageToPng(file){return new Promise(async(resolve,reject)=>{try{const bmp=await createImageBitmap(file);const c=document.createElement('canvas');c.width=bmp.width;c.height=bmp.height;const ctx=c.getContext('2d',{alpha:true});ctx.drawImage(bmp,0,0);bmp.close?.();c.toBlob(b=>b?resolve(b):reject(new Error('تعذر إنشاء صورة PNG')),'image/png');}catch(e){reject(e)}})}
-function bytesFromText(s){return new TextEncoder().encode(s)}
-function joinBytes(parts){const total=parts.reduce((n,p)=>n+p.length,0),out=new Uint8Array(total);let at=0;for(const p of parts){out.set(p,at);at+=p.length}return out}
-function makePdfFromJpegs(pages){
- const objects=[],offsets=[0];let position=0;
- const header=new Uint8Array([37,80,68,70,45,49,46,52,10,37,226,227,207,211,10]);objects.push(header);position+=header.length;
- const add=(id,parts)=>{offsets[id]=position;const data=joinBytes(parts.map(p=>typeof p==='string'?bytesFromText(p):p));objects.push(data);position+=data.length};
- const kids=pages.map((_,i)=>(3+i*3)+' 0 R').join(' ');
- add(1,['<< /Type /Catalog /Pages 2 0 R >>\nendobj\n']);
- add(2,['<< /Type /Pages /Kids ['+kids+'] /Count '+pages.length+' >>\nendobj\n']);
- pages.forEach((p,i)=>{
-  const pageId=3+i*3,contentId=pageId+1,imageId=pageId+2,w=p.widthPt.toFixed(3),h=p.heightPt.toFixed(3);
-  const stream=bytesFromText('q\n'+w+' 0 0 '+h+' 0 0 cm\n/Im0 Do\nQ\n');
-  add(pageId,['<< /Type /Page /Parent 2 0 R /MediaBox [0 0 '+w+' '+h+'] /Resources << /XObject << /Im0 '+imageId+' 0 R >> >> /Contents '+contentId+' 0 R >>\nendobj\n']);
-  add(contentId,['<< /Length '+stream.length+' >>\nstream\n',stream,'endstream\nendobj\n']);
-  add(imageId,['<< /Type /XObject /Subtype /Image /Width '+p.pixelWidth+' /Height '+p.pixelHeight+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+p.jpeg.length+' >>\nstream\n',p.jpeg,'\nendstream\nendobj\n']);
- });
- const xref=position,total=3+pages.length*3;
- let table='xref\n0 '+total+'\n0000000000 65535 f \n';
- for(let i=1;i<total;i++)table+=String(offsets[i]).padStart(10,'0')+' 00000 n \n';
- const trailer=bytesFromText(table+'trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF');
- objects.push(trailer);return new Blob([joinBytes(objects)],{type:'application/pdf'});
+let sdkPromise;
+async function getCompressionSDK(){
+ if(!sdkPromise)sdkPromise=import('https://esm.sh/@fileslim/compress@2.5.0?bundle');
+ return sdkPromise;
 }
-async function compressPdf(file,level,onPage){
- await import('./viewer-assets/open-file-viewer.js');
- const pdfjs=window.pdfjsLib;
- if(!pdfjs||!pdfjs.getDocument)throw new Error('تعذر تشغيل محرك PDF المحلي.');
- pdfjs.GlobalWorkerOptions.workerSrc='./viewer-assets/pdf.worker.mjs';
- const cfg={quality:{dpi:200,jpeg:.90},balanced:{dpi:150,jpeg:.82},strong:{dpi:110,jpeg:.72}}[level];
- const data=new Uint8Array(await file.arrayBuffer());
- const task=pdfjs.getDocument({data,useSystemFonts:true,isEvalSupported:false});
- const doc=await task.promise,pages=[];
+async function compressPdfWithSDK(file,level,onProgress){
+ const {compressPDF}=await getCompressionSDK();
+ const mode={quality:'low',balanced:'balanced',strong:'maximum'}[level]||'balanced';
+ return await compressPDF(file,{
+  mode,
+  targetSize:2*1024*1024,
+  stripMetadata:true,
+  onProgress:(phase,pct)=>onProgress(phase,pct)
+ });
+}
+async function compressImageWithSDK(file,onProgress){
+ const {compress}=await getCompressionSDK();
  try{
-  for(let n=1;n<=doc.numPages;n++){
-   const page=await doc.getPage(n),base=page.getViewport({scale:1}),scale=cfg.dpi/72,view=page.getViewport({scale:scale});
-   const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.ceil(view.width));canvas.height=Math.max(1,Math.ceil(view.height));
-   const ctx=canvas.getContext('2d',{alpha:false});ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
-   await page.render({canvasContext:ctx,viewport:view,background:'rgb(255,255,255)'}).promise;
-   const blob=await new Promise((resolve,reject)=>canvas.toBlob(v=>v?resolve(v):reject(new Error('تعذر ضغط الصفحة')),'image/jpeg',cfg.jpeg));
-   pages.push({widthPt:base.width,heightPt:base.height,pixelWidth:canvas.width,pixelHeight:canvas.height,jpeg:new Uint8Array(await blob.arrayBuffer())});
-   canvas.width=canvas.height=1;page.cleanup();onPage(n,doc.numPages);
-  }
-  return {blob:makePdfFromJpegs(pages),pageCount:doc.numPages};
- }finally{await doc.destroy()}
+  return await compress(file,{
+   mode:'best',format:'auto',quality:.88,measureQuality:true,minSSIM:.93,
+   testAllFormats:true,targetSize:2*1024*1024,
+   onProgress:event=>onProgress(event?.message||'تحليل وضغط الصورة')
+  });
+ }catch(bestError){
+  return await compress(file,{
+   mode:'standard',format:'auto',quality:.86,stripMetadata:true,
+   targetSize:2*1024*1024,
+   onProgress:event=>onProgress(event?.message||'ضغط الصورة')
+  });
+ }
 }
 function addDownload(row,blob,name,label){
  const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download=name;a.textContent=label;a.className='btn';a.style.display='inline-block';a.style.textDecoration='none';a.style.marginTop='8px';row.append(a);
 }
 $('compress').onclick=async()=>{
- const btn=$('compress'),out=$('results');btn.disabled=true;out.className='';out.innerHTML='';$('bar').style.width='0';let done=0;
+ const btn=$('compress'),out=$('results');btn.disabled=true;out.className='';out.innerHTML='';$('bar').style.width='0%';
+ let done=0,errors=0;
  const pdfLevel=document.querySelector('input[name="pdfLevel"]:checked')?.value||'balanced';
  for(const file of selected){
   const row=document.createElement('div');row.className='result';out.append(row);
+  const title=document.createElement('strong');title.textContent=safeName(file.name);row.append(title);
+  const info=document.createElement('div');info.className='meta';info.textContent='تهيئة محرك الضغط الاحترافي...';row.append(info);
   try{
-   if(file.type==='application/pdf'||/\.pdf$/i.test(file.name)){
-    if(!$('rasterConsent').checked){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">لم تتم المعالجة: وافق على تحويل صفحات PDF إلى صور أولاً.</div>';continue}
-    row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="meta">جاري تحليل الصفحات وضغطها محلياً...</div>';
-    const result=await compressPdf(file,pdfLevel,(n,total)=>{row.querySelector('.meta').textContent='ضغط الصفحة '+n+' من '+total+'...'});
-    await saveOutput(result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf',file.size,'application/pdf');
-    if(result.blob.size<file.size){
-     row.querySelector('.meta').textContent='اكتمل الضغط · '+result.pageCount+' صفحة · '+size(file.size)+' ← '+size(result.blob.size)+' · توفير '+((1-result.blob.size/file.size)*100).toFixed(1)+'%';
-     row.querySelector('.meta').className='ok';
-     addDownload(row,result.blob,safeName(file.name.replace(/\.pdf$/i,''))+'-compressed.pdf','تنزيل PDF المضغوط');
-    }else{
-     row.querySelector('.meta').textContent='تم حفظ الملف الناتج، لكن حجمه أكبر من الأصل؛ راجع الحجم قبل التصدير.';
-     row.querySelector('.meta').className='bad';
-    }
+   let result,name,kind;
+   const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
+   if(isPdf){
+    result=await compressPdfWithSDK(file,pdfLevel,(phase,pct)=>{info.textContent=phase+' · '+pct+'%';});
+    kind='application/pdf';
+    const base=safeName(file.name.replace(/\.pdf$/i,''));
+    name=base+'-compressed.pdf';
    }else if(file.type.startsWith('image/')){
-    const blob=await imageToPng(file),name=safeName(file.name.replace(/\.[^.]+$/,''))+'.png';
-    await saveOutput(blob,name,file.size,'image/png');if(blob.size<file.size){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="ok">'+size(file.size)+' ← '+size(blob.size)+' (توفير '+((1-blob.size/file.size)*100).toFixed(1)+'%)</div>';addDownload(row,blob,name,'تنزيل PNG المحفوظ الجودة')}
-    else row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">تم حفظ الناتج، لكن حجمه لم يقل عن الأصل. تقدر تصدّره أو تحذفه من القائمة بالأسفل.</div>';
-   }else row.textContent=file.name+': صيغة غير مدعومة.';
-  }catch(e){row.innerHTML='<strong>'+safeName(file.name)+'</strong><div class="bad">تعذرت المعالجة: '+String(e.message||e).replace(/[<>]/g,'')+'</div>'}
+    result=await compressImageWithSDK(file,message=>{info.textContent=message;});
+    kind=result.format||result.blob.type||file.type;
+    name=safeName(result.filename||file.name);
+   }else{
+    info.className='bad';info.textContent='صيغة غير مدعومة.';errors++;continue;
+   }
+   const blob=result.blob;
+   if(!(blob instanceof Blob)||!blob.size)throw new Error('محرك الضغط لم يُنتج ملفاً صالحاً.');
+   await saveOutput(blob,name,file.size,kind);
+   const saving=file.size>0?((1-blob.size/file.size)*100):0;
+   const targetText=result.targetFit==='fits'?' · وصل إلى هدف 2MB':result.targetFit==='closest'?' · تعذر الوصول إلى 2MB، وهذه أصغر نتيجة':'';
+   if(blob.size<file.size){
+    info.className='ok';
+    info.textContent='اكتمل الضغط · '+size(file.size)+' ← '+size(blob.size)+' · توفير '+saving.toFixed(1)+'%'+targetText+
+     (result.qualityScore?' · جودة '+result.qualityScore.rating:'');
+    addDownload(row,blob,name,isPdf?'تنزيل PDF المضغوط':'تنزيل الصورة المضغوطة');
+   }else{
+    info.className='bad';
+    info.textContent='لم ينخفض الحجم؛ احتفظنا بالنتيجة دون ادعاء ضغط ناجح. '+size(file.size)+' → '+size(blob.size)+targetText;
+   }
+  }catch(e){
+   info.className='bad';info.textContent='تعذرت المعالجة: '+String(e.message||e).replace(/[<>]/g,'');errors++;
+  }
   done++;$('bar').style.width=(done/selected.length*100)+'%';
  }
- $('status').textContent='انتهت المعالجة. تم حفظ النتائج داخل قائمة الملفات المضغوطة على جهازك.';await renderOutputs();btn.disabled=false;
+ $('status').textContent='اكتملت المعالجة. '+done+' ملف · '+errors+' أخطاء. تُحفظ النتائج محلياً داخل الجهاز.';
+ await renderOutputs();btn.disabled=false;
 };
+
 try{if(localStorage.getItem('s-scaner-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}
 renderOutputs();
 </script></body></html>
