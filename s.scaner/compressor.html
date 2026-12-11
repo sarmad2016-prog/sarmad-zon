@@ -56,7 +56,7 @@ function render(){
 $('back').onclick=()=>location.href='./';
 $('choose').onclick=()=>$('picker').click();
 $('picker').onchange=e=>{selected.push(...Array.from(e.target.files||[]));$('picker').value='';render()};
-$('clear').onclick=()=>{selected=[];if($('rasterConsent'))$('rasterConsent').checked=false;render();$('results').textContent='ستظهر النتائج هنا.';$('results').className='empty';$('bar').style.width='0';$('status').textContent=''};
+$('clear').onclick=()=>{selected=[];render();$('results').textContent='ستظهر النتائج هنا.';$('results').className='empty';$('bar').style.width='0';$('status').textContent=''};
 $('loadLibrary').onclick=async()=>{
  try{
   const db=await openDB(),tx=db.transaction(['misc','groups'],'readonly');
