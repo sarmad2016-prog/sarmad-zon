@@ -15,7 +15,7 @@ main{max-width:720px;margin:auto}.top{display:flex;align-items:center;gap:12px;m
 input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}.file:last-child{border:0}.file input{width:18px;height:18px;accent-color:var(--green)}.fname{font-weight:700;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--sub);margin-top:3px}
 .notice{background:color-mix(in srgb,var(--gold) 12%,var(--card));border:1px solid color-mix(in srgb,var(--gold) 40%,var(--line));border-radius:12px;padding:12px;font-size:13px;line-height:1.8}
 #results .result{padding:11px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.8}#results .result:last-child{border:0}.ok{color:#16834b}.bad{color:#b65a21}
-.progress{height:7px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}
+.progressLine{display:flex;align-items:center;gap:12px;margin-top:12px}.progress{height:9px;background:var(--line);border-radius:9px;overflow:hidden;flex:1}.progress span{display:block;height:100%;width:0;background:var(--green);transition:width .2s}.progressCount{font-size:13px;font-weight:800;color:var(--green);white-space:nowrap;min-width:76px;text-align:center;font-variant-numeric:tabular-nums}
 .empty{color:var(--sub);text-align:center;padding:20px 5px}
 </style></head>
 <body><main>
@@ -28,14 +28,14 @@ input[type=file]{display:none}.file{display:flex;align-items:center;gap:10px;pad
 <section class="card">
  <div style="margin-top:13px;font-weight:800">مستوى ضغط PDF</div>
  <div class="actions" style="margin-top:8px">
-  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="quality" checked><span><b>جودة عالية</b><span class="meta">200 DPI · وضوح أعلى</span></span></label>
-  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="balanced"><span><b>متوازن</b><span class="meta">150 DPI · حجم أقل</span></span></label>
-  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="strong"><span><b>قوي</b><span class="meta">96 DPI · حجم أصغر</span></span></label>
+  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="quality" checked><span><b>جودة عالية</b></span></label>
+  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="balanced"><span><b>متوازن</b></span></label>
+  <label class="file" style="flex:1;border:1px solid var(--line);border-radius:10px;padding:9px"><input type="radio" name="pdfLevel" value="strong"><span><b>قوي</b></span></label>
  </div>
   <div class="actions" style="margin-top:14px"><button class="btn" id="compress" disabled>بدء الضغط</button><button class="btn gold" id="clear">مسح التحديد</button></div>
- <div class="progress"><span id="bar"></span></div><div id="status" class="meta" aria-live="polite"></div>
+ <div class="progressLine"><div class="progress"><span id="bar"></span></div><div id="progressCount" class="progressCount" aria-live="polite">0% · 0/0</div></div><div id="status" class="meta" aria-live="polite"></div>
 </section>
-<section class="card"><div style="font-weight:800;margin-bottom:8px">الملفات المضغوطة</div><div class="meta" style="margin-bottom:10px">تُحفظ هنا داخل جهازك حتى ترجع إلها لاحقاً.</div><div id="results" class="empty">ماكو ملفات مضغوطة محفوظة حالياً.</div></section>
+<section class="card"><div style="font-weight:800;margin-bottom:8px">الملفات المضغوطة</div><div id="results" class="empty">ماكو ملفات مضغوطة محفوظة حالياً.</div></section>
 </main>
 <script>
 const $=id=>document.getElementById(id);let selected=[],library=[];
@@ -43,7 +43,7 @@ function openCompressorDB(){return new Promise((resolve,reject)=>{const r=indexe
 async function saveOutput(blob,name,originalSize,type){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');const req=tx.objectStore('outputs').add({blob,name,originalSize,size:blob.size,type,createdAt:Date.now()});let id=null;req.onsuccess=()=>{id=req.result};req.onerror=()=>reject(req.error);tx.oncomplete=()=>resolve(id);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error||new Error('تم إلغاء حفظ الملف'))})}
 async function listOutputs(){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const r=db.transaction('outputs','readonly').objectStore('outputs').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>reject(r.error)})}
 async function deleteOutput(id){const db=await openCompressorDB();return new Promise((resolve,reject)=>{const tx=db.transaction('outputs','readwrite');tx.objectStore('outputs').delete(id);tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error)})}
-async function renderOutputs(){const box=$('results');try{const rows=await listOutputs();box.innerHTML='';if(!rows.length){box.className='empty';box.textContent='ماكو ملفات مضغوطة محفوظة حالياً.';return}box.className='';rows.sort((a,b)=>b.createdAt-a.createdAt).forEach(item=>{const row=document.createElement('div');row.className='result';const title=document.createElement('strong');title.textContent=item.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='الحجم الأصلي: '+size(item.originalSize)+' · بعد الضغط: '+size(item.size)+' · '+new Date(item.createdAt).toLocaleString('ar-IQ');const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='9px';const download=document.createElement('button');download.className='btn';download.textContent='تصدير / تنزيل';download.onclick=()=>{const u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};const preview=document.createElement('button');preview.className='btn gold';preview.textContent='معاينة';preview.onclick=()=>{const u=URL.createObjectURL(item.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};const del=document.createElement('button');del.className='btn';del.textContent='حذف';del.onclick=async()=>{if(confirm('تريد تحذف الملف المحفوظ من قائمة الضغط؟')){await deleteOutput(item.id);renderOutputs()}};actions.append(download,preview,del);row.append(title,meta,actions);box.append(row)})}catch(e){box.className='empty';box.textContent='تعذر تحميل الملفات المحفوظة.'}}
+async function renderOutputs(){const box=$('results');try{const rows=await listOutputs();box.innerHTML='';if(!rows.length){box.className='empty';box.textContent='ماكو ملفات مضغوطة محفوظة حالياً.';return}box.className='';rows.sort((a,b)=>b.createdAt-a.createdAt).forEach(item=>{const row=document.createElement('div');row.className='result';const title=document.createElement('strong');title.textContent=item.name;const meta=document.createElement('div');meta.className='meta';meta.textContent='الأصلي: '+size(item.originalSize)+' · بعد الضغط: '+size(item.size);const actions=document.createElement('div');actions.className='actions';actions.style.marginTop='9px';const download=document.createElement('button');download.className='btn';download.textContent='تصدير / تنزيل';download.onclick=()=>{const u=URL.createObjectURL(item.blob),a=document.createElement('a');a.href=u;a.download=item.name;a.click();setTimeout(()=>URL.revokeObjectURL(u),30000)};const preview=document.createElement('button');preview.className='btn gold';preview.textContent='معاينة';preview.onclick=()=>{const u=URL.createObjectURL(item.blob);window.open(u,'_blank');setTimeout(()=>URL.revokeObjectURL(u),60000)};const del=document.createElement('button');del.className='btn';del.textContent='حذف';del.onclick=async()=>{if(confirm('تريد تحذف الملف المحفوظ من قائمة الضغط؟')){await deleteOutput(item.id);renderOutputs()}};actions.append(download,preview,del);row.append(title,meta,actions);box.append(row)})}catch(e){box.className='empty';box.textContent='تعذر تحميل الملفات المحفوظة.'}}
 
 function size(n){return n<1024? n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB'}
 function safeName(n){return String(n||'file').replace(/[\\/:*?"<>|]+/g,'_')}
@@ -56,7 +56,7 @@ function render(){
 $('back').onclick=()=>location.href='./';
 $('choose').onclick=()=>$('picker').click();
 $('picker').onchange=e=>{selected.push(...Array.from(e.target.files||[]));$('picker').value='';render()};
-$('clear').onclick=()=>{selected=[];render();$('results').textContent='ستظهر النتائج هنا.';$('results').className='empty';$('bar').style.width='0';$('status').textContent=''};
+$('clear').onclick=()=>{selected=[];render();$('results').textContent='ستظهر النتائج هنا.';$('results').className='empty';$('bar').style.width='0';$('progressCount').textContent='0% · 0/0';$('status').textContent=''};
 $('loadLibrary').onclick=async()=>{
  try{
   const db=await openDB(),tx=db.transaction(['misc','groups'],'readonly');
@@ -107,9 +107,12 @@ function addDownload(row,blob,name,label){
 }
 $('compress').onclick=async()=>{
  const btn=$('compress'),out=$('results');btn.disabled=true;out.className='';out.innerHTML='';$('bar').style.width='0%';
- let done=0,errors=0;
+ let done=0,errors=0;const total=selected.length;
+ const updateProgress=(completed,currentPct=0)=>{const pct=total?Math.min(100,Math.round(((completed+currentPct/100)/total)*100)):0;$('bar').style.width=pct+'%';$('progressCount').textContent=pct+'% · '+completed+'/'+total;};
+ updateProgress(0,0);
  const pdfLevel=document.querySelector('input[name="pdfLevel"]:checked')?.value||'balanced';
  for(const file of selected){
+  updateProgress(done,0);
   const row=document.createElement('div');row.className='result';out.append(row);
   const title=document.createElement('strong');title.textContent=safeName(file.name);row.append(title);
   const info=document.createElement('div');info.className='meta';info.textContent='تهيئة محرك الضغط الاحترافي...';row.append(info);
@@ -117,12 +120,12 @@ $('compress').onclick=async()=>{
    let result,name,kind;
    const isPdf=file.type==='application/pdf'||/\.pdf$/i.test(file.name);
    if(isPdf){
-    result=await compressPdfWithSDK(file,pdfLevel,(phase,pct)=>{info.textContent=phase+' · '+pct+'%';});
+    result=await compressPdfWithSDK(file,pdfLevel,(phase,pct)=>{info.textContent=phase+' · '+pct+'%';updateProgress(done,Number(pct)||0);});
     kind='application/pdf';
     const base=safeName(file.name.replace(/\.pdf$/i,''));
     name=base+'-compressed.pdf';
    }else if(file.type.startsWith('image/')){
-    result=await compressImageWithSDK(file,message=>{info.textContent=message;});
+    result=await compressImageWithSDK(file,event=>{const message=typeof event==='string'?event:(event?.message||'جارٍ ضغط الصورة');info.textContent=message;const pct=typeof event==='object'?(event.progress??event.percent??event.percentage):null;if(pct!==null&&Number.isFinite(Number(pct)))updateProgress(done,Number(pct));});
     kind=result.format||result.blob.type||file.type;
     name=safeName(result.filename||file.name);
    }else{
@@ -145,9 +148,9 @@ $('compress').onclick=async()=>{
   }catch(e){
    info.className='bad';info.textContent='تعذرت المعالجة: '+String(e.message||e).replace(/[<>]/g,'');errors++;
   }
-  done++;$('bar').style.width=(done/selected.length*100)+'%';
+  done++;updateProgress(done,0);
  }
- $('status').textContent='اكتملت المعالجة. '+done+' ملف · '+errors+' أخطاء. تُحفظ النتائج محلياً داخل الجهاز.';
+ $('status').textContent='اكتملت المعالجة. '+done+' ملف · '+errors+' أخطاء.';
  await renderOutputs();btn.disabled=false;
 };
 
