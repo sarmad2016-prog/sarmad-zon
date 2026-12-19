@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sarmad2016-prog.github.io/sarmad-zon/sitemap.xml
