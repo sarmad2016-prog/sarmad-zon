@@ -1,4 +1,4 @@
-const CACHE = 's-scaner-v40';
+const CACHE = 's-scaner-v41';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [
   ROOT,
@@ -14,7 +14,17 @@ const FILES = [
   ROOT + 'viewer-assets/open-file-viewer.js?v=1',
   ROOT + 'viewer-assets/open-file-viewer.css?v=1',
   ROOT + 'viewer-assets/pdf.worker.mjs',
-  ROOT + 'viewer-assets/pdf2.worker.mjs'
+  ROOT + 'viewer-assets/pdf2.worker.mjs',
+  ROOT + 'vendor/jspdf.umd.min.js',
+  ROOT + 'vendor/pdf.mjs',
+  ROOT + 'vendor/pdf.worker.mjs',
+  ROOT + 'vendor/xlsx.full.min.js',
+  ROOT + 'vendor/jszip.min.js',
+  ROOT + 'vendor/docx-preview.js',
+  ROOT + 'vendor/html2canvas.min.js',
+  ROOT + 'vendor/opencv.js',
+  ROOT + 'vendor/tesseract.min.js',
+  ROOT + 'offline.html'
 ];
 
 async function save(cache, url) {

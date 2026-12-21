@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="../install-prompt.js?v=9"></script>
+<script src="../install-prompt.js?v=11"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0d3f29">
@@ -10,7 +10,6 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="سكنر">
-<link rel="apple-touch-icon" sizes="180x180" href="./scanner-apple-touch-icon.png?v=1">
 <title>سكنر s.scaner | ماسح مستندات وتحويل الصور إلى PDF</title>
 <meta name="description" content="سكنر s.scaner تطبيق لمسح المستندات والأوراق وتصوير المستمسكات وترتيب الصفحات وحفظها PDF، مع أدوات لإدارة الملفات وضغطها.">
 <meta name="robots" content="index,follow,max-image-preview:large">
@@ -25,7 +24,7 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"s.scaner","alternateName":"سكنر","applicationCategory":"UtilitiesApplication","operatingSystem":"Android, iOS, Web","description":"تطبيق لمسح المستندات وتصوير الأوراق والمستمسكات وترتيب الصفحات وحفظها PDF.","url":"https://sarmad2016-prog.github.io/sarmad-zon/s.scaner/","author":{"@type":"Person","name":"Sarmad"}}</script>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./viewer-assets/open-file-viewer.css?v=1">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="./vendor/jspdf.umd.min.js"></script>
 <link rel="icon" type="image/png" sizes="32x32" href="./scanner-favicon.png?v=1">
 <style>
 :root{
@@ -621,7 +620,8 @@ button::after,.btn::after,.iconbtn::after,.chip::after,.gbtn::after,.page button
 <meta name="twitter:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
 <link rel="canonical" href="https://sarmad2016-prog.github.io/sarmad-zon/s.scaner/">
 <link rel="icon" href="./app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./app-icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="./scanner-apple-touch-icon.png?v=2">
 </head>
 <body class="launcher-mode">
 
@@ -1411,8 +1411,8 @@ $('recentShareSend').onclick=async()=>{
 };
 
 /* عرض الملفات الأخيرة والمجموعات داخل التطبيق، مع التنقل بالتمرير بين الصفحات. */
-const PDFJS_SRC='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/build/pdf.mjs';
-const PDFJS_WORKER_SRC='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.3.289/build/pdf.worker.mjs';
+const PDFJS_SRC='./vendor/pdf.mjs';
+const PDFJS_WORKER_SRC='./vendor/pdf.worker.mjs';
 let pdfJsPromise=null,viewerState=null,pdfWorkerBlobUrl=null;
 function getPdfJs(){
  if(!pdfJsPromise)pdfJsPromise=(async()=>{
@@ -1629,7 +1629,7 @@ async function loadFile(f){
   toast('تعذّر فتح الصورة بصيغة '+ext+' — قد تكون HEIC/HEIF أو صيغة غير مدعومة');
  }
 }
-const SHEETJS_SRC='https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js';
+const SHEETJS_SRC='./vendor/xlsx.full.min.js';
 let sheetJsPromise=null;
 function getSheetJs(){
  if(window.XLSX)return Promise.resolve(window.XLSX);
@@ -1651,9 +1651,9 @@ function wrapCellText(ctx,text,maxWidth,maxLines=5){
  if(truncated&&lines.length){let last=lines[lines.length-1];while(last.length>1&&ctx.measureText(last+'…').width>maxWidth)last=last.slice(0,-1);lines[lines.length-1]=last+'…';}
  return lines;
 }
-const JSZIP_SRC='https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js';
-const DOCX_PREVIEW_SRC='https://cdn.jsdelivr.net/npm/docx-preview@0.4.1/dist/docx-preview.js';
-const HTML2CANVAS_SRC='https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js';
+const JSZIP_SRC='./vendor/jszip.min.js';
+const DOCX_PREVIEW_SRC='./vendor/docx-preview.js';
+const HTML2CANVAS_SRC='./vendor/html2canvas.min.js';
 const LEGACY_DOC_SRC='https://cdn.jsdelivr.net/gh/Alpaq92/JSDoc@main/src/docToText.js';
 let docxToolsPromise=null;
 function getDocxTools(){
@@ -2257,7 +2257,7 @@ function autoDetectCore(getGray,W,H){
  }catch(e){return inset();}
 }
 /* محرك كشف إضافي باستخدام OpenCV.js — يُحمّل عند طلب التحديد التلقائي فقط */
-const OPENCV_SRC='https://docs.opencv.org/4.x/opencv.js';let opencvLoadPromise=null;
+const OPENCV_SRC='./vendor/opencv.js';let opencvLoadPromise=null;
 async function ensureOpenCV(){if(window.cv&&window.cv.Mat)return true;if(!opencvLoadPromise)opencvLoadPromise=(async()=>{const ok=await loadScriptOnce(OPENCV_SRC);if(!ok)return false;const started=Date.now();while(Date.now()-started<25000){if(window.cv&&window.cv.Mat)return true;await new Promise(r=>setTimeout(r,100));}return false;})().catch(()=>false);return opencvLoadPromise;}
 function autoDetectOpenCV(img){
  const cv=window.cv;if(!cv||!cv.Mat)return null;const W=img.naturalWidth||img.width,H=img.naturalHeight||img.height,scale=Math.min(1,1200/Math.max(W,H)),w=Math.max(8,Math.round(W*scale)),h=Math.max(8,Math.round(H*scale)),canvas=document.createElement('canvas');canvas.width=w;canvas.height=h;canvas.getContext('2d',{willReadFrequently:true}).drawImage(img,0,0,w,h);
@@ -2537,7 +2537,7 @@ $('btnOCR').onclick=async()=>{
  const btn=$('btnOCR');btn.disabled=true;const old=btn.textContent;
  try{
   btn.textContent='⏳ جاري تحميل أداة القراءة...';
-  const ok=await loadScriptOnce('https://cdn.jsdelivr.net/npm/tesseract.js@5.0.4/dist/tesseract.min.js');
+  const ok=await loadScriptOnce('./vendor/tesseract.min.js');
   if(!ok||!window.Tesseract)throw new Error('load-failed');
   btn.textContent='⏳ جاري قراءة النص...';
   const dataUrl=$('resCanvas').toDataURL('image/jpeg',0.95);

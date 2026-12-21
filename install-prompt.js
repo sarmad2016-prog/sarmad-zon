@@ -1,152 +1,117 @@
+/* Sarmad Zon — unified PWA installation helper
+   Android/Chromium: native beforeinstallprompt flow.
+   iOS/iPadOS: Safari Add to Home Screen instructions.
+   The helper also registers the correct worker once and persists dismissals. */
 (() => {
   'use strict';
+
+  const path = location.pathname;
+  const isScanner = path.includes('/s.scaner/');
+  const app = path.includes('/cv/') ? { key: 'cv', name: 'منشئ السيرة الذاتية' }
+    : isScanner ? { key: 'scanner', name: 'سكنر' }
+    : path.includes('/games/') ? { key: 'games', name: 'ساحة الألعاب' }
+    : path.includes('/library/') ? { key: 'library', name: 'مكتبتي الرقمية' }
+    : null;
+
+  const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const isStandalone = () =>
+    Boolean(window.matchMedia?.('(display-mode: standalone)').matches) ||
+    navigator.standalone === true;
+  const storageKey = app ? `sarmad-pwa-install:${app.key}` : '';
+  const read = key => { try { return localStorage.getItem(`${storageKey}:${key}`); } catch (_) { return null; } };
+  const write = (key, value) => { try { localStorage.setItem(`${storageKey}:${key}`, value); } catch (_) {} };
+  const snoozed = () => {
+    const until = Number(read('snooze-until') || 0);
+    return until > Date.now();
+  };
+  const snooze = () => write('snooze-until', String(Date.now() + 7 * 864e5));
+
   let deferredPrompt = null;
-  let start = null;
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredPrompt = event;
-    if (start) start();
-  });
-  let appInstalled = false;
-  window.addEventListener('appinstalled', () => {
-    appInstalled = true;
-    document.getElementById('szInstallBanner')?.remove();
-  });
+  let banner = null;
+  let registered = false;
 
-  start = () => {
-    const path = location.pathname;
-    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-      const scanner = path.includes('/s.scaner/');
-      const swUrl = scanner ? './sw.js' : '../sw.js';
-      const swScope = scanner ? './' : '../';
-      navigator.serviceWorker.register(swUrl,{scope:swScope}).catch(()=>{});
-    }
-    const config = path.includes('/cv/') ? {key:'cv',name:'منشئ السيرة الذاتية'}
-      : path.includes('/s.scaner/') ? {key:'scanner',name:'سكنر'}
-      : path.includes('/masroofati/') ? {key:'masroofati',name:'مصروفاتي'}
-      : path.includes('/games/') ? {key:'games',name:'ساحة الألعاب'}
-      : path.includes('/library/') ? {key:'library',name:'مكتبتي الرقمية'}
-      : null;
-    const alreadyInstalledHere = () => {
-      const isStandaloneNow = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-        navigator.standalone === true;
-      if (config.key !== 'masroofati' || !isStandaloneNow) return false;
-      try { return localStorage.getItem('sarmad-zone-installed-masroofati') === '1'; }
-      catch (_) { return false; }
-    };
-    if (!config || appInstalled || alreadyInstalledHere() || document.getElementById('szInstallBanner')) return;
+  function registerWorkerOnce() {
+    if (registered || !app || !('serviceWorker' in navigator) || !/^https?:$/.test(location.protocol)) return;
+    registered = true;
+    const swUrl = isScanner ? './sw.js' : '../sw.js';
+    const scope = isScanner ? './' : '../';
+    navigator.serviceWorker.register(swUrl, { scope })
+      .then(registration => navigator.serviceWorker.ready.then(() => registration))
+      .catch(error => console.warn('Service Worker registration failed:', error));
+  }
 
-    const standalone = () =>
-      (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
-      navigator.standalone === true;
-    const fromLibrary = config.key !== 'library' && (
-      new URLSearchParams(location.search).get('szfrom') === 'library' ||
-      (document.referrer && (() => {
-        try { return new URL(document.referrer).pathname.includes('/library/'); }
-        catch (_) { return false; }
-      })())
-    );
-    if (standalone() && !fromLibrary) return;
+  function removeBanner() {
+    if (!banner) return;
+    const current = banner;
+    banner = null;
+    current.classList.remove('pwa-install-visible');
+    setTimeout(() => current.remove(), 220);
+  }
 
-    // لا نظهر زر تثبيت وهمياً: يظهر فقط بعد أن يؤكد المتصفح أن التطبيق قابل للتثبيت.
-    if (!deferredPrompt) return;
+  function showIOSGuide() {
+    if (!app || isStandalone() || !isIOS || snoozed() || banner) return;
+    buildBanner('ios');
+  }
 
+  function buildBanner(kind) {
+    if (!app || banner || isStandalone() || snoozed()) return;
+    const native = kind === 'native';
     const style = document.createElement('style');
+    style.id = 'sarmad-pwa-install-style';
     style.textContent = `
-      #szInstallBanner {
-        position: sticky; top: 0; z-index: 2147483000;
-        width: min(560px,calc(100% - 20px)); margin: 10px auto; padding: 10px 12px;
-        display: flex !important; visibility: visible !important; opacity: 1 !important;
-        align-items: center; gap: 10px; border: 1px solid rgba(220,190,117,.75);
-        border-radius: 17px; background: linear-gradient(112deg,#0d3f29 0%,#1b6545 68%,#267650 100%);
-        color: #fff; box-shadow: 0 8px 28px rgba(9,43,28,.25),inset 0 1px 0 rgba(255,255,255,.16);
-        direction: rtl; font-family: Tahoma,Arial,sans-serif;
-        transition: transform .28s ease,opacity .24s ease; touch-action: pan-y;
-      }
-      #szInstallBanner.sz-dismissed { transform: translateY(-150%); opacity: 0 !important; pointer-events: none; }
-      #szInstallBanner .sz-install-mark {
-        width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;
-        color:#ffedbd;background:rgba(255,255,255,.13);border:1px solid rgba(255,225,166,.32);font-size:21px;
-      }
-      #szInstallBanner .sz-install-copy {flex:1;min-width:0}
-      #szInstallBanner .sz-install-title {display:block;margin:0 0 3px;font-size:13px;line-height:1.4;font-weight:800;color:#fff}
-      #szInstallBanner .sz-install-sub {display:block;font-size:11px;line-height:1.5;color:rgba(255,255,255,.82)}
-      #szInstallBanner .sz-install-action {
-        flex:0 0 auto;border:0;border-radius:11px;padding:9px 13px;color:#25351f;
-        background:linear-gradient(135deg,#ffe6a7,#d9ad52);font:800 12px Tahoma,Arial,sans-serif;cursor:pointer;white-space:nowrap;
-      }
-      #szInstallBanner .sz-install-close {
-        align-self:flex-start;flex:0 0 22px;width:22px;height:22px;padding:0;border:0;border-radius:50%;
-        background:rgba(255,255,255,.13);color:#fff;font:16px/22px Arial,sans-serif;cursor:pointer;
-      }
-      #szInstallBanner .sz-install-hint {display:none;margin-top:5px;font-size:10px;line-height:1.5;color:#ffe6a7}
-      #szInstallBanner .sz-install-hint.show {display:block}
-      @media(max-width:380px) {
-        #szInstallBanner {gap:7px;padding:9px;border-radius:14px}
-        #szInstallBanner .sz-install-mark {width:33px;height:33px;flex-basis:33px}
-        #szInstallBanner .sz-install-title {font-size:12px}
-        #szInstallBanner .sz-install-sub {font-size:10px}
-        #szInstallBanner .sz-install-action {padding:8px 10px;font-size:11px}
-      }
+      #sarmad-pwa-install { position:fixed; inset:auto 12px 14px; z-index:2147483000; display:flex; justify-content:center; direction:rtl; font-family:inherit; }
+      #sarmad-pwa-install .card { width:min(520px,100%); padding:16px; border:1px solid rgba(23,98,63,.22); border-radius:20px; background:#fff; color:#193b2a; box-shadow:0 10px 36px rgba(0,0,0,.22); }
+      #sarmad-pwa-install h2 { margin:0 34px 4px 0; font-size:16px; }
+      #sarmad-pwa-install p { margin:0 0 9px; color:#52655a; font-size:13px; line-height:1.65; }
+      #sarmad-pwa-install ol { margin:8px 0 12px; padding-right:23px; color:#33483a; font-size:13px; line-height:2; }
+      #sarmad-pwa-prompt-actions { display:flex; gap:8px; align-items:center; }
+      #sarmad-pwa-prompt-actions button { min-height:40px; border:0; border-radius:11px; padding:0 14px; font:700 13px inherit; cursor:pointer; }
+      #sarmad-pwa-install .primary { color:#fff; background:#17623f; }
+      #sarmad-pwa-install .secondary { color:#52655a; background:#edf3ef; }
+      #sarmad-pwa-install .close { position:absolute; left:20px; top:17px; border:0; background:transparent; color:#52655a; font-size:20px; cursor:pointer; }
+      @media (prefers-color-scheme:dark) { #sarmad-pwa-install .card { background:#24352b; color:#f1f7f1; } #sarmad-pwa-install p,#sarmad-pwa-install ol { color:#c0d0c4; } #sarmad-pwa-install .secondary { background:#385143; color:#e5f0e7; } }
     `;
     document.head.appendChild(style);
-
-    const banner = document.createElement('aside');
-    banner.id = 'szInstallBanner';
-    banner.setAttribute('role','region');
-    banner.setAttribute('aria-label','تثبيت التطبيق');
-    banner.innerHTML = `
-      <span class="sz-install-mark" aria-hidden="true">⬇</span>
-      <span class="sz-install-copy">
-        <span class="sz-install-title">ثبّت ${config.name} على جهازك</span>
-        <span class="sz-install-sub">وصول أسرع وفتح مستقل من شاشة جهازك</span>
-        <span class="sz-install-hint" id="szInstallHint"></span>
-      </span>
-      <button class="sz-install-action" type="button">تثبيت</button>
-      <button class="sz-install-close" type="button" aria-label="إخفاء التنبيه">×</button>
-    `;
-    document.body.insertBefore(banner, document.body.firstChild);
-
-    let touchStartY = null, dismissed = false;
-    const hideForNow = () => {
-      if (dismissed) return;
-      dismissed = true;
-      banner.classList.add('sz-dismissed');
-      setTimeout(() => banner.remove(), 320);
-    };
-    banner.querySelector('.sz-install-close').addEventListener('click',hideForNow);
-    banner.addEventListener('touchstart',e => {
-      if (e.touches && e.touches.length) touchStartY = e.touches[0].clientY;
-    },{passive:true});
-    banner.addEventListener('touchend',e => {
-      if (touchStartY === null || !e.changedTouches || !e.changedTouches.length) return;
-      if (e.changedTouches[0].clientY - touchStartY < -35) hideForNow();
-      touchStartY = null;
-    },{passive:true});
-
-    const hint = banner.querySelector('#szInstallHint');
-    const isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
-      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-    banner.querySelector('.sz-install-action').addEventListener('click',async () => {
-      if (standalone() && !fromLibrary) { banner.remove(); return; }
-      if (deferredPrompt) {
-        const promptEvent = deferredPrompt;
-        deferredPrompt = null;
-        try {
-          await promptEvent.prompt();
-          await promptEvent.userChoice;
-        } catch (_) {}
-        banner.remove();
-        return;
-      }
+    banner = document.createElement('aside');
+    banner.id = 'sarmad-pwa-install';
+    banner.setAttribute('role', 'dialog');
+    banner.setAttribute('aria-label', 'تثبيت التطبيق');
+    banner.innerHTML = native
+      ? `<div class="card"><button class="close" type="button" aria-label="إغلاق">×</button><h2>ثبّت ${app.name}</h2><p>افتح التطبيق بسرعة من الشاشة الرئيسية، ويمكن استخدامه مثل تطبيق مستقل.</p><div id="sarmad-pwa-prompt-actions"><button class="primary" type="button">تثبيت التطبيق</button><button class="secondary" type="button">لاحقًا</button></div></div>`
+      : `<div class="card"><button class="close" type="button" aria-label="إغلاق">×</button><h2>أضف ${app.name} إلى الشاشة الرئيسية</h2><p>على iPhone وiPad لا يظهر زر تثبيت تلقائي؛ استخدم خطوات Safari التالية.</p><ol><li>افتح الصفحة في Safari.</li><li>اضغط زر المشاركة.</li><li>اختر «إضافة إلى الشاشة الرئيسية» ثم «إضافة».</li></ol><div id="sarmad-pwa-prompt-actions"><button class="primary" type="button">فهمت</button><button class="secondary" type="button">لاحقًا</button></div></div>`;
+    document.body.appendChild(banner);
+    requestAnimationFrame(() => banner?.classList.add('pwa-install-visible'));
+    const close = () => { snooze(); removeBanner(); };
+    banner.querySelector('.close').addEventListener('click', close);
+    banner.querySelector('.secondary').addEventListener('click', close);
+    banner.querySelector('.primary').addEventListener('click', async () => {
+      if (!native) { snooze(); removeBanner(); return; }
+      const promptEvent = deferredPrompt;
+      deferredPrompt = null;
+      removeBanner();
+      if (!promptEvent) return;
+      try { await promptEvent.prompt(); await promptEvent.userChoice; } catch (_) {}
     });
+  }
 
-    const legacy = document.createElement('style');
-    legacy.textContent = '#seenInstallBtn,#seenInstallHelp,.install-btn,#installToast{display:none!important}';
-    document.head.appendChild(legacy);
+  function maybeShow() {
+    registerWorkerOnce();
+    if (!app || isStandalone() || snoozed() || banner) return;
+    if (deferredPrompt) buildBanner('native');
+    else if (isIOS) showIOSGuide();
+  }
 
-  };
-
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
-  else start();
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredPrompt = event;
+    maybeShow();
+  });
+  window.addEventListener('appinstalled', () => {
+    deferredPrompt = null;
+    write('installed', '1');
+    removeBanner();
+  });
+  window.addEventListener('DOMContentLoaded', () => setTimeout(maybeShow, 300));
+  registerWorkerOnce();
 })();
