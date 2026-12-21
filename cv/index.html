@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<script src="../install-prompt.js?v=9"></script>
+<script src="../install-prompt.js?v=11"></script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منشئ السيرة الذاتية | إنشاء CV احترافي مجاناً</title>
@@ -19,7 +19,6 @@
 <link rel="manifest" href="manifest.webmanifest?v=2">
 <meta name="theme-color" content="#0f766e">
 <link rel="icon" type="image/svg+xml" href="cv-icon.svg">
-<link rel="apple-touch-icon" href="cv-icon.svg">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="سيرتي">
@@ -111,7 +110,8 @@ textarea{min-height:70px;resize:vertical}
 <meta name="twitter:image" content="https://sarmad2016-prog.github.io/sarmad-zon/og-image.svg?v=1">
 <link rel="canonical" href="https://sarmad2016-prog.github.io/sarmad-zon/cv/">
 <link rel="icon" href="./cv-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="./cv-icon.svg">
+
+<link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
 </head>
 <body>
 <header>
@@ -126,7 +126,7 @@ textarea{min-height:70px;resize:vertical}
 </main>
 <nav class="tabbar"><button class="btn on" id="tE" data-view="edit"></button><button class="btn" id="tP" data-view="prev"></button></nav>
 <div id="toast"></div><div id="printarea"></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script src="./vendor/html2pdf.bundle.min.js"></script>
 <script>(function(global2, factory) {
   typeof exports === "object" && typeof module !== "undefined" ? factory(exports) : typeof define === "function" && define.amd ? define(["exports"], factory) : (global2 = typeof globalThis !== "undefined" ? globalThis : global2 || self, factory(global2.docx = {}));
 })(this, (function(exports2) {

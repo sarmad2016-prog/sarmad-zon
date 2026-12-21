@@ -1,4 +1,4 @@
-const V = 'masroofati-v4';
+const V = 'masroofati-v5';
 const ASSETS = [
   './',
   './index.html',
@@ -7,7 +7,8 @@ const ASSETS = [
   './icon-512.png',
   './icon-maskable-512.png',
   './apple-touch-icon.png',
-  './install-prompt.js?v=10'
+  './install-prompt.js?v=10',
+  './offline.html'
 ];
 
 self.addEventListener('install', e => {
