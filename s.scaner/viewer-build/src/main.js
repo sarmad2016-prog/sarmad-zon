@@ -1,23 +1,63 @@
 import {
   createViewer,
   imagePlugin,
-  pdfPlugin,
-  officePlugin,
-  textPlugin
-} from "@open-file-viewer/core";
+  pdfPlugin
+} from "@open-file-viewer/core/lite";
 import "@open-file-viewer/core/style.css";
 import pdfWorkerSrc from "pdfjs-dist/build/pdf.worker.mjs?url";
 import pdfLegacyWorkerSrc from "pdfjs-dist/legacy/build/pdf.worker.mjs?url";
 import "./style.css";
 
 let viewer = null;
+let openSequence = 0;
+let optionalPluginsPromise = null;
 
-function open(files) {
-  if (!Array.isArray(files) || !files.length) throw new Error("لا توجد ملفات للمعاينة");
-  viewer?.destroy();
-  const host = document.getElementById("viewer");
-  host.replaceChildren();
-  viewer = createViewer({
+const OFFICE_EXTENSIONS = new Set(["doc", "docx", "xls", "xlsx", "ppt", "pptx"]);
+
+function extensionOf(file) {
+  return String(file?.name || "").split(".").pop()?.toLowerCase() || "";
+}
+
+function needsOffice(files) {
+  return files.some((file) => OFFICE_EXTENSIONS.has(extensionOf(file)));
+}
+
+function needsText(files) {
+  return files.some((file) => ["txt", "md", "csv", "json", "xml"].includes(extensionOf(file)));
+}
+
+async function loadOptionalPlugins(files) {
+  const loadOffice = needsOffice(files);
+  const loadText = needsText(files);
+  if (!loadOffice && !loadText) return [];
+
+  if (!optionalPluginsPromise) {
+    optionalPluginsPromise = import("@open-file-viewer/core").then((module) => ({
+      officePlugin: module.officePlugin,
+      textPlugin: module.textPlugin
+    })).catch((error) => {
+      optionalPluginsPromise = null;
+      throw error;
+    });
+  }
+
+  const { officePlugin, textPlugin } = await optionalPluginsPromise;
+  const plugins = [];
+  if (loadOffice && typeof officePlugin === "function") plugins.push(officePlugin());
+  if (loadText && typeof textPlugin === "function") plugins.push(textPlugin());
+  return plugins;
+}
+
+function readViewerTheme() {
+  try {
+    return localStorage.getItem("sarmadTheme") === "dark" ? "dark" : "light";
+  } catch (_) {
+    return "light";
+  }
+}
+
+function viewerOptions(host, files, plugins) {
+  return {
     container: host,
     file: files[0],
     files,
@@ -25,7 +65,8 @@ function open(files) {
     width: "100%",
     height: "100%",
     fit: "contain",
-    theme: "light",
+    theme: readViewerTheme(),
+    // core supports en-US/zh-CN locale values; toolbar labels remain Arabic.
     locale: "en-US",
     toolbar: {
       zoom: true,
@@ -49,17 +90,42 @@ function open(files) {
         download: "تنزيل الملف", fullscreen: "ملء الشاشة", print: "طباعة الملف", search: "البحث داخل الملف"
       }
     },
-    plugins: [
+    plugins,
+    onError(error) { console.error("Sarmad file viewer:", error); }
+  };
+}
+
+async function open(files) {
+  if (!Array.isArray(files) || !files.length) throw new Error("لا توجد ملفات للمعاينة");
+  const sequence = ++openSequence;
+  viewer?.destroy();
+  viewer = null;
+  const host = document.getElementById("viewer");
+  host.replaceChildren();
+  host.dir = "rtl";
+  host.setAttribute("aria-busy", "true");
+  host.textContent = "جارٍ تجهيز المعاينة…";
+
+  try {
+    const optionalPlugins = await loadOptionalPlugins(files);
+    if (sequence !== openSequence) return;
+    const plugins = [
       imagePlugin(),
       pdfPlugin({ workerSrc: pdfWorkerSrc, legacyWorkerSrc: pdfLegacyWorkerSrc }),
-      officePlugin(),
-      textPlugin()
-    ],
-    onError(error) { console.error("Sarmad file viewer:", error); }
-  });
+      ...optionalPlugins
+    ];
+    host.replaceChildren();
+    viewer = createViewer(viewerOptions(host, files, plugins));
+  } catch (error) {
+    host.textContent = "تعذّر تجهيز عارض هذا الملف. يمكنك تنزيله وفتحه بتطبيق آخر.";
+    console.error("Sarmad file viewer loading error:", error);
+  } finally {
+    host.removeAttribute("aria-busy");
+  }
 }
 
 function destroy() {
+  openSequence += 1;
   viewer?.destroy();
   viewer = null;
   document.getElementById("viewer")?.replaceChildren();

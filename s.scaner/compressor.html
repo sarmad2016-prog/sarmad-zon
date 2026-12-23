@@ -152,8 +152,8 @@ $('compress').onclick=async()=>{
  }
  $('status').textContent='اكتملت المعالجة. '+done+' ملف · '+errors+' أخطاء.';
  await renderOutputs();btn.disabled=false;
-};
-
-try{if(localStorage.getItem('s-scaner-theme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}
+ };
+ 
+ try{if(localStorage.getItem('sarmadTheme')==='dark')document.documentElement.dataset.theme='dark'}catch(_){}
 renderOutputs();
 </script></body></html>

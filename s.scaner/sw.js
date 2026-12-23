@@ -1,10 +1,12 @@
-const CACHE = 's-scaner-v41';
+const CACHE = 's-scaner-v42';
 const ROOT = new URL('./', self.location).pathname;
 const FILES = [
   ROOT,
   ROOT + 'index.html',
   ROOT + 'compressor.html',
   ROOT + 'viewer-assets/open-file-viewer.js',
+  ROOT + 'viewer-assets/viewer-pdf.js',
+  ROOT + 'viewer-assets/viewer-office.js',
   ROOT + 'manifest.webmanifest',
   ROOT + 'scanner-logo.svg',
   ROOT + 'scanner-icon-192.png',
