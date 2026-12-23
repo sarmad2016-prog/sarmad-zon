@@ -458,8 +458,8 @@
     "name": "viewer-pdf",
     "isDynamicEntry": true,
     "assets": [
-      "pdf2.worker.mjs",
-      "pdf.worker.mjs"
+      "pdf.worker.mjs",
+      "pdf2.worker.mjs"
     ]
   },
   "_xz-decompress.js": {
@@ -1070,11 +1070,11 @@
     ]
   },
   "node_modules/pdfjs-dist/build/pdf.worker.mjs": {
-    "file": "pdf2.worker.mjs",
+    "file": "pdf.worker.mjs",
     "src": "node_modules/pdfjs-dist/build/pdf.worker.mjs"
   },
   "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs": {
-    "file": "pdf.worker.mjs",
+    "file": "pdf2.worker.mjs",
     "src": "node_modules/pdfjs-dist/legacy/build/pdf.worker.mjs"
   },
   "node_modules/postal-mime/src/postal-mime.js": {
