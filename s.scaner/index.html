@@ -410,8 +410,7 @@ header h1{color:var(--acc2)}
 .btn.primary,.recentOpen,.recentFolderNew,.gbtn.gdel,.page .del,.mv.up,
 #btnTheme,#btnCam,#btnUpload,#btnCamBatch,#btnImportFiles,#btnSaveGroup,
 #btnSendGroups,#btnDone,#btnOCR,#btnBack,#btnAdd,#cardPrintMake,
-#viewerUsePage,#viewerAddImages,#nameOk,#sendAsPdf,#recentShareSend,
-#recentShareSelected,#camClose,#btnMergeGroups,#btnTrash,
+#viewerUsePage,#viewerAddImages,#nameOk,#sendAsPdf,#camClose,#btnMergeGroups,#btnTrash,
 #btnAuto,#btnManual,#btnRotate,#ync3No,#btnCardPrint{
  background:#176b46!important;color:#fff!important;
  border:1px solid #0d5035!important;
@@ -426,7 +425,7 @@ header h1{color:var(--acc2)}
 #cardPrintCancel,#viewerClose,#viewerPrev,#viewerNext,#viewerDownload,
 #viewerReplaceImage,#viewerDeleteImage,#ync3No,#ync3Cancel,#nameCancel,
 #settingsClose,#btnBackup,#btnRestore,#sendAsImg,#sendCancel,
-#recentShareDownload,#recentShareClose,#ocrCopy,#ocrSave,#ocrClose,
+#ocrCopy,#ocrSave,#ocrClose,
 #confirmCancel,#confirmOk,#trashClose,#camNative{
  background:#d6ad53!important;color:#26351f!important;
  border:1px solid #bd8e34!important;
@@ -623,6 +622,17 @@ main{max-width:960px;padding:18px 16px 34px}.view{animation:view-in .25s ease bo
 #camBar{padding:13px 15px calc(15px + env(safe-area-inset-bottom,0px));background:#0c1210}#camControls{gap:10px}.cam-control{font-size:11px}.cam-control select{font-size:11px;padding:7px 8px;border-radius:9px}.cam-control input[type=range]{width:78px}#camShot{width:70px;height:70px;flex-basis:70px;border-width:5px;box-shadow:0 0 0 3px rgba(255,255,255,.18)}#camGuide span{font-size:12px;padding:8px 15px}
 @media(max-width:600px){main{padding:12px 12px 28px}#launcher{min-height:calc(100svh - 88px);padding:22px 15px 12px;border-radius:24px}.welcome-copy h2{font-size:23px}.welcome-brand{margin-bottom:27px}.recentTools{width:100%;justify-content:flex-start}.recentHead{align-items:flex-start;flex-direction:column}.recentHead h3{font-size:15px}#home:before{font-size:22px}.btn{min-height:48px}.row .btn{font-size:13.5px;padding-inline:10px}}
 
+
+/* الهوية الجديدة: بوابة عملية بدل لوحة ملفات حديثة مزدحمة */
+body.launcher-mode{background:linear-gradient(145deg,#102c29 0%,#174c42 46%,#d8b86a 180%);color:#f8fbf3}
+body.launcher-mode header{background:transparent;border-bottom-color:rgba(255,255,255,.14);box-shadow:none;color:#fff}
+body.launcher-mode .app-header-brand{color:#fff}.launcher-mode .iconbtn{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff}
+#launcher{max-width:760px;min-height:calc(100svh - 104px);padding:28px 30px 18px;border:0;border-radius:30px;background:transparent;box-shadow:none;color:#f8fbf3}
+.hero-shell{position:relative;overflow:hidden;padding:30px 30px 22px;border:1px solid rgba(255,255,255,.22);border-radius:28px;background:linear-gradient(145deg,rgba(16,48,43,.94),rgba(28,87,72,.84));box-shadow:0 25px 70px rgba(0,0,0,.2)}
+.hero-shell:before{content:"";position:absolute;width:270px;height:270px;border-radius:50%;inset:-135px auto auto -90px;background:rgba(231,193,105,.15);filter:blur(4px)}
+.hero-shell:after{content:"";position:absolute;width:180px;height:180px;border:1px solid rgba(231,193,105,.28);border-radius:50%;inset:auto -80px -80px auto}
+.hero-brand,.hero-copy,.hero-actions,.hero-features{position:relative;z-index:1}.hero-brand{display:flex;align-items:center;gap:12px;margin-bottom:52px}.hero-mark{display:grid;place-items:center;width:54px;height:54px;border-radius:17px;background:#e5bd64;color:#173e35;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(0,0,0,.18)}.hero-brand strong{display:block;font-size:25px;line-height:1}.hero-brand small{display:block;margin-top:5px;color:#b7d1c2;font-size:10px;letter-spacing:2px;direction:ltr}.hero-status{margin-inline-start:auto;padding:7px 11px;border:1px solid rgba(229,189,100,.45);border-radius:99px;color:#f0d590;font-size:10px;font-weight:800}.hero-copy{max-width:530px}.hero-kicker{margin:0 0 10px;color:#e7c46e;font-size:12px;font-weight:800;letter-spacing:.4px}.hero-copy h2{margin:0 0 12px;font-size:clamp(30px,6vw,48px);line-height:1.15;letter-spacing:-1px}.hero-copy>p:last-child{max-width:440px;margin:0;color:#c4d9cd;font-size:14px;line-height:1.9}.hero-actions{margin-top:32px}.hero-main-action{display:flex;align-items:center;justify-content:space-between;min-height:76px;width:100%;padding:15px 19px;border:0;border-radius:17px;background:#e7bd61!important;color:#173e35!important;box-shadow:0 15px 28px rgba(0,0,0,.18);font-size:18px;text-align:right}.hero-main-action .ic{color:#173e35}.hero-main-action span{font-weight:900}.hero-main-action small,.hero-tool small{display:block;margin-top:4px;color:#557267;font-size:10px;font-weight:600}.hero-secondary-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.hero-tool{display:block;min-height:65px;padding:12px 14px;border:1px solid rgba(255,255,255,.22)!important;border-radius:15px;background:rgba(255,255,255,.09)!important;color:#f8fbf3!important;text-align:right}.hero-tool small{color:#b7d1c2}.hero-features{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:34px;padding-top:18px;border-top:1px solid rgba(255,255,255,.17)}.hero-features div{display:flex;flex-direction:column;gap:6px}.hero-features b{color:#e7c46e;font-size:10px;letter-spacing:1px}.hero-features span{color:#d6e5dc;font-size:10.5px;line-height:1.5}.launcher-mode .foot{border-top-color:rgba(255,255,255,.15);color:#b7d1c2}.recentBox,.recentHead,.recentTools,.recentList{display:none!important}
+@media(max-width:600px){#launcher{padding:14px 10px 12px}.hero-shell{padding:22px 18px 18px;border-radius:23px}.hero-brand{margin-bottom:42px}.hero-mark{width:47px;height:47px;border-radius:14px;font-size:26px}.hero-brand strong{font-size:22px}.hero-status{font-size:9px;padding:6px 8px}.hero-copy h2{font-size:32px}.hero-copy>p:last-child{font-size:13px}.hero-main-action{min-height:70px;font-size:16px}.hero-secondary-actions{grid-template-columns:1fr}.hero-features{gap:7px}.hero-features span{font-size:9.5px}}
 </style>
 <meta name="description" content="حوّل هاتفك إلى ماسح مستندات: صوّر الأوراق، حسّن وضوحها، رتّب الصفحات واحفظ ملفاتك بصيغة PDF.">
 
@@ -693,22 +703,14 @@ main{max-width:960px;padding:18px 16px 34px}.view{animation:view-in .25s ease bo
 
 <main>
 <section id="launcher" class="view active">
- <div class="welcome-brand"><span class="welcome-mark">س</span><div><strong>سكنر</strong><small>s.scaner</small></div></div>
- <div class="welcome-copy">
-  <p class="eyebrow">مسح بسيط. ملفات مرتبة. خصوصية أولاً.</p>
-  <h2>حوّل ورقتك إلى مستند مرتب خلال ثوانٍ</h2>
-  <p>صوّر، راجع، ثم احفظ مستندك كملف PDF واضح.</p>
- </div>
- <div class="launcher-actions">
-  <button class="btn primary launcher-main-action" id="btnGoScanner" type="button" data-ic="camera"
-   onclick="document.getElementById('launcher').classList.remove('active');document.getElementById('home').classList.add('active');document.body.classList.remove('launcher-mode');window.scrollTo(0,0)">تصوير مستند</button>
-  <button class="btn secondary launcher-compressor" id="btnFileCompressor" type="button" data-ic="fileDown" onclick="location.href='./compressor.html?v=6'">ضغط الملفات</button>
- </div>
- <div class="launcher-note"><span class="note-dot"></span><span>تعمل ملفاتك محليًا في متصفحك — دون حساب أو رفع تلقائي</span></div>
- <div class="recentBox">
-  <div class="recentHead"><h3 data-ic="clock">الملفات الأخيرة</h3><div class="recentTools"><input class="recentSearch" id="recentSearch" type="search" placeholder="بحث في الملفات" aria-label="بحث في الملفات"><select class="recentFolderFilter" id="recentFolderFilter" aria-label="تصفية حسب المجلد"><option value="">كل الملفات</option></select><select class="recentSort" id="recentSort" aria-label="ترتيب الملفات"><option value="date-desc">الأحدث أولاً</option><option value="name-asc">الاسم أ–ي</option><option value="pages-desc">الأكثر صفحات</option></select><button class="recentFolderNew" id="recentFolderNew" type="button">+ مجلد</button><button class="recentSelectMode" id="recentSelectMode" type="button">تحديد</button><button class="recentRefresh" id="recentRefresh" type="button">تحديث</button></div></div>
-  <div class="recentBulk" id="recentBulk" hidden><span class="recentBulkCount" id="recentBulkCount">0 محدد</span><button class="recentBulkDelete" id="recentDeleteSelected" type="button">مسح المحدد</button><button id="recentShareSelected" type="button">إرسال كل ملف منفصلاً</button><button id="recentCancelSelect" type="button">إلغاء التحديد</button></div>
-  <div class="recentList" id="recentList"><div class="recentEmpty">لا توجد ملفات حديثة بعد</div></div>
+ <div class="hero-shell">
+  <div class="hero-brand"><span class="hero-mark">س</span><div><strong>سكنر</strong><small>S.SCANER</small></div><span class="hero-status">محلي وآمن</span></div>
+  <div class="hero-copy"><p class="hero-kicker">ماسح مستندات عربي</p><h2>حوّل الورق إلى ملف واضح</h2><p>التقط، حسّن، رتّب، ثم صدّر مستندك بصيغة PDF — من دون حساب أو رفع تلقائي.</p></div>
+  <div class="hero-actions">
+   <button class="btn primary hero-main-action" id="btnGoScanner" type="button" data-ic="camera" onclick="document.getElementById('launcher').classList.remove('active');document.getElementById('home').classList.add('active');document.body.classList.remove('launcher-mode');window.scrollTo(0,0)"><span>ابدأ تصوير مستند</span><small>التقط صفحة واحدة أو عدة صفحات</small></button>
+   <div class="hero-secondary-actions"><button class="btn secondary hero-tool" id="btnFileCompressor" type="button" data-ic="fileDown" onclick="location.href='./compressor.html?v=6'"><span>ضغط ملف</span><small>تصغير PDF والصور</small></button><button class="btn secondary hero-tool" type="button" data-ic="folderDown" onclick="document.getElementById('launcher').classList.remove('active');document.getElementById('home').classList.add('active');document.body.classList.remove('launcher-mode');window.scrollTo(0,0)"><span>فتح الماسح</span><small>استيراد ملف أو صورة</small></button></div>
+  </div>
+  <div class="hero-features"><div><b>01</b><span>تصحيح تلقائي للحواف</span></div><div><b>02</b><span>تحرير وفلاتر واضحة</span></div><div><b>03</b><span>تخزين محلي وخصوصية</span></div></div>
  </div>
  <footer class="foot">© sarmad 2026 — جميع الحقوق محفوظة · الإصدار <span class="verNum"></span></footer>
 </section>
@@ -898,15 +900,6 @@ main{max-width:960px;padding:18px 16px 34px}.view{animation:view-in .25s ease bo
  </div>
 </div>
 
-<div id="recentShareModal" class="modal hidden">
- <div class="modal-card">
-  <h3 data-ic="send">إرسال الملفات منفصلة</h3>
-  <p id="recentShareInfo" style="font-size:12px;color:var(--sub);line-height:1.6"></p>
-  <div id="recentShareName" dir="auto" style="padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg1);color:var(--txt);font-size:13px;font-weight:700;overflow-wrap:anywhere"></div>
-  <div class="row"><button class="btn primary" id="recentShareSend" data-ic="send">إرسال هذا الملف</button><button class="btn secondary" id="recentShareDownload" data-ic="downloadTray">تنزيل هذا الملف</button></div>
-  <button class="btn ghost" id="recentShareClose" data-ic="x">إنهاء</button>
- </div>
-</div>
 
 <div id="ocrModal" class="modal hidden">
  <div class="modal-card" style="max-width:520px">
@@ -1107,10 +1100,6 @@ async function trashRestore(id){
   await dbPutGroup(item.payload);
   if(!state.groups.some(g=>g.id===item.payload.id))state.groups.push({...item.payload,sel:false});
   renderGroups();
- }else if(item.kind==='recent'){
-  const list=await dbGetMisc('recentFiles'),arr=Array.isArray(list)?list:[];
-  if(!arr.some(x=>recentEntryKey(x)===recentEntryKey(item.payload)))arr.unshift(item.payload);
-  await dbSetMisc('recentFiles',arr);recentFiles=arr;renderRecentFiles();
  }
  await trashWrite(rows.filter(x=>x.id!==id));return true;
 }
@@ -1132,18 +1121,6 @@ async function makeTrashPreviewFiles(item){
   if(!g||!Array.isArray(g.pages)||!g.pages.length) return files;
   for(let i=0;i<g.pages.length;i++){const file=await trashPageToFile(g.pages[i],g.name||item.name||'مستند',i);if(file)files.push(file);}
   return files;
- }
- if(item.kind==='recent'&&item.payload){
-  const recent=item.payload;
-  if(recent.kind==='scanner-group'){
-   const id=String(recent.id).replace(/^scanner-group-/,'');
-   const group=state.groups.find(x=>String(x.id)===id)||recentLibraryEntries.find(x=>x.kind==='scanner-group'&&String(x.id)==='scanner-group-'+id);
-   if(!group) return files;
-   for(let i=0;i<(group.pages||[]).length;i++){const file=await trashPageToFile(group.pages[i],group.name||item.name||'مجموعة',i);if(file)files.push(file);}
-   return files;
-  }
-  const blob=recent.blob instanceof Blob?recent.blob:(recent instanceof Blob?recent:null);
-  if(blob){files.push(new File([blob],recent.name||item.name||'مستند',{type:recent.type||blob.type||'application/octet-stream',lastModified:recent.lastModified||Date.now()}));}
  }
  return files;
 }
@@ -1243,7 +1220,7 @@ async function updateStorageInfo(){
 }
 async function clearLocalData(){
  if(!await askConfirm('سيؤدي ذلك إلى حذف الملفات المحفوظة والملفات الأخيرة والمجلدات وسلة المحذوفات من هذا المتصفح. لا يمكن التراجع عن العملية.','مسح البيانات المحلية','مسح نهائي'))return;
- try{const db=await dbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction(['groups','misc','trash'],'readwrite');['groups','misc','trash'].forEach(name=>tx.objectStore(name).clear());tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});state.groups=[];state.pages=[];recentFiles=[];recentLibraryEntries=[];recentFolders=[];recentFolderMap={};recentHiddenIds=[];renderPages();renderGroups();renderRecentFiles();persistPages();updatePendingBatchNotice();$('settings').classList.add('hidden');toast('تم مسح البيانات المحلية');}
+ try{const db=await dbOpen();await new Promise((resolve,reject)=>{const tx=db.transaction(['groups','misc','trash'],'readwrite');['groups','misc','trash'].forEach(name=>tx.objectStore(name).clear());tx.oncomplete=resolve;tx.onerror=()=>reject(tx.error);});state.groups=[];state.pages=[];renderPages();renderGroups();persistPages();updatePendingBatchNotice();$('settings').classList.add('hidden');toast('تم مسح البيانات المحلية');}
  catch(e){console.error(e);toast('تعذر مسح البيانات المحلية');}
 }
 function openSettings(){$('settings').classList.remove('hidden');updateStorageInfo();}
@@ -1301,164 +1278,12 @@ function toast(m,ms){
  if(ms===undefined)ms=type==='error'?3800:2500;
  if(ms)t._h=setTimeout(()=>t.classList.remove('show'),ms);
 }
-let recentFiles=[],recentLibraryEntries=[],recentFolders=[],recentFolderMap={},recentHiddenIds=[],recentQueue=Promise.resolve(),recentSelectionMode=false,recentSelectedKeys=new Set(),recentShareQueue=[],recentShareIndex=0,recentShareFile=null,recentSort='date-desc';
-function recentEntryKey(f){return String(f?.id??'')}
-function allRecentItems(){return [...recentFiles,...recentLibraryEntries]}
-function selectedRecentItems(){const selected=new Set(recentSelectedKeys);return allRecentItems().filter(f=>selected.has(recentEntryKey(f))&&!recentHiddenIds.includes(recentEntryKey(f)))}
-function updateRecentBulk(){
- const bulk=$('recentBulk'),mode=$('recentSelectMode');if(!bulk||!mode)return;
- bulk.hidden=!recentSelectionMode;mode.classList.toggle('on',recentSelectionMode);mode.textContent=recentSelectionMode?'إلغاء':'تحديد';
- const count=recentSelectedKeys.size;$('recentBulkCount').textContent=count+' محدد';$('recentDeleteSelected').disabled=!count;$('recentShareSelected').disabled=!count;
-}
-function persistRecentFolders(){return Promise.all([dbSetMisc('recentFolders',recentFolders),dbSetMisc('recentFolderMap',recentFolderMap),dbSetMisc('recentHiddenIds',recentHiddenIds)])}
-function renderRecentFolderFilter(){
- const select=$('recentFolderFilter');if(!select)return;const current=select.value;
- select.innerHTML='';const all=document.createElement('option');all.value='';all.textContent='كل الملفات';select.appendChild(all);
- recentFolders.forEach(folder=>{const option=document.createElement('option');option.value=String(folder.id);option.textContent=folder.name;select.appendChild(option)});
- select.value=recentFolders.some(folder=>String(folder.id)===current)?current:'';
-}
-function createRecentFolder(){
- const name=(window.prompt('اسم المجلد الجديد:')||'').trim();if(!name)return;
- const existing=recentFolders.find(x=>x.name.toLocaleLowerCase()===name.toLocaleLowerCase());
- if(existing){$('recentFolderFilter').value=String(existing.id);renderRecentFiles();return}
- const folder={id:'rf-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),name};recentFolders.push(folder);
- persistRecentFolders();renderRecentFolderFilter();$('recentFolderFilter').value=String(folder.id);renderRecentFiles();
-}
-async function removeRecentEntry(f){
- const key=recentEntryKey(f);
- if(f.kind){if(!recentHiddenIds.includes(key))recentHiddenIds.push(key)}
- else {await trashAdd('recent',f,f.name);recentFiles=recentFiles.filter(x=>recentEntryKey(x)!==key);}
- recentSelectedKeys.delete(key);
- delete recentFolderMap[key];renderRecentFiles();
- Promise.all([dbSetMisc('recentFiles',recentFiles),persistRecentFolders()]);
-}
-function assignRecentFolder(f,folderId){recentFolderMap[recentEntryKey(f)]=folderId||'';dbSetMisc('recentFolderMap',recentFolderMap);}
-function rememberRecent(name,data){
- if(!/\.(pdf|png|jpe?g|txt|xlsx?|docx?)$/i.test(name))return Promise.resolve();
- recentQueue=recentQueue.then(async()=>{
-  try{
-   const blob=data instanceof Blob?data:await(await fetch(data)).blob();
-   if(blob.size>30*1024*1024)return;
-   const old=await dbGetMisc('recentFiles');
-   const row={id:Date.now()+Math.random(),name,blob,type:blob.type||'application/octet-stream',size:blob.size,createdAt:Date.now()};
-   recentFiles=[row,...(Array.isArray(old)?old:[])].filter(x=>x.name!==name||Date.now()-(x.createdAt||0)>5000).slice(0,8);
-   let bytes=recentFiles.reduce((n,x)=>n+(x.size||0),0);while(bytes>80*1024*1024&&recentFiles.length>1){bytes-=recentFiles.pop().size||0}
-   await dbSetMisc('recentFiles',recentFiles);renderRecentFiles();
-  }catch(e){}
- });
- return recentQueue;
-}
-function renderRecentFiles(){
- const box=$('recentList');if(!box)return;box.innerHTML='';
- renderRecentFolderFilter();
- const selectedFolder=$('recentFolderFilter')?.value||'',hidden=new Set(recentHiddenIds.map(String));
- const query=($('recentSearch')?.value||'').trim().toLocaleLowerCase('ar');
- const items=[...recentFiles,...recentLibraryEntries].filter(f=>!hidden.has(recentEntryKey(f))&&(!selectedFolder||(recentFolderMap[recentEntryKey(f)]||'')===selectedFolder)&&(!query||String(f.name||'').toLocaleLowerCase('ar').includes(query)));
- items.sort((a,b)=>recentSort==='name-asc'?String(a.name||'').localeCompare(String(b.name||''),'ar',{numeric:true,sensitivity:'base'}):recentSort==='pages-desc'?((b.pages?.length||0)-(a.pages?.length||0))||((b.createdAt||0)-(a.createdAt||0)):((b.createdAt||0)-(a.createdAt||0)));
- updateRecentBulk();
- if(!items.length){box.innerHTML='<div class="recentEmpty">لا توجد ملفات حديثة بعد</div>';return}
- items.forEach(f=>{
-  const key=recentEntryKey(f),selected=recentSelectedKeys.has(key),row=document.createElement('div');row.className='recentItem'+(recentSelectionMode?' selMode':'')+(selected?' selected':'');
-  const check=document.createElement('input');check.type='checkbox';check.className='recentCheck';check.checked=selected;check.setAttribute('aria-label','تحديد '+f.name);check.onclick=e=>e.stopPropagation();check.onchange=()=>{if(check.checked)recentSelectedKeys.add(key);else recentSelectedKeys.delete(key);row.classList.toggle('selected',check.checked);updateRecentBulk()};
-  const info=document.createElement('div');info.className='recentInfo';
-  const name=document.createElement('div');name.className='recentName';name.textContent=f.name;
-  const meta=document.createElement('div');meta.className='recentMeta';
-  let date='';try{date=new Intl.DateTimeFormat('ar-IQ',{dateStyle:'short',timeStyle:'short'}).format(new Date(f.createdAt))}catch(e){date=new Date(f.createdAt).toLocaleString()}
-  const details=f.kind==='scanner-group'?`${f.pages.length} صفحة · ماسح المستندات`:f.size?Math.max(1,Math.round(f.size/1024))+' KB':'';
-  meta.textContent=date+(details?' · '+details:'');info.append(name,meta);
-  const open=document.createElement('button');open.type='button';open.className='recentOpen';open.textContent='فتح';
-  const remove=document.createElement('button');remove.type='button';remove.className='recentDel';remove.textContent='×';remove.title='إزالة من الملفات الأخيرة';remove.setAttribute('aria-label','إزالة '+f.name+' من الملفات الأخيرة');
-  const move=document.createElement('select');move.className='recentMove';move.title='نقل إلى مجلد';move.setAttribute('aria-label','مجلد الملف');
-  const noFolder=document.createElement('option');noFolder.value='';noFolder.textContent='بدون مجلد';move.appendChild(noFolder);
-  recentFolders.forEach(folder=>{const option=document.createElement('option');option.value=String(folder.id);option.textContent=folder.name;move.appendChild(option)});
-  move.value=recentFolderMap[recentEntryKey(f)]||'';move.onchange=()=>assignRecentFolder(f,move.value);move.onclick=e=>e.stopPropagation();
-    const openFile=()=>{if(recentSelectionMode){check.checked=!check.checked;if(check.checked)recentSelectedKeys.add(key);else recentSelectedKeys.delete(key);row.classList.toggle('selected',check.checked);updateRecentBulk()}else openRecentFile(f)};
-   info.onclick=openFile;open.onclick=e=>{e.stopPropagation();openFile()};
-  remove.onclick=()=>removeRecentEntry(f);
-   row.append(check,info,move,open,remove);box.appendChild(row);
- });
-}
-$('recentRefresh').onclick=()=>loadRecentFiles();
- $('recentSearch').oninput=()=>{recentSelectedKeys.clear();renderRecentFiles()};
- $('recentSort').onchange=()=>{recentSort=$('recentSort').value||'date-desc';renderRecentFiles()};
- $('recentFolderNew').onclick=createRecentFolder;
- $('recentFolderFilter').onchange=()=>{recentSelectedKeys.clear();renderRecentFiles()};
- $('recentSelectMode').onclick=()=>{recentSelectionMode=!recentSelectionMode;if(!recentSelectionMode)recentSelectedKeys.clear();renderRecentFiles()};
- $('recentCancelSelect').onclick=()=>{recentSelectionMode=false;recentSelectedKeys.clear();renderRecentFiles()};
- $('recentDeleteSelected').onclick=async()=>{
-  const items=selectedRecentItems();if(!items.length){toast('حدد مستندات أو ملفات أولاً');return}
-  if(!await askConfirm('سيتم مسح '+items.length+' عنصر من قائمة الملفات الأخيرة. ستبقى الملفات الأصلية محفوظة.','مسح الملفات الأخيرة','مسح'))return;
-  const keys=new Set(items.map(recentEntryKey));for(const f of items){if(!f.kind)await trashAdd('recent',f,f.name);}recentFiles=recentFiles.filter(f=>!keys.has(recentEntryKey(f)));
-  items.filter(f=>f.kind).forEach(f=>{const key=recentEntryKey(f);if(!recentHiddenIds.includes(key))recentHiddenIds.push(key)});
-  keys.forEach(key=>{delete recentFolderMap[key];recentSelectedKeys.delete(key)});
-  await Promise.all([dbSetMisc('recentFiles',recentFiles),persistRecentFolders()]);renderRecentFiles();toast('تم مسح العناصر المحددة من الملفات الأخيرة');
- };
-async function loadRecentFiles(){
- const [files,scannerGroups,folders,folderMap,hiddenIds]=await Promise.all([
-  dbGetMisc('recentFiles').catch(()=>[]),dbAllGroups().catch(()=>[]),
-  dbGetMisc('recentFolders').catch(()=>[]),dbGetMisc('recentFolderMap').catch(()=>({})),dbGetMisc('recentHiddenIds').catch(()=>[])
- ]);
- recentFiles=Array.isArray(files)?files:[];
- recentFolders=Array.isArray(folders)?folders.filter(x=>x&&x.id!=null&&x.name):[];
- recentFolderMap=folderMap&&typeof folderMap==='object'?folderMap:{};recentHiddenIds=Array.isArray(hiddenIds)?hiddenIds.map(String):[];
- recentLibraryEntries=Array.isArray(scannerGroups)?scannerGroups.map(g=>({id:'scanner-group-'+g.id,kind:'scanner-group',name:g.name,pages:g.pages||[],createdAt:g.createdAt||Number(g.id)||0})):[];
- const validKeys=new Set(allRecentItems().map(recentEntryKey));recentSelectedKeys.forEach(key=>{if(!validKeys.has(key)||recentHiddenIds.includes(key))recentSelectedKeys.delete(key)});
- renderRecentFiles();
-}
-/* بعض متصفحات WebView المقيّدة (appsgeyser وأمثالها) تُعلن دعم navigator.share لكن الاستدعاء الفعلي
-   لا يستجيب أبداً (لا ينجح ولا يفشل)، فيبقى البرنامج "عالقاً" بانتظار رد لن يصل. withTimeout يضمن
-   استمرار البرنامج دائماً عبر اعتبار الانتظار الطويل فشلاً والانتقال للحل البديل (تنزيل مباشر). */
 function withTimeout(promise,ms){
  return Promise.race([promise,new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
 }
-function download(data,name){if(data instanceof Blob)rememberRecent(name,data);else if(typeof data==='string'&&/^data:/i.test(data))rememberRecent(name,data);const a=document.createElement('a');a.href=typeof data==='string'?data:URL.createObjectURL(data);a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
+function download(data,name){const a=document.createElement('a');a.href=typeof data==='string'?data:URL.createObjectURL(data);a.download=name;a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove();}
 function fileToDataURL(f){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(f);});}
-function recentShareName(name,extension){const stem=String(name||'مستند').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'_').trim()||'مستند';return stem+'.'+extension}
-async function buildRecentShareFile(item){
- if(!item.kind){if(!item.blob)throw new Error('الملف غير متاح');return new File([item.blob],item.name||'مستند',{type:item.type||item.blob.type||'application/octet-stream'})}
- if(item.kind==='scanner-group'){
-  if(!item.pages?.length)throw new Error('المجموعة فارغة');
-  return new File([makePDFFromPages(item.pages)],recentShareName(item.name,'pdf'),{type:'application/pdf'});
- }
- throw new Error('نوع الملف غير مدعوم للإرسال');
-}
-function closeRecentShare(){
- $('recentShareModal').classList.add('hidden');recentShareQueue=[];recentShareIndex=0;recentShareFile=null;
-}
-async function prepareRecentShareCurrent(){
- recentShareFile=null;$('recentShareSend').disabled=true;$('recentShareDownload').disabled=true;
- while(recentShareIndex<recentShareQueue.length){
-  const item=recentShareQueue[recentShareIndex];$('recentShareName').textContent='جارٍ تجهيز: '+item.name;
-  $('recentShareInfo').textContent='الملف '+(recentShareIndex+1)+' من '+recentShareQueue.length+' — سيتم إرسال كل ملف في مشاركة مستقلة.';
-  try{recentShareFile=await buildRecentShareFile(item);break}
-  catch(e){console.error(e);toast('تعذّر تجهيز «'+item.name+'» للإرسال');recentShareIndex++}
- }
- if(recentShareIndex>=recentShareQueue.length){closeRecentShare();toast('اكتمل التجهيز');return}
- $('recentShareName').textContent=recentShareFile.name;$('recentShareSend').disabled=false;$('recentShareDownload').disabled=false;
-}
-async function startRecentShare(){
- const items=selectedRecentItems();if(!items.length){toast('حدد مستندات أو ملفات أولاً');return}
- recentShareQueue=items;recentShareIndex=0;$('recentShareModal').classList.remove('hidden');await prepareRecentShareCurrent();
-}
-async function advanceRecentShare(){recentShareIndex++;if(recentShareIndex>=recentShareQueue.length){closeRecentShare();toast('اكتمل الإرسال');return}await prepareRecentShareCurrent()}
-$('recentShareSelected').onclick=startRecentShare;
-$('recentShareClose').onclick=closeRecentShare;
-$('recentShareDownload').onclick=async()=>{if(!recentShareFile)return;const file=recentShareFile;download(file,file.name);await advanceRecentShare()};
-$('recentShareSend').onclick=async()=>{
- const file=recentShareFile;if(!file)return;
- const button=$('recentShareSend');button.disabled=true;$('recentShareDownload').disabled=true;
- try{
-  let canShare=typeof navigator.share==='function';
-  try{if(canShare&&navigator.canShare)canShare=navigator.canShare({files:[file]})}catch(e){canShare=false}
-  if(canShare){
-   try{await withTimeout(navigator.share({files:[file],title:file.name}),7000);await advanceRecentShare();return}
-   catch(e){if(e?.name==='AbortError'){$('recentShareInfo').textContent='أُلغيت المشاركة. يمكنك إعادة المحاولة أو تنزيل هذا الملف.';button.disabled=false;$('recentShareDownload').disabled=false;return}}
-  }
-  download(file,file.name);toast('لا تتوفر المشاركة المباشرة هنا؛ تم تنزيل الملف منفرداً');await advanceRecentShare();
- }catch(e){console.error(e);button.disabled=false;$('recentShareDownload').disabled=false;toast('تعذّر إرسال الملف؛ يمكنك تنزيله منفرداً')}
-};
-
-/* عرض الملفات الأخيرة والمجموعات داخل التطبيق، مع التنقل بالتمرير بين الصفحات. */
+/* عرض المكتبة المحفوظة والمجموعات داخل التطبيق، مع التنقل بالتمرير بين الصفحات. */
 const PDFJS_SRC='./vendor/pdf.mjs';
 const PDFJS_WORKER_SRC='./vendor/pdf.worker.mjs';
 let pdfJsPromise=null,viewerState=null,pdfWorkerBlobUrl=null;
@@ -1576,26 +1401,12 @@ $('viewerDeleteImage').onclick=async()=>{
  const last=group.pages.length<=1;
   const promptText=last?'هذه آخر صورة. سيبقى الملف فارغاً ويمكنك إضافة صورة بديلة لاحقاً. هل تريد المتابعة؟':'حذف الصورة الحالية فقط؟ ستبقى بقية صور المجموعة محفوظة.';
  if(!await askConfirm(promptText,'حذف الصورة'))return;
- group.pages.splice(v.index,1);await persistGroupSave(group);renderGroups();await loadRecentFiles();
+ group.pages.splice(v.index,1);await persistGroupSave(group);renderGroups();
   openScannerGroup(group,Math.min(v.index,Math.max(0,group.pages.length-1)));toast(last?'حُذفت الصورة وبقيت المجموعة جاهزة لإضافة بديل':'حُذفت الصورة المحددة وبقيت بقية المجموعة');
 };
 let viewerSwipe=null;
 $('viewerStage').addEventListener('pointerdown',e=>{if(e.isPrimary)viewerSwipe=[e.clientX,e.clientY]});
 $('viewerStage').addEventListener('pointerup',e=>{if(!viewerSwipe)return;const dx=e.clientX-viewerSwipe[0],dy=e.clientY-viewerSwipe[1];viewerSwipe=null;if(Math.abs(dx)>48&&Math.abs(dx)>Math.abs(dy)){if(dx<0)$('viewerNext').click();else $('viewerPrev').click()}});
-function openRecentFile(f){
- if(!f)return;
- if(f.kind==='scanner-group'){
-  const id=String(f.id).replace(/^scanner-group-/,''),g=state.groups.find(x=>String(x.id)===id)||recentLibraryEntries.find(x=>x.kind==='scanner-group'&&String(x.id)==='scanner-group-'+id);if(g)openScannerGroup(g);else toast('لم تعد هذه المجموعة موجودة');return;
- }
- if(!f.blob)return;
- const ext=(f.name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase()||'';
- if(ext==='pdf'){show('home');openViewer({kind:'pdf',title:f.name,blob:f.blob,downloadName:f.name});return}
- if(ext==='xlsx'||ext==='xls'||ext==='doc'||ext==='docx'){show('home');importWorkFiles([new File([f.blob],f.name,{type:f.type||'application/octet-stream'})],{remember:false});return}
- if(ext==='png'||ext==='jpg'||ext==='jpeg'){
-  show('home');loadFile(new File([f.blob],f.name,{type:f.type||'image/jpeg'}));return;
- }
- if(ext==='txt'){f.blob.text().then(text=>openViewer({kind:'text',title:f.name,text,blob:f.blob,downloadName:f.name}));}
-}
 
 $('btnUpload').onclick=()=>{state.groupImageEdit=null;$('pick').click()};
 $('pick').onchange=e=>{
@@ -1841,7 +1652,6 @@ async function importWorkFiles(files,options={}){
  for(const file of files){
   try{
      const ext=(file.name.match(/\.([^.]+)$/)||[])[1]?.toLowerCase();if(!['pdf','xlsx','xls','doc','docx'].includes(ext))throw new Error('صيغة غير مدعومة — يدعم البرنامج DOC وDOCX لملفات Word');
-   if(options.remember!==false)await rememberRecent(file.name,file);
    if(ext==='pdf'){
     const lib=await getPdfJs(),pdf=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
     if(pdf.numPages>250)throw new Error('عدد صفحات PDF يتجاوز الحد المسموح');
@@ -2647,7 +2457,7 @@ async function saveCurrentImageToGroup(wm){
  }
  await persistGroupSave(group);renderGroups();
  if(fileQueue.length){const next=fileQueue.shift();toast('تم الحفظ');loadFile(next);return}
- state.groupImageEdit=null;await loadRecentFiles();openScannerGroup(group,job.lastIndex??0);
+ state.groupImageEdit=null;openScannerGroup(group,job.lastIndex??0);
  toast(job.mode==='replace'?'تم التحديث':'تمت الإضافة');
 }
 $('btnAdd').onclick=async()=>{
@@ -2841,7 +2651,7 @@ $('btnSaveGroup').onclick=()=>{
   const g={id:Date.now()+Math.random(),name:name,pages:state.pages,sel:false,createdAt:Date.now()};
   state.groups.push(g);
   state.pages=[];
-  renderPages();renderGroups();persistPages();persistGroupSave(g).then(loadRecentFiles);
+  renderPages();renderGroups();persistPages();persistGroupSave(g);
   toast('تم الحفظ');
  },'disk');
 };
@@ -2866,10 +2676,10 @@ function renderGroups(){
    +'<button class="gbtn gdel" title="حذف">'+ic('trash')+'</button>';
   div.querySelector('.gname').textContent=g.name;
   div.querySelector('input').onchange=e=>{g.sel=e.target.checked;div.classList.toggle('sel',g.sel);};
-   div.querySelector('.gedit').onclick=()=>{askName('إعادة تسمية الملف',n=>{g.name=n;renderGroups();persistGroupSave(g).then(loadRecentFiles);},'pencil');};
+   div.querySelector('.gedit').onclick=()=>{askName('إعادة تسمية الملف',n=>{g.name=n;renderGroups();persistGroupSave(g);},'pencil');};
    div.querySelector('.gdel').onclick=async()=>{
     if(!await askConfirm('سيتم نقل الملف «'+g.name+'» إلى سلة المحذوفات لمدة 7 أيام.','حذف المجموعة'))return;
-    try{await persistGroupDelete(g.id);state.groups=state.groups.filter(x=>x.id!==g.id);renderGroups();await loadRecentFiles();toast('تم نقل الملف إلى سلة المحذوفات');}
+    try{await persistGroupDelete(g.id);state.groups=state.groups.filter(x=>x.id!==g.id);renderGroups();toast('تم نقل الملف إلى سلة المحذوفات');}
     catch(e){toast('تعذر نقل الملف إلى سلة المحذوفات');}
    };
    div.querySelector('.gthumb').onclick=()=>openScannerGroup(g);
@@ -2883,7 +2693,7 @@ $('btnDelGroups').onclick=async()=>{
  try{
   await Promise.all(sel.map(g=>persistGroupDelete(g.id)));
   const ids=new Set(sel.map(g=>g.id));state.groups=state.groups.filter(g=>!ids.has(g.id));
-  renderGroups();await loadRecentFiles();toast('تم نقل الملفات إلى سلة المحذوفات');
+  renderGroups();toast('تم نقل الملفات إلى سلة المحذوفات');
  }catch(e){toast('تعذر نقل بعض الملفات إلى سلة المحذوفات');await loadPersisted();}
 };
 $('btnMergeGroups').onclick=()=>{
@@ -2899,7 +2709,7 @@ $('btnMergeGroups').onclick=()=>{
     writes.push(...sel.map(g=>persistGroupDelete(g.id)));
   }
   renderGroups();
-   Promise.all(writes).then(loadRecentFiles);
+   Promise.all(writes);
   toast(keep?'تم الدمج مع الاحتفاظ بالمجموعات الأصلية ✓':'تم الدمج وحذف المجموعات الأصلية ✓');
  },'merge');
 };
@@ -2929,7 +2739,7 @@ $('restoreFile').onchange=e=>{
      const ng={id:Date.now()+Math.random(),name:g.name||'مجموعة مستوردة',pages:Array.isArray(g.pages)?g.pages:[],sel:false,createdAt:Date.now()};
      state.groups.push(ng);groupWrites.push(persistGroupSave(ng));added++;
     });await Promise.all(groupWrites);
-    renderGroups();loadRecentFiles();
+    renderGroups();
    toast('تم الاستيراد');
   }catch(e){toast('ملف النسخة الاحتياطية غير صالح');}
  };
@@ -2977,7 +2787,6 @@ function makePDFFromPages(pages){
  return buildPDF(items);
 }
 async function shareOrSave(blob,fname,mime,title){
- rememberRecent(fname,blob);
  const file=new File([blob],fname,{type:mime});
  if(navigator.canShare&&navigator.canShare({files:[file]})){
   try{await withTimeout(navigator.share({files:[file],title:title}),7000);return true;}catch(e){if(e&&e.name==='AbortError')return true;}
@@ -3000,7 +2809,6 @@ $('sendAsPdf').onclick=async()=>{
  toast('جاري إنشاء ملفات PDF...');
  try{
   const files=sendTargets.map(g=>new File([makePDFFromPages(g.pages)],g.name+'.pdf',{type:'application/pdf'}));
-  files.forEach(f=>rememberRecent(f.name,f));
   if(navigator.canShare&&navigator.canShare({files:files})){
    try{await withTimeout(navigator.share({files:files,title:'مستندات ممسوحة'}),7000);return;}catch(e){if(e&&e.name==='AbortError')return;}
   }
@@ -3019,7 +2827,6 @@ $('sendAsImg').onclick=async()=>{
     files.push(new File([blob],g.name+'-'+(i+1)+'.jpg',{type:'image/jpeg'}));
    }
   }
-  files.forEach(f=>rememberRecent(f.name,f));
   if(navigator.canShare&&navigator.canShare({files:files})){
    try{await withTimeout(navigator.share({files:files,title:'مستندات ممسوحة'}),7000);return;}catch(e){if(e&&e.name==='AbortError')return;}
   }
@@ -3039,7 +2846,7 @@ document.addEventListener('contextmenu',e=>e.preventDefault());document.addEvent
 /* تنقّل الواجهة الرئيسية (الانطلاق) */
 $('btnGoScanner').onclick=()=>show('home');
 $('btnHomeBack').onclick=()=>{state.cameraBatch=false;show('launcher')};
-loadRecentFiles();
+
 </script>
 
 
